@@ -1,0 +1,82 @@
+{
+  "menuGroups": [
+    {
+      "id": "mg-1",
+      "name": "Lunch menu",
+      "color": "#F59E0B",
+      "tables": 12,
+      "tableNames": ["Main hall", "Terrace"],
+      "categories": 6,
+      "totalDishes": 32,
+      "schedule": "Mon to Fri · 11am to 4pm",
+      "live": true
+    },
+    {
+      "id": "mg-2",
+      "name": "Dinner menu",
+      "color": "#6366F1",
+      "tables": 12,
+      "tableNames": ["Main hall", "Terrace"],
+      "categories": 5,
+      "totalDishes": 28,
+      "schedule": "Mon to Sun · 5pm to 10pm",
+      "live": true
+    },
+    {
+      "id": "mg-3",
+      "name": "Drinks & cocktails",
+      "color": "#10B981",
+      "tables": 8,
+      "tableNames": ["Bar", "Lounge"],
+      "categories": 3,
+      "totalDishes": 18,
+      "schedule": "All day",
+      "live": false
+    },
+    {
+      "id": "mg-4",
+      "name": "Weekend brunch",
+      "color": "#F43F5E",
+      "tables": 6,
+      "tableNames": ["Terrace"],
+      "categories": 4,
+      "totalDishes": 15,
+      "schedule": "Sat & Sun · 9am to 2pm",
+      "live": false
+    }
+  ],
+  "categories": [
+    { "id": "cat-1", "name": "Peppersoup", "image": null, "dishes": 3, "available": 2, "soldOut": 1, "showOnMenu": true },
+    { "id": "cat-2", "name": "Rice dishes", "image": null, "dishes": 3, "available": 3, "soldOut": 0, "showOnMenu": true },
+    { "id": "cat-3", "name": "Swallows & soups", "image": null, "dishes": 3, "available": 3, "soldOut": 0, "showOnMenu": true },
+    { "id": "cat-4", "name": "Grills", "image": null, "dishes": 2, "available": 1, "soldOut": 1, "showOnMenu": true },
+    { "id": "cat-5", "name": "Drinks", "image": null, "dishes": 4, "available": 3, "soldOut": 1, "showOnMenu": true },
+    { "id": "cat-6", "name": "Small chops", "image": null, "dishes": 4, "available": 4, "soldOut": 0, "showOnMenu": false }
+  ],
+  "items": [
+    { "id": "itm-1", "name": "Catfish Peppersoup", "category": "Peppersoup", "price": 4500, "fromPrice": true, "variations": [{"name":"Small","price":4500},{"name":"Large","price":6500}], "prepTime": "20 mins", "status": "available", "addons": ["add-1","add-2"], "image": null, "description": "" },
+    { "id": "itm-2", "name": "Goat meat peppersoup", "category": "Peppersoup", "price": 5000, "fromPrice": false, "variations": [], "prepTime": "20 mins", "status": "available", "addons": [], "image": null, "description": "" },
+    { "id": "itm-3", "name": "Assorted meat peppersoup", "category": "Peppersoup", "price": 3800, "fromPrice": false, "variations": [], "prepTime": null, "status": "available", "addons": ["add-3"], "image": null, "description": "" },
+    { "id": "itm-4", "name": "Jollof rice", "category": "Rice dishes", "price": 3000, "fromPrice": true, "variations": [{"name":"With chicken","price":3000},{"name":"With turkey","price":4000}], "prepTime": "15 mins", "status": "available", "addons": ["add-4","add-5"], "image": null, "description": "" },
+    { "id": "itm-5", "name": "Fried rice", "category": "Rice dishes", "price": 3000, "fromPrice": true, "variations": [{"name":"With chicken","price":3000},{"name":"With turkey","price":4000}], "prepTime": "15 mins", "status": "available", "addons": ["add-4","add-5"], "image": null, "description": "" },
+    { "id": "itm-6", "name": "Ofada rice & stew", "category": "Rice dishes", "price": 4200, "fromPrice": false, "variations": [], "prepTime": "20 mins", "status": "available", "addons": ["add-3"], "image": null, "description": "" },
+    { "id": "itm-7", "name": "Pounded yam", "category": "Swallows & soups", "price": 2000, "fromPrice": true, "variations": [{"name":"Egusi","price":2500},{"name":"Ogbono","price":2500},{"name":"Ewedu","price":2000}], "prepTime": "15 mins", "status": "available", "addons": ["add-6"], "image": null, "description": "" },
+    { "id": "itm-8", "name": "Egusi/Ogbono/Ewedu", "category": "Swallows & soups", "price": 1000, "fromPrice": false, "variations": [], "prepTime": null, "status": "available", "addons": [], "image": null, "description": "" },
+    { "id": "itm-9", "name": "Suya", "category": "Grills", "price": 3000, "fromPrice": true, "variations": [{"name":"Small","price":3000},{"name":"Large","price":5000}], "prepTime": "10 mins", "status": "available", "addons": ["add-7"], "image": null, "description": "" },
+    { "id": "itm-10", "name": "Asun", "category": "Grills", "price": 3000, "fromPrice": false, "variations": [], "prepTime": "10 mins", "status": "sold_out", "addons": [], "image": null, "description": "" },
+    { "id": "itm-11", "name": "Zobo", "category": "Drinks", "price": 1000, "fromPrice": true, "variations": [{"name":"Small","price":1000},{"name":"Large","price":1800}], "prepTime": null, "status": "available", "addons": [], "image": null, "description": "" },
+    { "id": "itm-12", "name": "Chapman", "category": "Drinks", "price": 2500, "fromPrice": true, "variations": [{"name":"Regular","price":2500},{"name":"Large","price":4000}], "prepTime": "5 mins", "status": "sold_out", "addons": [], "image": null, "description": "" }
+  ],
+  "addons": [
+    { "id": "add-1", "name": "Extra fish", "price": 2000, "status": "available", "usedOn": ["itm-1"] },
+    { "id": "add-2", "name": "Extra ponmo", "price": 400, "status": "available", "usedOn": ["itm-3"] },
+    { "id": "add-3", "name": "Dodo", "price": 500, "status": "available", "usedOn": ["itm-4","itm-5"] },
+    { "id": "add-4", "name": "Coleslaw", "price": 300, "status": "available", "usedOn": ["itm-4","itm-5"] },
+    { "id": "add-5", "name": "Assorted meat", "price": 1500, "status": "available", "usedOn": ["itm-7"] },
+    { "id": "add-6", "name": "Extra scent leaf", "price": 300, "status": "available", "usedOn": ["itm-1"] },
+    { "id": "add-7", "name": "Boiled yam", "price": 1000, "status": "available", "usedOn": ["itm-1","itm-2"] },
+    { "id": "add-8", "name": "Extra yaji", "price": 200, "status": "available", "usedOn": ["itm-9"] },
+    { "id": "add-9", "name": "Boiled egg", "price": 300, "status": "sold_out", "usedOn": ["itm-4","itm-5"] },
+    { "id": "add-10", "name": "Extra chicken", "price": 2500, "status": "available", "usedOn": ["itm-4","itm-5"] }
+  ]
+}

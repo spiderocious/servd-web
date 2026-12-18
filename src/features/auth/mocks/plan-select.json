@@ -1,0 +1,60 @@
+{
+  "cycles": {
+    "monthly": { "label": "Monthly", "divisor": 12 },
+    "quarterly": { "label": "Quarterly", "divisor": 4 },
+    "annually": { "label": "Annually", "divisor": 1, "badge": "2 months free" }
+  },
+  "plans": [
+    {
+      "id": "starter",
+      "name": "Starter plan",
+      "yearlyPrice": 60000,
+      "tagline": "For a single small restaurant",
+      "features": [
+        "5 staff accounts",
+        "QR ordering and payments",
+        "Basic reports",
+        "AI snap menu"
+      ]
+    },
+    {
+      "id": "pro",
+      "name": "Pro plan",
+      "yearlyPrice": 112500,
+      "tagline": "For busy restaurants growing fast",
+      "tag": "CURRENT PLAN",
+      "features": [
+        "2 kitchen access",
+        "10 staff accounts",
+        "AI Snap menu",
+        "Full reports and CSV export",
+        "Custom staff roles"
+      ]
+    },
+    {
+      "id": "business",
+      "name": "Business plan",
+      "yearlyPrice": 285000,
+      "tagline": "For groups with several chefs",
+      "highlighted": true,
+      "features": [
+        "Unlimited kitchen access",
+        "Unlimited staff",
+        "Everything in Pro",
+        "Accounting integrations",
+        "Priority support"
+      ]
+    }
+  ],
+  "compareRows": [
+    { "label": "QR table ordering and payment", "starter": true, "pro": true, "business": true },
+    { "label": "Kitchen access", "starter": true, "pro": true, "business": true },
+    { "label": "Menus, categories and add-ons", "starter": true, "pro": true, "business": true },
+    { "label": "Sales and payment reports", "starter": true, "pro": true, "business": true },
+    { "label": "AI Snap menu", "starter": false, "pro": true, "business": true },
+    { "label": "Custom staff roles", "starter": false, "pro": true, "business": true },
+    { "label": "Refund approvals", "starter": false, "pro": true, "business": true },
+    { "label": "Accounting integrations", "starter": false, "pro": false, "business": true },
+    { "label": "Priority support", "starter": false, "pro": false, "business": true }
+  ]
+}

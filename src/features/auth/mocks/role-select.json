@@ -1,0 +1,9 @@
+{
+  "roles": [
+    { "id": "owner", "label": "Owner", "description": "Full access to everything", "icon": "ShieldUser", "color": "blue" },
+    { "id": "manager", "label": "Manager", "description": "Runs day-to-day operations", "icon": "UserSettings", "color": "violet" },
+    { "id": "cashier", "label": "Cashier", "description": "Takes payments and views orders", "icon": "Wallet", "color": "amber" },
+    { "id": "kitchen", "label": "Kitchen", "description": "Sees the live order queue", "icon": "ChefHat", "color": "orange" },
+    { "id": "waiter", "label": "Waiter", "description": "Handles table calls and orders", "icon": "Bell", "color": "green" }
+  ]
+}

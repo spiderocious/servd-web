@@ -1,0 +1,114 @@
+{
+  "restaurant": {
+    "name": "The Peppersoup Villa",
+    "branch": "Lekki Phase 1"
+  },
+  "headerStats": {
+    "avgPrepToday": "18 min",
+    "servedToday": 142,
+    "rightNowLate": 1
+  },
+  "tickets": [
+    {
+      "id": "t-2052",
+      "tableNumber": 14,
+      "orderId": "ORD-2052",
+      "location": "Main hall",
+      "serverName": "Amaka",
+      "status": "new",
+      "timerLabel": "0:20",
+      "items": [
+        { "quantity": 1, "name": "Fried rice", "note": "With chicken", "done": false },
+        { "quantity": 1, "name": "Chapman", "note": "Less ice", "done": false }
+      ]
+    },
+    {
+      "id": "t-2053",
+      "tableNumber": 9,
+      "orderId": "ORD-2053",
+      "location": "Terrace",
+      "serverName": "Tunde",
+      "status": "new",
+      "timerLabel": "0:45",
+      "items": [
+        { "quantity": 2, "name": "Suya platter", "note": null, "done": false },
+        { "quantity": 1, "name": "Zobo", "note": null, "done": false }
+      ]
+    },
+    {
+      "id": "t-2050",
+      "tableNumber": 3,
+      "orderId": "ORD-2050",
+      "location": "Main hall",
+      "serverName": "Tunde",
+      "status": "preparing",
+      "timerLabel": "4:10",
+      "items": [
+        { "quantity": 2, "name": "Small chops", "note": "Puff-puff, samosa", "done": false }
+      ]
+    },
+    {
+      "id": "t-2043",
+      "tableNumber": 2,
+      "orderId": "ORD-2043",
+      "location": "Main hall",
+      "serverName": "Tunde",
+      "status": "preparing",
+      "timerLabel": "21:40",
+      "items": [
+        { "quantity": 1, "name": "Pounded yam & egusi", "note": "Assorted meat", "done": false }
+      ]
+    },
+    {
+      "id": "t-2048",
+      "tableNumber": 6,
+      "orderId": "ORD-2048",
+      "location": "VIP 1",
+      "serverName": "Amaka",
+      "status": "preparing",
+      "timerLabel": "9:05",
+      "items": [
+        { "quantity": 1, "name": "Catfish peppersoup", "note": "Large", "done": true },
+        { "quantity": 1, "name": "Pounded yam", "note": null, "done": false },
+        { "quantity": 2, "name": "Chapman", "note": null, "done": false }
+      ]
+    },
+    {
+      "id": "t-2051",
+      "tableNumber": 8,
+      "orderId": "ORD-2051",
+      "location": "Bar 1",
+      "serverName": "Chinedu",
+      "status": "preparing",
+      "timerLabel": "2:30",
+      "items": [
+        { "quantity": 1, "name": "Jollof rice", "note": "Party pack", "done": false }
+      ]
+    },
+    {
+      "id": "t-2044",
+      "tableNumber": 4,
+      "orderId": "ORD-2044",
+      "location": "Terrace",
+      "serverName": "Tunde",
+      "status": "ready",
+      "timerLabel": "Ready 3:00",
+      "items": [
+        { "quantity": 2, "name": "Catfish peppersoup", "note": "Large · extra yaji", "done": true },
+        { "quantity": 1, "name": "Fried rice", "note": "With chicken", "done": true }
+      ]
+    },
+    {
+      "id": "t-2039",
+      "tableNumber": 11,
+      "orderId": "ORD-2039",
+      "location": "Main hall",
+      "serverName": "Chinedu",
+      "status": "ready",
+      "timerLabel": "Ready 6:40",
+      "items": [
+        { "quantity": 1, "name": "Ofada rice & stew", "note": null, "done": true }
+      ]
+    }
+  ]
+}

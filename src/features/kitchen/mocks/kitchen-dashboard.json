@@ -1,0 +1,41 @@
+{
+  "heading": {
+    "title": "Today in the kitchen",
+    "subtitle": "Saturday, 5 Dec · opened 11:00 am · updates live"
+  },
+  "kpis": [
+    { "label": "Orders today", "value": "142", "delta": "+18 vs yesterday", "deltaDirection": "up" },
+    { "label": "Avg prep time", "value": "18 min", "delta": "2 min faster", "deltaDirection": "up" },
+    { "label": "Late right now", "value": "1", "delta": "within target", "deltaDirection": "neutral" },
+    { "label": "Cancelled today", "value": "2", "delta": "same as yesterday", "deltaDirection": "neutral" }
+  ],
+  "ordersByHour": {
+    "peakLabel": "Peak: 6 pm · 35 orders",
+    "nowLabel": "Now · 19 so far",
+    "max": 35,
+    "data": [
+      { "hour": "1pm", "value": 14 },
+      { "hour": "2pm", "value": 18 },
+      { "hour": "3pm", "value": 12 },
+      { "hour": "4pm", "value": 9 },
+      { "hour": "5pm", "value": 22 },
+      { "hour": "6pm", "value": 35 },
+      { "hour": "Now", "value": 19, "now": true }
+    ]
+  },
+  "slowestDishes": {
+    "targetLabel": "target 20 min",
+    "dishes": [
+      { "name": "Assorted meat peppersoup", "orders": 24, "avgTime": "26 min", "pct": 87 },
+      { "name": "Pounded yam & egusi", "orders": 19, "avgTime": "22 min", "pct": 74 },
+      { "name": "Catfish peppersoup", "orders": 31, "avgTime": "19 min", "pct": 64 },
+      { "name": "Jollof rice", "orders": 27, "avgTime": "14 min", "pct": 47 }
+    ]
+  },
+  "stations": [
+    { "name": "Soups & peppersoup", "status": "3 tickets · 1 late", "late": true },
+    { "name": "Grill", "status": "1 ticket", "late": false },
+    { "name": "Rice & swallow", "status": "2 tickets", "late": false },
+    { "name": "Drinks", "status": "Clear", "late": false }
+  ]
+}

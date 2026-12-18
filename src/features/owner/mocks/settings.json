@@ -1,0 +1,47 @@
+{
+  "profile": {
+    "firstName": "Adaeze",
+    "lastName": "Nwosu",
+    "email": "adaeze@peppersoupvilla.com",
+    "phone": "+234 801 234 5678",
+    "restaurantName": "The Peppersoup Villa",
+    "restaurantType": "Casual Dining",
+    "cuisineType": "Nigerian",
+    "state": "Lagos",
+    "lga": "Lekki",
+    "address": "15 Admiralty Way, Lekki Phase 1"
+  },
+  "preferences": {
+    "currency": "NGN",
+    "language": "English",
+    "timezone": "Africa/Lagos",
+    "orderNotifications": true,
+    "callNotifications": true,
+    "dailyReport": false,
+    "lowStockAlert": true
+  },
+  "taxes": [
+    { "id": "tax-1", "name": "VAT", "rate": 7.5, "enabled": true, "appliedTo": "All items" },
+    { "id": "tax-2", "name": "Service Charge", "rate": 10.0, "enabled": true, "appliedTo": "All items" }
+  ],
+  "billing": {
+    "plan": "Pro",
+    "billingCycle": "Monthly",
+    "nextBillingDate": "Jan 7, 2027",
+    "amount": "₦29,000/month",
+    "card": { "last4": "4242", "brand": "Visa", "expiry": "09/27" }
+  },
+  "staff": [
+    { "id": "stf-1", "name": "Adeola Okafor", "role": "Waiter", "email": "adeola@peppersoupvilla.com", "status": "active" },
+    { "id": "stf-2", "name": "Chukwuemeka Eze", "role": "Waiter", "email": "chukwu@peppersoupvilla.com", "status": "active" },
+    { "id": "stf-3", "name": "Fatima Musa", "role": "Waiter", "email": "fatima@peppersoupvilla.com", "status": "active" },
+    { "id": "stf-4", "name": "Ibrahim Yusuf", "role": "Kitchen Staff", "email": "ibrahim@peppersoupvilla.com", "status": "inactive" }
+  ],
+  "auditLog": [
+    { "id": "log-1", "action": "Menu item added", "detail": "Oxtail Peppersoup added to Peppersoup category", "user": "Adaeze N.", "time": "12:14 pm", "date": "Dec 7, 2026" },
+    { "id": "log-2", "action": "Order advanced", "detail": "Order #1234 moved to Ready", "user": "Fatima M.", "time": "12:08 pm", "date": "Dec 7, 2026" },
+    { "id": "log-3", "action": "Table added", "detail": "Table 8 (4 seats) added", "user": "Adaeze N.", "time": "11:45 am", "date": "Dec 7, 2026" },
+    { "id": "log-4", "action": "Staff invited", "detail": "Ibrahim Yusuf invited as Kitchen Staff", "user": "Adaeze N.", "time": "10:30 am", "date": "Dec 7, 2026" },
+    { "id": "log-5", "action": "Settings updated", "detail": "Service charge updated to 10%", "user": "Adaeze N.", "time": "09:15 am", "date": "Dec 7, 2026" }
+  ]
+}

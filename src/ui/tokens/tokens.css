@@ -1,0 +1,235 @@
+/* Servd design tokens */
+
+[data-theme="light"],
+:root {
+  /* ── Colour: Text ── */
+  --color-text-primary:   #1f1d1a;
+  --color-text-secondary: #514f4b;
+  --color-text-muted:     #86847f;
+  --color-text-disabled:  #b4b1ac;
+  --color-text-on-dark:   #ffffff;
+  --color-text-danger:    #c21f1f;
+  --color-text-link:      #1e3a8a;
+
+  /* ── Colour: Brand ── */
+  --color-brand-primary:       #1e3a8a;
+  --color-brand-primary-hover: #1e40af;
+  --color-brand-primary-muted: #dbeafe;
+
+  /* ── Colour: Page & Panel ── */
+  --color-page-bg:    #f5f5f4;
+  --color-panel-bg:   #ffffff;
+
+  /* ── Toast (Figma ServdToast 2144:1417) ── */
+  --color-toast-bg:     #1f1d1a;
+  --color-toast-fg:     #ffffff;
+  --shadow-toast:       0px 2px 6px 0px #0000000f, 0px 12px 32px 0px #0f121a1f;
+  --color-overlay:    rgba(0, 0, 0, 0.32);
+
+  /* ── Reports & finance (Figma Servd variables) ── */
+  --color-kbd-bg:          #efefed;
+  --color-badge-bg:        #dce6fb;
+  --color-nav-item-active: #e4e4e1;
+  --color-chart-bar:       #dce6fb;
+  --color-tooltip-bg:      #1f1d1a;
+  --color-paid-bg:         #ddf3e4;
+  --color-paid-fg:         #1b6b3a;
+  --color-done-fg:         #11632f;
+  --color-passed-fg:       #8a3c07;
+  /* Waiter (Figma 6006) */
+  --color-w-info-bg:       #eef2fb;
+  --color-w-neutral-bg:    #f3f4f6;
+  --color-w-neutral-fg:    #2a2e36;
+  --color-w-negative-fg:   #a11e23;
+  --color-w-free-dot:      #15171c;
+  --color-w-go:            #157f3d;
+  --color-w-badge:         #c21f1f;
+  --color-w-pink-bg:       #fbe1ec;
+  --color-w-pink-fg:       #a3245a;
+  --color-w-scrim:         #0d0d1473;
+  --shadow-w-switch:       0 1px 3px 0 #00000014;
+  --color-method-transfer: #6b8fed;
+  --color-method-ussd:     #b5c7f5;
+  --shadow-drawer:         -8px 0 16px 0 #0000002e;
+
+  /* ── Colour: Border ── */
+  --color-border-subtle: #e1e0dc;
+  --color-border-strong: #c8c6c0;
+  --color-border-focus:  #1e3a8a;
+
+  /* ── Colour: Status — Positive ── */
+  --color-positive-bg:     #ecf7f0;
+  --color-positive-fg:     #157f3d;
+  --color-positive-border: #c5e6d1;
+  --color-positive-solid:  #15803d;
+
+  /* ── Colour: Status — Warning ── */
+  --color-warning-bg:     #fef6e7;
+  --color-warning-fg:     #b54708;
+  --color-warning-border: #f7ddb0;
+  --color-warning-solid:  #d97706;
+
+  /* ── Colour: Status — Negative / Danger ── */
+  --color-negative-bg:     #fdeeee;
+  --color-negative-fg:     #c4282d;
+  --color-negative-border: #f4c8ca;
+  --color-negative-solid:  #dc2626;
+
+  /* ── Colour: Status — Info ── */
+  --color-info-bg:     #eff6ff;
+  --color-info-fg:     #1d4ed8;
+  --color-info-border: #bfdbfe;
+  --color-info-solid:  #2563eb;
+
+  /* ── Colour: Kitchen ticket states ── */
+  --color-ticket-new:      #f5f5f4;
+  --color-ticket-preparing:#fef6e7;
+  --color-ticket-late:     #fdeeee;
+  --color-ticket-ready:    #ecf7f0;
+
+  /* ── Colour: Interactive ── */
+  --color-action-primary:       #1e3a8a;
+  --color-action-primary-hover: #1e40af;
+  --color-action-secondary-bg:  #ffffff;
+  --color-action-secondary-border: #e1e0dc;
+  --color-action-secondary-hover: #f5f5f4;
+  --color-action-ghost-hover:   #f5f5f4;
+  --color-action-destructive:   #dc2626;
+  --color-action-destructive-hover: #b91c1c;
+
+  /* ── Radius ── */
+  --radius-input:  8px;
+  --radius-card:   16px;
+  --radius-drawer: 20px;
+  --radius-pill:   999px;
+
+  /* ── Spacing (4pt grid) ── */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  --gutter-mobile:  16px;
+  --gutter-desktop: 24px;
+  --card-padding:   20px;
+
+  /* ── Typography ── */
+  --font-display: 'Staatliches', sans-serif;  /* customer menu only */
+  --font-body:    'Geist', sans-serif;        /* all owner/staff/waiter/kitchen UI */
+
+  /* ── Motion ── */
+  --motion-drawer:   240ms;
+  --motion-drawer-out: 200ms;
+  --motion-card:     200ms;
+  --motion-status:   150ms;
+  --easing-out:      cubic-bezier(0.0, 0.0, 0.2, 1);
+  --easing-in-out:   cubic-bezier(0.4, 0.0, 0.2, 1);
+
+  /* ── Elevation ── */
+  --shadow-0: none;
+  --shadow-1: 0 4px 16px rgba(0, 0, 0, 0.08), 0 1px 4px rgba(0, 0, 0, 0.04);
+  --shadow-2: 0 8px 32px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="dark"] {
+  /* ── Colour: Text ── */
+  --color-text-primary:   #f2f0ed;
+  --color-text-secondary: #c8c5bf;
+  --color-text-muted:     #8c8980;
+  --color-text-disabled:  #5a5752;
+  --color-text-on-dark:   #ffffff;
+  --color-text-danger:    #f87171;
+  --color-text-link:      #93c5fd;
+
+  /* ── Colour: Brand ── */
+  --color-brand-primary:       #3b6fe8;
+  --color-brand-primary-hover: #4f7ef0;
+  --color-brand-primary-muted: #1e3a8a40;
+
+  /* ── Colour: Page & Panel ── */
+  --color-page-bg:    #111110;
+  --color-panel-bg:   #1c1b19;
+
+  /* ── Toast: lifted off the dark page so it doesn't sink into it ── */
+  --color-toast-bg:     #2c2a26;
+  --color-toast-fg:     #ffffff;
+  --shadow-toast:       inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0px 2px 6px 0px #00000040, 0px 12px 32px 0px #00000066;
+  --color-overlay:    rgba(0, 0, 0, 0.56);
+
+  /* ── Reports & finance ── */
+  --color-kbd-bg:          #2a2926;
+  --color-badge-bg:        #1e3a8a59;
+  --color-nav-item-active: #2c2a26;
+  --color-chart-bar:       #2b3f72;
+  --color-tooltip-bg:      #3a3833;
+  --color-paid-bg:         #0d2b18;
+  --color-paid-fg:         #4ade80;
+  --color-done-fg:         #4ade80;
+  --color-passed-fg:       #fbbf24;
+  /* Waiter (Figma 6006) */
+  --color-w-info-bg:       #15213d;
+  --color-w-neutral-bg:    #26282d;
+  --color-w-neutral-fg:    #d4d6db;
+  --color-w-negative-fg:   #fca5a5;
+  --color-w-free-dot:      #e5e7eb;
+  --color-w-go:            #16a34a;
+  --color-w-badge:         #dc2626;
+  --color-w-pink-bg:       #4a1d31;
+  --color-w-pink-fg:       #f9a8d4;
+  --color-w-scrim:         #000000a6;
+  --shadow-w-switch:       0 1px 3px 0 #00000066;
+  --color-method-transfer: #6b8fed;
+  --color-method-ussd:     #b5c7f5;
+  --shadow-drawer:         -8px 0 24px 0 #00000080;
+
+  /* ── Colour: Border ── */
+  --color-border-subtle: #2e2c29;
+  --color-border-strong: #403e3a;
+  --color-border-focus:  #3b6fe8;
+
+  /* ── Colour: Status — Positive ── */
+  --color-positive-bg:     #0d2b18;
+  --color-positive-fg:     #4ade80;
+  --color-positive-border: #166534;
+  --color-positive-solid:  #16a34a;
+
+  /* ── Colour: Status — Warning ── */
+  --color-warning-bg:     #2d1a06;
+  --color-warning-fg:     #fbbf24;
+  --color-warning-border: #92400e;
+  --color-warning-solid:  #d97706;
+
+  /* ── Colour: Status — Negative / Danger ── */
+  --color-negative-bg:     #2d0909;
+  --color-negative-fg:     #f87171;
+  --color-negative-border: #991b1b;
+  --color-negative-solid:  #dc2626;
+
+  /* ── Colour: Status — Info ── */
+  --color-info-bg:     #0c1d3d;
+  --color-info-fg:     #93c5fd;
+  --color-info-border: #1e3a8a;
+  --color-info-solid:  #2563eb;
+
+  /* ── Colour: Kitchen ticket states ── */
+  --color-ticket-new:      #1c1b19;
+  --color-ticket-preparing:#2d1a06;
+  --color-ticket-late:     #2d0909;
+  --color-ticket-ready:    #0d2b18;
+
+  /* ── Colour: Interactive ── */
+  --color-action-primary:       #3b6fe8;
+  --color-action-primary-hover: #4f7ef0;
+  --color-action-secondary-bg:  #1c1b19;
+  --color-action-secondary-border: #2e2c29;
+  --color-action-secondary-hover: #252422;
+  --color-action-ghost-hover:   #252422;
+  --color-action-destructive:   #dc2626;
+  --color-action-destructive-hover: #b91c1c;
+}

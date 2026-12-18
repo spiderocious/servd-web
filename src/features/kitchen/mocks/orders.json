@@ -1,0 +1,85 @@
+{
+  "orders": [
+    {
+      "id": "ord-001",
+      "tableNumber": 4,
+      "orderId": "#1234",
+      "timer": "08:32",
+      "late": false,
+      "status": "new",
+      "items": [
+        { "quantity": 2, "name": "Catfish Peppersoup", "note": "Extra spicy" },
+        { "quantity": 1, "name": "Pounded Yam" },
+        { "quantity": 1, "name": "Chapman" }
+      ]
+    },
+    {
+      "id": "ord-002",
+      "tableNumber": 7,
+      "orderId": "#1235",
+      "timer": "24:15",
+      "late": true,
+      "status": "preparing",
+      "items": [
+        { "quantity": 3, "name": "Goat Meat Peppersoup" },
+        { "quantity": 2, "name": "Eba (Garri)" }
+      ],
+      "allergyNote": "No pepper — customer is allergic"
+    },
+    {
+      "id": "ord-003",
+      "tableNumber": 2,
+      "orderId": "#1236",
+      "timer": "15:00",
+      "late": false,
+      "status": "preparing",
+      "items": [
+        { "quantity": 1, "name": "Oxtail Peppersoup" },
+        { "quantity": 1, "name": "Amala" },
+        { "quantity": 2, "name": "Zobo" }
+      ]
+    },
+    {
+      "id": "ord-004",
+      "tableNumber": 11,
+      "orderId": "#1237",
+      "timer": "02:00",
+      "late": false,
+      "status": "ready",
+      "items": [
+        { "quantity": 1, "name": "Chicken Peppersoup", "done": true },
+        { "quantity": 1, "name": "Pounded Yam", "done": true }
+      ]
+    },
+    {
+      "id": "ord-005",
+      "tableNumber": 5,
+      "orderId": "#1238",
+      "timer": "11:40",
+      "late": false,
+      "status": "new",
+      "items": [
+        { "quantity": 2, "name": "Peppered Gizzard" },
+        { "quantity": 1, "name": "Grilled Chicken" },
+        { "quantity": 1, "name": "Chapman" }
+      ]
+    },
+    {
+      "id": "ord-006",
+      "tableNumber": 9,
+      "orderId": "#1239",
+      "timer": "06:00",
+      "late": false,
+      "status": "ready",
+      "items": [
+        { "quantity": 2, "name": "Catfish Peppersoup", "done": true },
+        { "quantity": 2, "name": "Eba (Garri)", "done": true }
+      ]
+    }
+  ],
+  "stats": {
+    "avgPrepTime": "18 mins",
+    "ordersToday": 47,
+    "pendingOrders": 4
+  }
+}

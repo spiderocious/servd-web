@@ -1,0 +1,133 @@
+{
+  "summary": {
+    "stats": [
+      { "title": "No. of sales", "value": "412", "delta": "6.2%" },
+      { "title": "Total sales value", "value": "₦5,240,250", "delta": "12.4%" },
+      { "title": "Items sold", "value": "1,286", "delta": "4.9%" },
+      { "title": "Average prep time", "value": "18 mins", "sub": "2 mins faster than the week before" }
+    ],
+    "best": { "name": "Catfish peppersoup", "amount": "₦1,182,500", "sub": "215 sold · 24.6% of gross sales" },
+    "lowest": { "name": "Rabbit peppersoup", "amount": "₦39,000", "sub": "6 sold · 0.8% of gross sales" },
+    "months": [
+      { "short": "JAN", "name": "January", "gross": 9.8, "items": 2630 },
+      { "short": "FEB", "name": "February", "gross": 10.4, "items": 2760 },
+      { "short": "MAR", "name": "March", "gross": 12.1, "items": 3200 },
+      { "short": "APR", "name": "April", "gross": 11.2, "items": 2970 },
+      { "short": "MAY", "name": "May", "gross": 12.8, "items": 3380 },
+      { "short": "JUN", "name": "June", "gross": 13.5, "items": 3540 },
+      { "short": "JUL", "name": "July", "gross": 14.9, "items": 3900 },
+      { "short": "AUG", "name": "August", "gross": 15.6, "items": 4080 },
+      { "short": "SEP", "name": "September", "gross": 16.2, "items": 4230 },
+      { "short": "OCT", "name": "October", "gross": 17.9, "items": 4660 },
+      { "short": "NOV", "name": "November", "gross": 19.4, "items": 5020 },
+      { "short": "DEC", "name": "December", "gross": 2.87, "items": 770, "partial": true }
+    ],
+    "top": [
+      { "rank": 1, "name": "Catfish peppersoup", "category": "Peppersoup", "sold": "215", "gross": "₦1,182,500", "share": "24.6%" },
+      { "rank": 2, "name": "Jollof rice", "category": "Rice dishes", "sold": "238", "gross": "₦833,000", "share": "17.3%" },
+      { "rank": 3, "name": "Goat meat peppersoup", "category": "Peppersoup", "sold": "142", "gross": "₦710,000", "share": "14.8%" },
+      { "rank": 4, "name": "Chapman", "category": "Drinks", "sold": "186", "gross": "₦372,000", "share": "7.7%" },
+      { "rank": 5, "name": "Suya", "category": "Grills", "sold": "96", "gross": "₦336,000", "share": "7.0%" }
+    ]
+  },
+  "sales": {
+    "stats": [
+      { "title": "Gross sales", "value": "₦4,812,500", "delta": "11.8%", "sub": "Menu prices before anything is taken off" },
+      { "title": "Discounts", "value": "₦96,000", "sub": "Happy hour and staff meals" },
+      { "title": "Refunds", "value": "₦58,500", "sub": "11 orders" },
+      { "title": "Net sales", "value": "₦4,658,000", "delta": "12.0%", "sub": "Gross minus discounts and refunds" },
+      { "title": "VAT collected (7.5%)", "value": "₦349,350", "sub": "On net sales" },
+      { "title": "Service charge (5%)", "value": "₦232,900", "sub": "On net sales" },
+      { "title": "Total sales value", "value": "₦5,240,250", "delta": "12.4%", "sub": "What guests paid" },
+      { "title": "Items sold", "value": "1,286", "delta": "4.9%", "sub": "Across 412 sales" }
+    ],
+    "items": [
+      { "name": "Catfish peppersoup", "category": "Peppersoup", "qty": "215", "gross": "₦1,182,500", "discounts": "−₦22,000", "refunds": "−₦11,000", "net": "₦1,149,500" },
+      { "name": "Jollof rice", "category": "Rice dishes", "qty": "238", "gross": "₦833,000", "discounts": "−₦18,000", "refunds": "—", "net": "₦815,000" },
+      { "name": "Goat meat peppersoup", "category": "Peppersoup", "qty": "142", "gross": "₦710,000", "discounts": "−₦10,000", "refunds": "−₦5,000", "net": "₦695,000" },
+      { "name": "Chapman", "category": "Drinks", "qty": "186", "gross": "₦372,000", "discounts": "−₦6,000", "refunds": "−₦4,000", "net": "₦362,000" },
+      { "name": "Suya", "category": "Grills", "qty": "96", "gross": "₦336,000", "discounts": "−₦4,000", "refunds": "—", "net": "₦332,000" },
+      { "name": "Pounded yam & egusi", "category": "Swallows & soups", "qty": "120", "gross": "₦300,000", "discounts": "—", "refunds": "−₦2,500", "net": "₦297,500" },
+      { "name": "Puff-puff", "category": "Small chops", "qty": "104", "gross": "₦249,600", "discounts": "−₦2,400", "refunds": "—", "net": "₦247,200" },
+      { "name": "Rabbit peppersoup", "category": "Peppersoup", "qty": "6", "gross": "₦39,000", "discounts": "—", "refunds": "—", "net": "₦39,000" }
+    ],
+    "categories": [
+      { "name": "Peppersoup", "category": "3 items", "qty": "363", "gross": "₦1,931,500", "discounts": "−₦32,000", "refunds": "−₦16,000", "net": "₦1,883,500" },
+      { "name": "Rice dishes", "category": "1 item", "qty": "238", "gross": "₦833,000", "discounts": "−₦18,000", "refunds": "—", "net": "₦815,000" },
+      { "name": "Drinks", "category": "1 item", "qty": "186", "gross": "₦372,000", "discounts": "−₦6,000", "refunds": "−₦4,000", "net": "₦362,000" },
+      { "name": "Grills", "category": "1 item", "qty": "96", "gross": "₦336,000", "discounts": "−₦4,000", "refunds": "—", "net": "₦332,000" },
+      { "name": "Swallows & soups", "category": "1 item", "qty": "120", "gross": "₦300,000", "discounts": "—", "refunds": "−₦2,500", "net": "₦297,500" },
+      { "name": "Small chops", "category": "1 item", "qty": "104", "gross": "₦249,600", "discounts": "−₦2,400", "refunds": "—", "net": "₦247,200" }
+    ]
+  },
+  "orders": {
+    "stats": [
+      { "title": "Orders", "value": "412", "delta": "6.2%", "sub": "Paid orders in the period" },
+      { "title": "Average order value", "value": "₦12,719", "delta": "5.8%", "sub": "Incl. VAT and service charge" },
+      { "title": "Items per order", "value": "3.1", "sub": "On average" },
+      { "title": "Largest order", "value": "₦86,400", "sub": "#SV-2468 · VIP 1 · 2 Dec" }
+    ],
+    "rows": [
+      { "id": "SV-2481", "table": "Table 4", "channel": "dine-in", "date": "4 Dec · 9:42 pm", "items": "4", "subtotal": "₦18,400", "vat": "₦1,380", "service": "₦920", "total": "₦20,700", "payment": "Card" },
+      { "id": "SV-2480", "table": "VIP 1", "channel": "dine-in", "date": "4 Dec · 9:15 pm", "items": "7", "subtotal": "₦52,800", "vat": "₦3,960", "service": "₦2,640", "total": "₦59,400", "payment": "Transfer" },
+      { "id": "SV-2479", "table": "Table 1", "channel": "dine-in", "date": "4 Dec · 8:58 pm", "items": "2", "subtotal": "₦9,600", "vat": "₦720", "service": "₦480", "total": "₦10,800", "payment": "USSD" },
+      { "id": "SV-2477", "table": "Bar 1", "channel": "counter", "date": "4 Dec · 8:07 pm", "items": "1", "subtotal": "₦3,200", "vat": "₦240", "service": "₦160", "total": "₦3,600", "payment": "Cash" },
+      { "id": "SV-2476", "table": "Table 5", "channel": "dine-in", "date": "4 Dec · 7:46 pm", "items": "7", "subtotal": "₦26,400", "vat": "₦1,980", "service": "₦1,320", "total": "₦29,700", "payment": "Card" },
+      { "id": "SV-2475", "table": "Table 3", "channel": "dine-in", "date": "4 Dec · 7:20 pm", "items": "2", "subtotal": "₦11,200", "vat": "₦840", "service": "₦560", "total": "₦12,600", "payment": "Transfer" },
+      { "id": "SV-2474", "table": "Table 4", "channel": "dine-in", "date": "3 Dec · 10:12 pm", "items": "6", "subtotal": "₦31,600", "vat": "₦2,370", "service": "₦1,580", "total": "₦35,550", "payment": "Card" },
+      { "id": "SV-2468", "table": "VIP 1", "channel": "dine-in", "date": "2 Dec · 9:30 pm", "items": "11", "subtotal": "₦76,800", "vat": "₦5,760", "service": "₦3,840", "total": "₦86,400", "payment": "Transfer" }
+    ]
+  },
+  "payments": {
+    "methods": [
+      { "name": "Card", "key": "card", "share": 58, "amount": "₦3,039,345", "count": "239 payments", "color": "var(--color-brand-primary)" },
+      { "name": "Bank transfer", "key": "transfer", "share": 31, "amount": "₦1,624,478", "count": "128 payments", "color": "var(--color-method-transfer)" },
+      { "name": "USSD", "key": "ussd", "share": 8, "amount": "₦419,220", "count": "33 payments", "color": "var(--color-method-ussd)" },
+      { "name": "Cash", "key": "cash", "share": 3, "amount": "₦157,207", "count": "12 payments", "color": "var(--color-border-subtle)" }
+    ],
+    "rows": [
+      { "time": "4 Dec · 9:43 pm", "order": "SV-2481", "method": "Card •• 4417", "key": "card", "ref": "SV-PAY-3K7D21XA", "amount": "₦20,700", "status": "successful" },
+      { "time": "4 Dec · 9:16 pm", "order": "SV-2480", "method": "Bank transfer · GTBank", "key": "transfer", "ref": "SV-PAY-9QW2E8LM", "amount": "₦59,400", "status": "successful" },
+      { "time": "4 Dec · 8:59 pm", "order": "SV-2479", "method": "USSD · *737#", "key": "ussd", "ref": "SV-PAY-4HN6P0RT", "amount": "₦10,800", "status": "successful" },
+      { "time": "4 Dec · 8:32 pm", "order": "SV-2478", "method": "Card •• 0921", "key": "card", "ref": "SV-PAY-7BX1C5VU", "amount": "₦15,750", "status": "refunded" },
+      { "time": "4 Dec · 8:08 pm", "order": "SV-2477", "method": "Cash", "key": "cash", "ref": "—", "amount": "₦3,600", "status": "successful" },
+      { "time": "4 Dec · 8:02 pm", "order": "SV-2476", "method": "Card •• 5520", "key": "card", "ref": "SV-PAY-2MF8J4QS", "amount": "₦29,700", "status": "failed" },
+      { "time": "4 Dec · 7:48 pm", "order": "SV-2476", "method": "Card •• 3310", "key": "card", "ref": "SV-PAY-8F21K9Q2", "amount": "₦29,700", "status": "successful" },
+      { "time": "4 Dec · 7:21 pm", "order": "SV-2475", "method": "Bank transfer · Access", "key": "transfer", "ref": "SV-PAY-6TR3Y9NB", "amount": "₦12,600", "status": "successful" }
+    ]
+  },
+  "waiterCalls": {
+    "stats": [
+      { "title": "Calls today", "value": "86", "delta": "12% more than last Saturday", "icon": true },
+      { "title": "Avg response time", "value": "1m 14s", "delta": "9s faster than last Saturday", "icon": true },
+      { "title": "Answered within 2 min", "value": "91%", "delta": "78 of 86 calls" },
+      { "title": "Missed or passed", "value": "3", "delta": "All picked up by another waiter" }
+    ],
+    "waiters": [
+      { "initials": "TB", "name": "Tunde Bakare", "area": "Main hall & Terrace", "answered": "24", "avg": "1m 02s", "fastest": "0:21", "passed": "0", "tone": "green" },
+      { "initials": "AO", "name": "Amaka Obi", "area": "Main hall", "answered": "21", "avg": "1m 10s", "fastest": "0:28", "passed": "1", "tone": "pink" },
+      { "initials": "SA", "name": "Seyi Adeyemi", "area": "VIP lounge", "answered": "18", "avg": "1m 31s", "fastest": "0:35", "passed": "0", "tone": "purple" },
+      { "initials": "BE", "name": "Blessing Eze", "area": "Terrace", "answered": "11", "avg": "1m 18s", "fastest": "0:30", "passed": "0", "tone": "amber" },
+      { "initials": "CO", "name": "Chidi Okafor", "area": "Bar", "answered": "12", "avg": "2m 05s", "fastest": "0:44", "passed": "2", "tone": "blue", "slow": true }
+    ],
+    "reasons": [
+      { "label": "Get the bill", "count": 33, "share": 38, "fill": 95.6 },
+      { "label": "Order more", "count": 27, "share": 31, "fill": 78 },
+      { "label": "Extra plates or cutlery", "count": 15, "share": 17, "fill": 42.8 },
+      { "label": "Something else", "count": 11, "share": 14, "fill": 35.2 }
+    ],
+    "topTables": [
+      { "table": "VIP 1 · VIP lounge", "calls": "9 calls" },
+      { "table": "Table 4 · Terrace", "calls": "7 calls" },
+      { "table": "Table 12 · Main hall", "calls": "6 calls" }
+    ],
+    "requests": [
+      { "id": "c1", "time": "7:46 pm", "table": "Table 9 · Terrace", "reason": "Order more", "note": "“Two more Star Radler, is the catfish still available?”", "by": "Tunde Bakare", "response": "0:38", "status": "progress", "guests": "4 guests", "events": [ { "label": "Tunde Bakare is on the way", "time": "7:46 pm", "kind": "brand" }, { "label": "Guest pressed “Call waiter”", "time": "7:46 pm", "kind": "grey" } ] },
+      { "id": "c2", "time": "7:31 pm", "table": "Table 2 · Main hall", "reason": "Get the bill", "note": "“We’re paying by transfer, please bring the account details.”", "by": "Tunde Bakare", "response": "2:05", "status": "done", "slow": true, "guests": "2 guests", "events": [ { "label": "Marked done by Tunde Bakare", "time": "7:36 pm", "kind": "green" }, { "label": "Answered by Tunde Bakare", "time": "7:33 pm", "kind": "brand" }, { "label": "Guest pressed “Call waiter”", "time": "7:31 pm", "kind": "grey" } ] },
+      { "id": "c3", "time": "7:28 pm", "table": "VIP 1 · VIP lounge", "reason": "Something else", "note": "“Can you dim the lights a little?”", "by": "Seyi Adeyemi", "response": "0:42", "status": "done", "guests": "6 guests", "events": [ { "label": "Marked done by Seyi Adeyemi", "time": "7:30 pm", "kind": "green" }, { "label": "Answered by Seyi Adeyemi", "time": "7:29 pm", "kind": "brand" }, { "label": "Guest pressed “Call waiter”", "time": "7:28 pm", "kind": "grey" } ] },
+      { "id": "c4", "time": "7:19 pm", "table": "Bar 1 · Bar", "reason": "Extra plates", "note": "", "by": "Chidi Okafor", "response": "3:10", "status": "passed", "slow": true, "guests": "2 guests", "events": [ { "label": "Passed on by Chidi Okafor", "time": "7:22 pm", "kind": "amber" }, { "label": "Guest pressed “Call waiter”", "time": "7:19 pm", "kind": "grey" } ] },
+      { "id": "c5", "time": "7:12 pm", "table": "Table 12 · Main hall", "reason": "Order more", "note": "“Another round of small chops.”", "by": "Amaka Obi", "response": "0:51", "status": "done", "guests": "5 guests", "events": [ { "label": "Marked done by Amaka Obi", "time": "7:16 pm", "kind": "green" }, { "label": "Answered by Amaka Obi", "time": "7:13 pm", "kind": "brand" }, { "label": "Guest pressed “Call waiter”", "time": "7:12 pm", "kind": "grey" } ] },
+      { "id": "c6", "time": "7:04 pm", "table": "Table 4 · Terrace", "reason": "Get the bill", "note": "", "by": "Blessing Eze", "response": "1:06", "status": "done", "guests": "3 guests", "events": [ { "label": "Marked done by Blessing Eze", "time": "7:09 pm", "kind": "green" }, { "label": "Answered by Blessing Eze", "time": "7:05 pm", "kind": "brand" }, { "label": "Guest pressed “Call waiter”", "time": "7:04 pm", "kind": "grey" } ] }
+    ]
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "categories": [
+    { "id": "all", "label": "All dishes", "count": 32 },
+    { "id": "peppersoup", "label": "Peppersoup", "count": 3 },
+    { "id": "rice", "label": "Rice", "count": 5 },
+    { "id": "swallow", "label": "Swallow", "count": 4 },
+    { "id": "grills", "label": "Grills", "count": 6 },
+    { "id": "drinks", "label": "Drinks", "count": 8 },
+    { "id": "small-chops", "label": "Small chops", "count": 6 },
+    { "id": "add-ons", "label": "Add-ons", "count": 12 }
+  ],
+  "offMenuNow": {
+    "count": 4,
+    "note": "3 sold out, 1 unavailable. Guests and waiters can't order them."
+  },
+  "groups": [
+    {
+      "id": "peppersoup",
+      "label": "Peppersoup",
+      "dishes": [
+        {
+          "id": "catfish-peppersoup",
+          "name": "Catfish peppersoup",
+          "meta": "Lunch · Dinner · 3 sizes · 2 add-ons",
+          "status": "available",
+          "available": true,
+          "sizes": [
+            { "id": "regular", "label": "Regular", "price": "₦4,500", "available": true },
+            { "id": "large", "label": "Large", "price": "₦6,000", "available": true }
+          ],
+          "addOns": [
+            { "id": "extra-fish", "label": "Extra fish", "price": "+₦2,000", "available": true }
+          ]
+        },
+        {
+          "id": "goat-meat-peppersoup",
+          "name": "Goat meat peppersoup",
+          "meta": "Lunch · Dinner · 2 sizes",
+          "status": "available",
+          "available": true
+        },
+        {
+          "id": "rabbit-peppersoup",
+          "name": "Rabbit peppersoup",
+          "meta": "Dinner · 1 size",
+          "status": "sold_out",
+          "available": false,
+          "untilNote": "Sold out for today · back tomorrow at 11:00 am"
+        }
+      ]
+    },
+    {
+      "id": "rice",
+      "label": "Rice",
+      "dishes": [
+        {
+          "id": "jollof-rice",
+          "name": "Jollof rice",
+          "meta": "Lunch · Dinner · 4 options · 3 add-ons",
+          "status": "available",
+          "available": true,
+          "variationNote": "Large size sold out · Regular still available",
+          "sizes": [
+            { "id": "regular", "label": "Regular", "price": "₦4,500", "available": true },
+            { "id": "large", "label": "Large", "price": "", "available": false, "note": "Sold out for today · back tomorrow" },
+            { "id": "party-pack", "label": "Party pack", "price": "₦9,500", "available": true }
+          ],
+          "addOns": [
+            { "id": "chicken", "label": "Chicken", "price": "+₦2,500", "available": true },
+            { "id": "plantain", "label": "Plantain (dodo)", "price": "", "available": false, "note": "Sold out until 6:00 pm" },
+            { "id": "coleslaw", "label": "Coleslaw", "price": "+₦600", "available": true }
+          ]
+        },
+        {
+          "id": "fried-rice",
+          "name": "Fried rice",
+          "meta": "Lunch · Dinner · 3 options",
+          "status": "available",
+          "available": true
+        },
+        {
+          "id": "ofada-rice-stew",
+          "name": "Ofada rice & stew",
+          "meta": "Lunch · 1 size",
+          "status": "unavailable",
+          "available": false,
+          "untilNote": "Unavailable until someone turns it back on"
+        }
+      ]
+    },
+    {
+      "id": "add-ons",
+      "label": "Add-ons",
+      "dishes": [
+        {
+          "id": "extra-fish",
+          "name": "Extra fish",
+          "meta": "+₦2,000 · on 2 dishes",
+          "status": "available",
+          "available": true
+        },
+        {
+          "id": "extra-ponmo",
+          "name": "Extra ponmo",
+          "meta": "+₦400 · on 3 dishes",
+          "status": "sold_out",
+          "available": false,
+          "untilNote": "Sold out until 6:00 pm"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "orders": [
+    {
+      "id": "ord-010",
+      "tableNumber": 4,
+      "orderId": "#1234",
+      "placedTime": "12:14 pm",
+      "meta": "3 items",
+      "total": "₦8,200",
+      "paymentStatus": "unpaid",
+      "status": "preparing",
+      "timerLabel": "12:00",
+      "items": [
+        { "quantity": 2, "name": "Catfish Peppersoup", "options": "Extra spicy", "price": "₦7,000" },
+        { "quantity": 1, "name": "Chapman", "price": "₦1,200" }
+      ]
+    },
+    {
+      "id": "ord-011",
+      "tableNumber": 7,
+      "orderId": "#1235",
+      "placedTime": "12:08 pm",
+      "meta": "2 items",
+      "total": "₦5,000",
+      "paymentStatus": "paid",
+      "status": "ready",
+      "items": [
+        { "quantity": 1, "name": "Goat Meat Peppersoup", "price": "₦4,200" },
+        { "quantity": 1, "name": "Zobo", "price": "₦800" }
+      ]
+    },
+    {
+      "id": "ord-012",
+      "tableNumber": 2,
+      "orderId": "#1233",
+      "placedTime": "11:58 am",
+      "meta": "5 items",
+      "total": "₦14,800",
+      "paymentStatus": "unpaid",
+      "status": "incoming",
+      "items": [
+        { "quantity": 2, "name": "Oxtail Peppersoup", "price": "₦11,000" },
+        { "quantity": 1, "name": "Amala", "price": "₦900" },
+        { "quantity": 2, "name": "Zobo", "price": "₦1,600" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "areas": [
+    { "id": "main-hall", "name": "Main hall", "tableCount": 7 },
+    { "id": "terrace", "name": "Terrace", "tableCount": 5 },
+    { "id": "vip-lounge", "name": "VIP lounge", "tableCount": 2 },
+    { "id": "bar", "name": "Bar", "tableCount": 4 }
+  ],
+  "tables": [
+    {
+      "id": "tbl-1",
+      "tag": "T1",
+      "name": "Table 1",
+      "subtitle": "Window seat",
+      "area": "Main hall",
+      "seats": 4,
+      "qrUrl": "servd.to/peppersoup-t01",
+      "status": "ordering",
+      "scansToday": 18
+    },
+    {
+      "id": "tbl-2",
+      "tag": "T2",
+      "name": "Table 2",
+      "subtitle": null,
+      "area": "Main hall",
+      "seats": 4,
+      "qrUrl": "servd.to/peppersoup-t02",
+      "status": "free",
+      "scansToday": 9
+    },
+    {
+      "id": "tbl-3",
+      "tag": "T3",
+      "name": "Table 3",
+      "subtitle": null,
+      "area": "Main hall",
+      "seats": 2,
+      "qrUrl": "servd.to/peppersoup-t03",
+      "status": "free",
+      "scansToday": 6
+    },
+    {
+      "id": "tbl-4",
+      "tag": "T4",
+      "name": "Table 4",
+      "subtitle": "Corner by the fan",
+      "area": "Terrace",
+      "seats": 6,
+      "qrUrl": "servd.to/peppersoup-t04",
+      "status": "ordering",
+      "scansToday": 22
+    },
+    {
+      "id": "tbl-5",
+      "tag": "T5",
+      "name": "Table 5",
+      "subtitle": null,
+      "area": "Terrace",
+      "seats": 4,
+      "qrUrl": "servd.to/peppersoup-t05",
+      "status": "free",
+      "scansToday": 3
+    },
+    {
+      "id": "vip-1",
+      "tag": "V1",
+      "name": "VIP 1",
+      "subtitle": "Private room",
+      "area": "VIP lounge",
+      "seats": 8,
+      "qrUrl": "servd.to/peppersoup-vip1",
+      "status": "ordering",
+      "scansToday": 11
+    },
+    {
+      "id": "bar-1",
+      "tag": "B1",
+      "name": "Bar 1",
+      "subtitle": null,
+      "area": "Bar",
+      "seats": 2,
+      "qrUrl": "servd.to/peppersoup-bar1",
+      "status": "paused",
+      "scansToday": null
+    }
+  ],
+  "menuGroups": [
+    { "id": "lunch", "name": "Lunch menu", "schedule": "Mon to Fri · 11am to 4pm", "selected": true },
+    { "id": "dinner", "name": "Dinner menu", "schedule": "Every day · 4pm to 11pm", "selected": true },
+    { "id": "drinks", "name": "Drinks & cocktails", "schedule": "All day", "selected": true },
+    { "id": "brunch", "name": "Weekend brunch", "schedule": "Sat and Sun · 10am to 2pm · Off", "selected": false }
+  ],
+  "ctaOptions": [
+    "Scan to order & pay",
+    "Scan to see the menu",
+    "Scan to order",
+    "Scan to pay your bill"
+  ],
+  "branch": "Lekki Phase 1"
+}

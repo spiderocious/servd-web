@@ -1,0 +1,9 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Close">
+<rect width="36" height="36" fill="#F4F7FE"/>
+<g id="Vector">
+<path d="M12.5 12.5L23.5 23.5ZM23.5 12.5L12.5 23.5Z" fill="black"/>
+<path d="M12.5 12.5L23.5 23.5M23.5 12.5L12.5 23.5" stroke-width="1.6" stroke-linecap="round" stroke="#1F1D1A"/>
+</g>
+</g>
+</svg>

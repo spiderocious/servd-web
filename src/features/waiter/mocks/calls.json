@@ -1,0 +1,37 @@
+{
+  "calls": [
+    {
+      "id": "call-001",
+      "tableNumber": 4,
+      "reason": "I need help ordering",
+      "location": "Main floor · Table 4",
+      "timer": "00:45",
+      "note": "They have a question about the peppersoup spice level"
+    },
+    {
+      "id": "call-002",
+      "tableNumber": 7,
+      "reason": "I want to pay",
+      "location": "Main floor · Table 7",
+      "timer": "01:12"
+    },
+    {
+      "id": "call-003",
+      "tableNumber": 11,
+      "reason": "Something is wrong with my order",
+      "location": "VIP section · Table 11",
+      "timer": "00:08",
+      "note": "Order arrived with the wrong item"
+    }
+  ],
+  "activeCall": {
+    "id": "call-001",
+    "tableNumber": 4,
+    "reason": "I need help ordering",
+    "location": "Main floor · Table 4",
+    "note": "They have a question about the peppersoup spice level",
+    "callState": "finding",
+    "etaSeconds": 95,
+    "etaTotalSeconds": 180
+  }
+}

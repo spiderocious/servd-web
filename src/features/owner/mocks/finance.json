@@ -1,0 +1,461 @@
+{
+  "stats": [
+    {
+      "title": "Total sales",
+      "value": "₦5,240,250",
+      "delta": "12.4%",
+      "sub": "What guests paid, incl. VAT and service"
+    },
+    {
+      "title": "Gross sales",
+      "value": "₦4,812,500",
+      "delta": "11.8%",
+      "sub": "Menu prices, before discounts and refunds"
+    },
+    {
+      "title": "No. of sales",
+      "value": "412",
+      "delta": "6.2%",
+      "sub": "Paid orders"
+    },
+    {
+      "title": "Taxes collected",
+      "value": "₦349,350",
+      "delta": "12.1%",
+      "sub": "VAT at 7.5% on net sales"
+    }
+  ],
+  "methods": [
+    {
+      "name": "Card",
+      "share": "58%",
+      "amount": "₦3,039,345",
+      "color": "var(--color-brand-primary)"
+    },
+    {
+      "name": "Bank transfer",
+      "share": "31%",
+      "amount": "₦1,624,478",
+      "color": "var(--color-method-transfer)"
+    },
+    {
+      "name": "USSD",
+      "share": "8%",
+      "amount": "₦419,220",
+      "color": "var(--color-method-ussd)"
+    },
+    {
+      "name": "Cash at table",
+      "share": "3%",
+      "amount": "₦157,207",
+      "color": "var(--color-border-subtle)"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "all",
+      "label": "All",
+      "count": "412"
+    },
+    {
+      "id": "paid",
+      "label": "Paid",
+      "count": "401"
+    },
+    {
+      "id": "refunded",
+      "label": "Refunded",
+      "count": "11"
+    }
+  ],
+  "sales": [
+    {
+      "id": "SV-2481",
+      "date": "4 Dec · 9:42 pm",
+      "table": "Table 4",
+      "area": "Terrace",
+      "items": 4,
+      "payment": "Card •• 4417",
+      "paidWith": "Visa •• 4417",
+      "gross": "₦18,400",
+      "vat": "₦1,380",
+      "service": "₦920",
+      "total": "₦20,700",
+      "status": "paid",
+      "ref": "SV-PAY-3K7D21XA",
+      "longDate": "Fri 4 Dec 2026 · 9:42 pm",
+      "lines": [
+        {
+          "qty": 2,
+          "name": "Catfish peppersoup",
+          "note": "₦5,500 each",
+          "amount": "₦11,000"
+        },
+        {
+          "qty": 1,
+          "name": "Jollof rice",
+          "note": "₦4,500 each",
+          "amount": "₦4,500"
+        },
+        {
+          "qty": 1,
+          "name": "Fried plantain",
+          "note": "₦2,900 each",
+          "amount": "₦2,900"
+        }
+      ],
+      "events": [
+        {
+          "label": "Paid by card",
+          "time": "9:43 pm",
+          "kind": "brand"
+        },
+        {
+          "label": "Order placed from Table 4",
+          "time": "9:42 pm",
+          "kind": "grey"
+        }
+      ]
+    },
+    {
+      "id": "SV-2480",
+      "date": "4 Dec · 9:15 pm",
+      "table": "VIP 1",
+      "area": "VIP lounge",
+      "items": 7,
+      "payment": "Bank transfer",
+      "paidWith": "Bank transfer · GTBank",
+      "gross": "₦52,800",
+      "vat": "₦3,960",
+      "service": "₦2,640",
+      "total": "₦59,400",
+      "status": "paid",
+      "ref": "SV-PAY-9QW2E8LM",
+      "longDate": "Fri 4 Dec 2026 · 9:15 pm",
+      "lines": [
+        {
+          "qty": 2,
+          "name": "Grilled croaker",
+          "note": "₦16,000 each",
+          "amount": "₦32,000"
+        },
+        {
+          "qty": 2,
+          "name": "Catfish peppersoup",
+          "note": "₦5,500 each",
+          "amount": "₦11,000"
+        },
+        {
+          "qty": 2,
+          "name": "Suya",
+          "note": "₦3,500 each · Extra pepper",
+          "amount": "₦7,000"
+        },
+        {
+          "qty": 1,
+          "name": "Zobo jug",
+          "note": "₦2,800 each",
+          "amount": "₦2,800"
+        }
+      ],
+      "events": [
+        {
+          "label": "Paid by bank transfer",
+          "time": "9:16 pm",
+          "kind": "brand"
+        },
+        {
+          "label": "Order placed from VIP 1",
+          "time": "9:15 pm",
+          "kind": "grey"
+        }
+      ]
+    },
+    {
+      "id": "SV-2479",
+      "date": "4 Dec · 8:58 pm",
+      "table": "Table 1",
+      "area": "Main hall",
+      "items": 2,
+      "payment": "USSD",
+      "paidWith": "USSD · *737#",
+      "gross": "₦9,600",
+      "vat": "₦720",
+      "service": "₦480",
+      "total": "₦10,800",
+      "status": "paid",
+      "ref": "SV-PAY-4HN6P0RT",
+      "longDate": "Fri 4 Dec 2026 · 8:58 pm",
+      "lines": [
+        {
+          "qty": 1,
+          "name": "Goat meat peppersoup",
+          "note": "₦5,000 each",
+          "amount": "₦5,000"
+        },
+        {
+          "qty": 1,
+          "name": "Fried rice",
+          "note": "₦4,600 each",
+          "amount": "₦4,600"
+        }
+      ],
+      "events": [
+        {
+          "label": "Paid by USSD",
+          "time": "8:59 pm",
+          "kind": "brand"
+        },
+        {
+          "label": "Order placed from Table 1",
+          "time": "8:58 pm",
+          "kind": "grey"
+        }
+      ]
+    },
+    {
+      "id": "SV-2478",
+      "date": "4 Dec · 8:31 pm",
+      "table": "Table 2",
+      "area": "Main hall",
+      "items": 3,
+      "payment": "Card •• 0921",
+      "paidWith": "Mastercard •• 0921",
+      "gross": "₦14,000",
+      "vat": "₦1,050",
+      "service": "₦700",
+      "total": "₦15,750",
+      "status": "refunded",
+      "ref": "SV-PAY-7BX1C5VU",
+      "longDate": "Fri 4 Dec 2026 · 8:31 pm",
+      "lines": [
+        {
+          "qty": 2,
+          "name": "Goat meat peppersoup",
+          "note": "₦5,000 each",
+          "amount": "₦10,000"
+        },
+        {
+          "qty": 1,
+          "name": "Asun",
+          "note": "₦4,000 each",
+          "amount": "₦4,000"
+        }
+      ],
+      "refund": {
+        "label": "Refund · Full order, long wait",
+        "amount": "−₦15,750"
+      },
+      "net": "₦0",
+      "events": [
+        {
+          "label": "Refund of ₦15,750 by Tunde (manager)",
+          "time": "8:52 pm",
+          "kind": "red"
+        },
+        {
+          "label": "Paid by card",
+          "time": "8:32 pm",
+          "kind": "brand"
+        },
+        {
+          "label": "Order placed from Table 2",
+          "time": "8:31 pm",
+          "kind": "grey"
+        }
+      ]
+    },
+    {
+      "id": "SV-2477",
+      "date": "4 Dec · 8:07 pm",
+      "table": "Bar 1",
+      "area": "Bar",
+      "items": 1,
+      "payment": "Cash",
+      "paidWith": "Cash",
+      "gross": "₦3,200",
+      "vat": "₦240",
+      "service": "₦160",
+      "total": "₦3,600",
+      "status": "paid",
+      "ref": "—",
+      "longDate": "Fri 4 Dec 2026 · 8:07 pm",
+      "lines": [
+        {
+          "qty": 1,
+          "name": "Small chops platter",
+          "note": "₦3,200 each",
+          "amount": "₦3,200"
+        }
+      ],
+      "events": [
+        {
+          "label": "Cash recorded by Chidi",
+          "time": "8:08 pm",
+          "kind": "brand"
+        },
+        {
+          "label": "Order placed from Bar 1",
+          "time": "8:07 pm",
+          "kind": "grey"
+        }
+      ]
+    },
+    {
+      "id": "SV-2476",
+      "date": "4 Dec · 7:46 pm",
+      "table": "Table 5",
+      "area": "Terrace",
+      "items": 7,
+      "payment": "Card •• 3310",
+      "paidWith": "Visa •• 3310",
+      "gross": "₦26,400",
+      "vat": "₦1,980",
+      "service": "₦1,320",
+      "total": "₦29,700",
+      "status": "partial",
+      "ref": "SV-PAY-8F21K9Q2",
+      "longDate": "Fri 4 Dec 2026 · 7:46 pm",
+      "lines": [
+        {
+          "qty": 2,
+          "name": "Catfish peppersoup",
+          "note": "₦5,500 each · Extra scent leaf",
+          "amount": "₦11,000"
+        },
+        {
+          "qty": 2,
+          "name": "Jollof rice",
+          "note": "₦4,500 each",
+          "amount": "₦9,000"
+        },
+        {
+          "qty": 2,
+          "name": "Chapman",
+          "note": "₦2,000 each · 1 refunded",
+          "amount": "₦4,000",
+          "danger": true
+        },
+        {
+          "qty": 1,
+          "name": "Puff-puff",
+          "note": "₦2,400 each",
+          "amount": "₦2,400"
+        }
+      ],
+      "refund": {
+        "label": "Refund · 1× Chapman, wrong drink",
+        "amount": "−₦2,250"
+      },
+      "net": "₦27,450",
+      "netSub": "₦29,700 paid · ₦2,250 refunded",
+      "events": [
+        {
+          "label": "Refund of ₦2,250 by Tunde (manager)",
+          "time": "8:20 pm",
+          "kind": "red"
+        },
+        {
+          "label": "Paid by card",
+          "time": "7:47 pm",
+          "kind": "brand"
+        },
+        {
+          "label": "Order placed from Table 5",
+          "time": "7:46 pm",
+          "kind": "grey"
+        }
+      ]
+    },
+    {
+      "id": "SV-2475",
+      "date": "4 Dec · 7:20 pm",
+      "table": "Table 3",
+      "area": "Main hall",
+      "items": 2,
+      "payment": "Bank transfer",
+      "paidWith": "Bank transfer · Access",
+      "gross": "₦11,200",
+      "vat": "₦840",
+      "service": "₦560",
+      "total": "₦12,600",
+      "status": "paid",
+      "ref": "SV-PAY-6TR3Y9NB",
+      "longDate": "Fri 4 Dec 2026 · 7:20 pm",
+      "lines": [
+        {
+          "qty": 1,
+          "name": "Goat meat peppersoup",
+          "note": "₦5,000 each",
+          "amount": "₦5,000"
+        },
+        {
+          "qty": 1,
+          "name": "Grilled turkey",
+          "note": "₦6,200 each",
+          "amount": "₦6,200"
+        }
+      ],
+      "events": [
+        {
+          "label": "Paid by bank transfer",
+          "time": "7:21 pm",
+          "kind": "brand"
+        },
+        {
+          "label": "Order placed from Table 3",
+          "time": "7:20 pm",
+          "kind": "grey"
+        }
+      ]
+    },
+    {
+      "id": "SV-2474",
+      "date": "3 Dec · 10:12 pm",
+      "table": "Table 4",
+      "area": "Terrace",
+      "items": 6,
+      "payment": "Card •• 7782",
+      "paidWith": "Visa •• 7782",
+      "gross": "₦31,600",
+      "vat": "₦2,370",
+      "service": "₦1,580",
+      "total": "₦35,550",
+      "status": "paid",
+      "ref": "SV-PAY-1LP5W2QD",
+      "longDate": "Thu 3 Dec 2026 · 10:12 pm",
+      "lines": [
+        {
+          "qty": 2,
+          "name": "Catfish peppersoup",
+          "note": "₦5,500 each",
+          "amount": "₦11,000"
+        },
+        {
+          "qty": 2,
+          "name": "Suya",
+          "note": "₦3,500 each",
+          "amount": "₦7,000"
+        },
+        {
+          "qty": 2,
+          "name": "Jollof rice",
+          "note": "₦6,800 each · Large",
+          "amount": "₦13,600"
+        }
+      ],
+      "events": [
+        {
+          "label": "Paid by card",
+          "time": "10:14 pm",
+          "kind": "brand"
+        },
+        {
+          "label": "Order placed from Table 4",
+          "time": "10:12 pm",
+          "kind": "grey"
+        }
+      ]
+    }
+  ]
+}
