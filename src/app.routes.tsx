@@ -3,6 +3,7 @@ import { Navigate, type RouteObject } from "react-router-dom";
 import { ROUTES } from "@shared/constants/routes";
 import { RequireAuth } from "@shared/components/require-auth";
 import { AppEntrypoint } from "./app.entrypoint";
+import { RouteErrorBoundary } from "@shared/components/error-boundary";
 
 const DesignSystemScreen = lazy(() =>
   import("./features/design-system/screen/design-system-screen").then((m) => ({
@@ -272,6 +273,7 @@ export const routes: RouteObject[] = [
   {
     path: ROUTES.ROOT.absPath,
     Component: AppEntrypoint,
+    ErrorBoundary: RouteErrorBoundary,
     children: [
       {
         index: true,
