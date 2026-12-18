@@ -1,10 +1,9 @@
 import { useState } from 'react'
 import { Show } from 'meemaw'
-import { X, AlertTriangle, UtensilsCrossed } from '@icons'
+import { X, UtensilsCrossed } from '@icons'
 import { cn } from '@shared/utils/cn'
 
 type HowLong = 'today' | 'until_time' | 'unavailable'
-type Scope = 'whole' | 'small' | 'medium' | 'large'
 
 interface TakeoffDish {
   id: string
@@ -14,25 +13,26 @@ interface TakeoffDish {
 interface TakeoffModalProps {
   dish: TakeoffDish | null
   onClose: () => void
-  onConfirm: (status: 'sold_out' | 'unavailable', note?: string) => void
+  /** `until` is a real ISO timestamp the server stores (`AvailabilityInput.until`) — null means
+   * indefinite ('unavailable' until someone turns it back on). */
+  onConfirm: (status: 'sold_out' | 'unavailable', until: string | null) => void
 }
 
 const HOW_LONG_OPTIONS: { id: HowLong; label: string; description: string }[] = [
-  { id: 'today', label: 'Sold out for today', description: 'Comes back on its own tomorrow at 11:00 am, when you open.' },
+  { id: 'today', label: 'Sold out for today', description: 'Comes back on its own at midnight.' },
   { id: 'until_time', label: 'Sold out until a time', description: 'Comes back on its own later today.' },
   { id: 'unavailable', label: 'Unavailable', description: 'Stays off until someone in the kitchen turns it back on.' },
-]
-
-const SCOPE_OPTIONS: { id: Scope; label: string }[] = [
-  { id: 'whole', label: 'Whole dish' },
-  { id: 'small', label: 'Small only' },
-  { id: 'medium', label: 'Medium only' },
-  { id: 'large', label: 'Large only' },
 ]
 
 export function TakeoffModal(props: Readonly<TakeoffModalProps>) {
   if (!props.dish) return null
   return <TakeoffModalContent key={props.dish.id} {...props} dish={props.dish} />
+}
+
+function midnightTonightIso(): string {
+  const d = new Date()
+  d.setHours(24, 0, 0, 0)
+  return d.toISOString()
 }
 
 function TakeoffModalContent({
@@ -41,19 +41,22 @@ function TakeoffModalContent({
   onConfirm,
 }: Readonly<{ dish: TakeoffDish; onClose: () => void; onConfirm: TakeoffModalProps['onConfirm'] }>) {
   const [howLong, setHowLong] = useState<HowLong>('today')
-  const [untilTime, setUntilTime] = useState('6:00 pm')
-  const [scope, setScope] = useState<Scope>('whole')
+  const [untilTime, setUntilTime] = useState('18:00')
 
   function handleConfirm() {
     if (!dish) return
     const status = howLong === 'unavailable' ? 'unavailable' : 'sold_out'
-    const note =
-      howLong === 'today'
-        ? 'Sold out for today · back tomorrow at 11:00 am'
-        : howLong === 'until_time'
-          ? `Sold out until ${untilTime}`
-          : 'Unavailable until someone turns it back on'
-    onConfirm(status, note)
+    let until: string | null = null
+    if (howLong === 'today') {
+      until = midnightTonightIso()
+    } else if (howLong === 'until_time') {
+      const [h, m] = untilTime.split(':').map(Number)
+      const d = new Date()
+      d.setHours(h ?? 18, m ?? 0, 0, 0)
+      if (d.getTime() <= Date.now()) d.setDate(d.getDate() + 1)
+      until = d.toISOString()
+    }
+    onConfirm(status, until)
   }
 
   return (
@@ -112,47 +115,17 @@ function TakeoffModalContent({
                   </div>
                   <Show when={opt.id === 'until_time'}>
                     <input
-                      type="text"
+                      type="time"
                       value={untilTime}
                       onChange={(e) => setUntilTime(e.target.value)}
                       onClick={(e) => e.stopPropagation()}
-                      className="w-[83px] h-9 px-2 rounded-[8px] border border-[var(--color-border-subtle)] text-[13px] text-center text-[var(--color-text-primary)] bg-[var(--color-panel-bg)]"
+                      className="w-[100px] h-9 px-2 rounded-[8px] border border-[var(--color-border-subtle)] text-[13px] text-center text-[var(--color-text-primary)] bg-[var(--color-panel-bg)]"
                     />
                   </Show>
                 </div>
               </label>
             ))}
           </div>
-        </div>
-
-        {/* What's off */}
-        <div className="flex flex-col gap-3">
-          <span className="text-[14px] leading-5 font-medium text-[var(--color-text-primary)]">What&rsquo;s off</span>
-          <div className="flex items-center gap-2 flex-wrap">
-            {SCOPE_OPTIONS.map((opt) => (
-              <button
-                key={opt.id}
-                type="button"
-                onClick={() => setScope(opt.id)}
-                className={cn(
-                  'h-[38px] px-3.5 rounded-pill text-[14px] leading-5 font-medium transition-colors',
-                  scope === opt.id
-                    ? 'bg-[var(--color-text-primary)] text-white'
-                    : 'bg-[var(--color-page-bg)] text-[var(--color-text-primary)] hover:bg-[var(--color-border-subtle)]',
-                )}
-              >
-                {opt.label}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Open orders notice */}
-        <div className="flex items-start gap-3 p-3.5 rounded-[12px] bg-[var(--color-warning-bg)]">
-          <AlertTriangle size={18} className="shrink-0 mt-px text-[var(--color-warning-fg)]" aria-hidden="true" />
-          <p className="text-[13px] leading-[18px] text-[var(--color-warning-fg)]">
-            1 open order still includes this dish: Table 4, ready at the pass. It stays on the board, so nothing changes for Tunde&rsquo;s guests.
-          </p>
         </div>
 
         {/* Footer */}

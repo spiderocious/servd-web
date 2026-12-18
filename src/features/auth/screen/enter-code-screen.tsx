@@ -3,6 +3,7 @@ import { useNavigate, useLocation } from 'react-router-dom'
 import { AuthTopBar } from '@ui/components/auth-top-bar'
 import { OtpInput } from '@ui/components/otp-input'
 import { ResendTimer } from '@ui/components/resend-timer'
+import { Banner } from '@ui/components/banner'
 import { Button } from '@ui/primitives/button'
 import { ROUTES } from '@shared/constants/routes'
 import { apiClient } from '@shared/services/api-client'
@@ -10,6 +11,7 @@ import { EP } from '@shared/constants/endpoints'
 import { ApiError } from '@shared/types/api-error'
 import { resolveError } from '@shared/api/codes'
 import { useAuth } from '@shared/context/auth-context'
+import { decodeAudience } from '@shared/types/auth'
 import type { AuthTokens, AuthUser } from '@shared/types/auth'
 
 const OTP_LENGTH = 6
@@ -111,7 +113,19 @@ export function EnterCodeScreen() {
           { skipAuth: true },
         )
         login(result.tokens, result.user)
-        navigate(ROUTES.OWNER.DASHBOARD.absPath)
+        const audience = decodeAudience(result.tokens.accessToken)
+        if (audience === 'staff') {
+          // Kitchen and Waiter are both `aud: "staff"` — route on the real `roleName`, not a
+          // permission guess. GAP 1/4 gave Kitchen `take-orders`+`table-calls` too (a kitchen expo
+          // takes/fires orders and rings a waiter), so a permission-set heuristic would now
+          // misclassify Kitchen users. Any other staff role (Manager/Cashier/unassigned) lands on
+          // the Waiter floor, same as before.
+          navigate(
+            result.user.roleName === 'Kitchen' ? ROUTES.KITCHEN.DISPLAY.absPath : ROUTES.WAITER.ORDERS.absPath,
+          )
+        } else {
+          navigate(ROUTES.OWNER.DASHBOARD.absPath)
+        }
       }
     } catch (err) {
       if (err instanceof ApiError) setError(resolveError(err).message)
@@ -126,7 +140,10 @@ export function EnterCodeScreen() {
     setOtp('')
     setError('')
     try {
-      await apiClient.post(EP.AUTH_OTP, { address: email }, { skipAuth: true })
+      // Resend re-initiates the same intent that started this flow — not the deprecated /auth/otp —
+      // so a too-soon resend still gets the server's SV-AUTH-ERR-0100 cooldown rejection correctly.
+      const endpoint = from === 'signup' ? EP.AUTH_SIGNUP : EP.AUTH_LOGIN
+      await apiClient.post(endpoint, { email }, { skipAuth: true })
     } catch {
       // The cooldown UI already prevents rapid re-sends; a failure here just means try again later.
     }
@@ -183,6 +200,21 @@ export function EnterCodeScreen() {
 
           {/* Resend */}
           <ResendTimer secondsLeft={secondsLeft} onResend={handleResend} className="text-center" />
+
+          {/* Post-countdown hint — generic by design: the backend returns an identical response
+              whether or not the account exists (no enumeration), so this must never claim the
+              account doesn't exist, only suggest it as one of two equally-possible reasons. */}
+          {secondsLeft <= 0 && from === 'login' && (
+            <Banner
+              type="info"
+              message="Didn't get a code? Check your spam folder, or this email might not have an account yet."
+              linkLabel="Create one"
+              onLinkClick={() => navigate(ROUTES.ONBOARDING.SIGN_UP.absPath)}
+            />
+          )}
+          {secondsLeft <= 0 && from === 'signup' && (
+            <Banner type="info" message="Didn't get a code? Check your spam folder." />
+          )}
 
           {/* Change email */}
           <p className="text-[14px] leading-5 text-[var(--color-text-muted)] text-center">

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import { Repeat, Show } from 'meemaw'
 import { X } from '@icons'
 import { Switch } from '@ui/primitives/switch'
@@ -6,9 +6,7 @@ import { Switch } from '@ui/primitives/switch'
 interface SizeOption {
   id: string
   label: string
-  price: string
   available: boolean
-  note?: string
 }
 
 interface SizeToggleDish {
@@ -23,22 +21,24 @@ interface SizeToggleDish {
 interface SizeToggleDrawerProps {
   dish: SizeToggleDish | null
   onClose: () => void
+  onToggleWhole: (next: boolean) => void
+  onToggleSize: (sizeId: string, next: boolean) => void
+  onToggleAddOn: (addOnId: string, next: boolean) => void
 }
 
 function OptionRow({
   option,
-  checked,
   onToggle,
-}: Readonly<{ option: SizeOption; checked: boolean; onToggle: (next: boolean) => void }>) {
+}: Readonly<{ option: SizeOption; onToggle: (next: boolean) => void }>) {
   return (
     <div className="flex items-center gap-3 px-4 h-[63px] border-t border-[var(--color-border-subtle)] first:border-t-0">
       <div className="flex-1 min-w-0 flex flex-col gap-[2px]">
         <span className="text-[14px] leading-5 font-medium text-[var(--color-text-primary)]">{option.label}</span>
         <span className="text-[12px] leading-4 text-[var(--color-text-muted)]">
-          {option.available ? option.price : (option.note ?? 'Unavailable')}
+          {option.available ? 'Available' : 'Unavailable'}
         </span>
       </div>
-      <Switch checked={checked} onCheckedChange={onToggle} aria-label={`Toggle ${option.label}`} />
+      <Switch checked={option.available} onCheckedChange={onToggle} aria-label={`Toggle ${option.label}`} />
     </div>
   )
 }
@@ -51,10 +51,18 @@ export function SizeToggleDrawer(props: Readonly<SizeToggleDrawerProps>) {
 function SizeToggleDrawerContent({
   dish,
   onClose,
-}: Readonly<{ dish: SizeToggleDish; onClose: () => void }>) {
-  const [wholeDishOn, setWholeDishOn] = useState(dish.available)
-  const [sizes, setSizes] = useState<SizeOption[]>(dish.sizes ?? [])
-  const [addOns, setAddOns] = useState<SizeOption[]>(dish.addOns ?? [])
+  onToggleWhole,
+  onToggleSize,
+  onToggleAddOn,
+}: Readonly<{
+  dish: SizeToggleDish
+  onClose: () => void
+  onToggleWhole: (next: boolean) => void
+  onToggleSize: (sizeId: string, next: boolean) => void
+  onToggleAddOn: (addOnId: string, next: boolean) => void
+}>) {
+  const sizes = dish.sizes ?? []
+  const addOns = dish.addOns ?? []
 
   useEffect(() => {
     const prev = document.body.style.overflow
@@ -94,9 +102,11 @@ function SizeToggleDrawerContent({
             <div className="flex items-center gap-3 px-4 h-[63px]">
               <div className="flex-1 min-w-0 flex flex-col gap-[2px]">
                 <span className="text-[14px] leading-5 font-medium text-[var(--color-text-primary)]">{dish.name}</span>
-                <span className="text-[12px] leading-4 text-[var(--color-text-muted)]">{dish.meta ?? 'On Lunch and Dinner menus'}</span>
+                <Show when={!!dish.meta}>
+                  <span className="text-[12px] leading-4 text-[var(--color-text-muted)]">{dish.meta}</span>
+                </Show>
               </div>
-              <Switch checked={wholeDishOn} onCheckedChange={setWholeDishOn} aria-label={`Toggle ${dish.name}`} />
+              <Switch checked={dish.available} onCheckedChange={onToggleWhole} aria-label={`Toggle ${dish.name}`} />
             </div>
           </div>
 
@@ -107,15 +117,8 @@ function SizeToggleDrawerContent({
                 <span className="text-[13px] leading-5 font-semibold text-[var(--color-text-primary)]">Sizes</span>
               </div>
               <Repeat each={sizes}>
-                {(size, i) => (
-                  <OptionRow
-                    key={size.id}
-                    option={size}
-                    checked={size.available}
-                    onToggle={(next) =>
-                      setSizes((prev) => prev.map((s, idx) => (idx === i ? { ...s, available: next } : s)))
-                    }
-                  />
+                {(size) => (
+                  <OptionRow key={size.id} option={size} onToggle={(next) => onToggleSize(size.id, next)} />
                 )}
               </Repeat>
             </div>
@@ -128,15 +131,8 @@ function SizeToggleDrawerContent({
                 <span className="text-[13px] leading-5 font-semibold text-[var(--color-text-primary)]">Add-ons</span>
               </div>
               <Repeat each={addOns}>
-                {(addOn, i) => (
-                  <OptionRow
-                    key={addOn.id}
-                    option={addOn}
-                    checked={addOn.available}
-                    onToggle={(next) =>
-                      setAddOns((prev) => prev.map((a, idx) => (idx === i ? { ...a, available: next } : a)))
-                    }
-                  />
+                {(addOn) => (
+                  <OptionRow key={addOn.id} option={addOn} onToggle={(next) => onToggleAddOn(addOn.id, next)} />
                 )}
               </Repeat>
             </div>

@@ -42,6 +42,12 @@ const CODE_OVERRIDES: Partial<Record<string, { action?: ErrorAction; message?: s
   // — the role editor should never actually hit this (it hides edit controls for non-custom roles
   // already), but override the copy here in case a stale UI state lets the request through.
   'SV-AUTH-ERR-0110': { message: "This role can't be changed. Clone it into a custom role to edit a copy." },
+
+  // Wrong/locked PIN on the waiter re-lock screen (POST /auth/pin/verify) — the user still holds a
+  // valid access token, so this should stay on-screen as an inline wrong-PIN state, never redirect
+  // to login like the generic auth-severity default would.
+  'SV-AUTH-ERR-0105': { action: 'toast' },
+  'SV-AUTH-ERR-0106': { action: 'toast' },
 }
 
 export interface ResolvedError {

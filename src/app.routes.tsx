@@ -326,6 +326,7 @@ export const routes: RouteObject[] = [
       },
       {
         path: ROUTES.KITCHEN.ROOT.relativePath,
+        Component: () => <RequireAuth audience="staff" />,
         children: [
           {
             path: ROUTES.KITCHEN.ORDERS.relativePath,

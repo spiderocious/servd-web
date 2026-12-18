@@ -1,9 +1,15 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { Repeat, Show } from "meemaw";
 import { cn } from "@shared/utils/cn";
 import { ROUTES } from "@shared/constants/routes";
+import { useAuth } from "@shared/context/auth-context";
 import { useToast } from "@shared/context/toast-context";
+import { apiClient } from "@shared/services/api-client";
+import { EP } from "@shared/constants/endpoints";
+import { ApiError } from "@shared/types/api-error";
+import { resolveError } from "@shared/api/codes";
+import { formatMoney } from "@shared/utils/money";
 import { useDevState } from "@shared/hooks/use-dev-state";
 import { MaskIcon } from "@features/owner/layout/owner-nav";
 import {
@@ -13,22 +19,41 @@ import {
   blockedUrl,
   chevronRightUrl,
   clearCheckUrl,
-  clockInfoUrl,
   emptyPersonUrl,
-  handOverUrl,
-  moveUrl,
   seatAddUrl,
 } from "@ui/assets/waiter";
 import { WaiterShell } from "../layout/waiter-shell";
-import { TABLES, TABLE_DETAILS, type FloorTable, type TableTone } from "../mocks/waiter-mock";
-import { FilterChips, ModalTitle, PageTitle, PillButton, WaiterModal } from "./parts/waiter-ui";
+import type { OrderView } from "../types/orders";
+import type { CallView } from "./waiter-calls-screen";
+import { type TableTone } from "../mocks/waiter-mock";
+import { ModalTitle, PageTitle, PillButton, WaiterModal } from "./parts/waiter-ui";
 
 /*
  * Waiter · Tables (Figma 6006:3685 web, 6006:2943 mobile), table detail (6006:3946 side panel,
  * 6006:3061 mobile page), seat walk-in (6006:3985 dialog, 6006:3153 sheet), empty (6006:4421, 6006:3229).
+ *
+ * GAP 9 is resolved: GET /staff/branches/:id/floor returns occupied tables with ownership, seated
+ * count, and open-order count. "Calling" isn't on that view — it's overlaid here from the calls
+ * board (GET /staff/branches/:id/calls), which this screen's sibling already consumes. Real table
+ * labels come from GET /staff/branches/:id/tables (GAP 3) and colleague names for "X's table" from
+ * GET /staff/branches/:id/roster (GAP 10). Floor actions (assign/clear owner, set seated count) go
+ * through POST /staff/sessions/:sessionId/assign and /seated.
  */
 
-type Filter = "all" | "main" | "terrace" | "needs";
+interface FloorRow {
+  id: string; // tableId
+  sessionId: string;
+  label: string;
+  ownerUserId: string | null;
+  ownerName: string | null;
+  seatedCount: number | null;
+  openOrders: number;
+  calling: boolean;
+  mine: boolean;
+  tone: TableTone;
+  status: string;
+  meta: string;
+}
 
 const TONE: Record<TableTone, { pill: string; dot: string }> = {
   neutral: { pill: "bg-[var(--color-w-neutral-bg)] text-[var(--color-w-neutral-fg)]", dot: "bg-[var(--color-w-free-dot)]" },
@@ -37,16 +62,6 @@ const TONE: Record<TableTone, { pill: string; dot: string }> = {
   positive: { pill: "bg-[var(--color-positive-bg)] text-[var(--color-done-fg)]", dot: "bg-[var(--color-w-go)]" },
   info: { pill: "bg-[var(--color-w-info-bg)] text-[var(--color-brand-primary)]", dot: "bg-[var(--color-brand-primary)]" },
 };
-
-const LEGEND = [
-  { label: "Free", dot: "bg-[var(--color-w-free-dot)]" },
-  { label: "Seated", dot: "bg-[var(--color-brand-primary)]" },
-  { label: "Cooking", dot: "bg-[var(--color-warning-fg)]" },
-  { label: "Food ready", dot: "bg-[var(--color-w-go)]" },
-  { label: "Calling", dot: "bg-[var(--color-negative-fg)]" },
-];
-
-const needsYou = (t: FloorTable) => !t.owner && (!!t.calling || t.status === "Food ready");
 
 function StatusPill({ tone, children }: Readonly<{ tone: TableTone; children: string }>) {
   const t = TONE[tone];
@@ -67,20 +82,20 @@ function TableCard({
   table,
   selected,
   onOpen,
-}: Readonly<{ table: FloorTable; selected: boolean; onOpen: () => void }>) {
-  const theirs = !!table.owner;
+}: Readonly<{ table: FloorRow; selected: boolean; onOpen: () => void }>) {
+  const theirs = !!table.ownerName && !table.mine;
   return (
     <button
       type="button"
       onClick={onOpen}
       aria-current={selected ? "true" : undefined}
-      aria-label={`${table.label}, ${table.status}, ${table.meta}${theirs ? `, ${table.owner}’s table` : ""}`}
+      aria-label={`${table.label}, ${table.status}, ${table.meta}${theirs ? `, ${table.ownerName}’s table` : ""}`}
       className={cn(
         "relative flex min-h-[80px] flex-col gap-[6px] rounded-[14px] p-[12px] text-left transition-[box-shadow,background-color]",
-        table.free ? "bg-[var(--color-page-bg)]" : "bg-[var(--color-panel-bg)]",
+        "bg-[var(--color-panel-bg)]",
         table.calling
           ? "border-2 border-[var(--color-negative-fg)]"
-          : table.onIt
+          : table.mine
             ? "border-2 border-[var(--color-brand-primary)]"
             : "border border-[var(--color-border-subtle)]",
         theirs && "opacity-55",
@@ -90,7 +105,7 @@ function TableCard({
     >
       <span className="flex items-center justify-between">
         <span className="text-[18px] font-semibold leading-[22px] text-[var(--color-text-primary)]">{table.label}</span>
-        <Show when={!!table.calling}>
+        <Show when={table.calling}>
           <MaskIcon src={bellRedUrl} size={16} className="text-[var(--color-negative-fg)]" />
         </Show>
         <Show when={theirs}>
@@ -101,7 +116,7 @@ function TableCard({
       <span className="truncate text-[12px] leading-[16px] text-[var(--color-text-muted)]">{table.meta}</span>
       <Show when={theirs}>
         <span className="text-[11px] font-medium leading-[14px] text-[var(--color-text-muted)]">
-          {table.owner}’s table
+          {table.ownerName}’s table
         </span>
       </Show>
     </button>
@@ -117,9 +132,9 @@ function Area({
 }: Readonly<{
   title: string;
   aside: string;
-  tables: FloorTable[];
+  tables: FloorRow[];
   selectedId?: string;
-  onOpen: (t: FloorTable) => void;
+  onOpen: (t: FloorRow) => void;
 }>) {
   if (tables.length === 0) return null;
   return (
@@ -141,101 +156,117 @@ function Area({
 
 function TableDetail({
   table,
-  callDone,
-  onCallDone,
+  order,
+  colleagues,
+  onAddToOrder,
+  onSetSeated,
+  onAssign,
   onClear,
-  onAction,
 }: Readonly<{
-  table: FloorTable;
-  callDone: boolean;
-  onCallDone: () => void;
+  table: FloorRow;
+  order: OrderView | null;
+  colleagues: { userId: string; name: string }[];
+  onAddToOrder: () => void;
+  onSetSeated: (seatedCount: number | null) => void;
+  onAssign: (ownerUserId: string | null) => void;
   onClear: () => void;
-  onAction: (label: string) => void;
 }>) {
-  const d = TABLE_DETAILS[table.id];
-  const theirs = !!table.owner;
-  const banner = !callDone ? d?.banner : undefined;
   return (
     <div className="flex flex-col gap-[16px]">
       <div className="flex flex-col gap-[2px]">
-        <h2 className="text-[22px] font-semibold leading-[28px] text-[var(--color-text-primary)]">
-          {d?.title ?? `Table ${table.label.slice(1)}`}
-        </h2>
-        <p className="text-[13px] leading-[18px] text-[var(--color-text-muted)]">{d?.sub ?? table.meta}</p>
+        <h2 className="text-[22px] font-semibold leading-[28px] text-[var(--color-text-primary)]">{table.label}</h2>
+        <p className="text-[13px] leading-[18px] text-[var(--color-text-muted)]">{table.meta}</p>
       </div>
 
-      <Show when={!!banner}>
-        <div className="flex gap-[10px] rounded-[12px] bg-[var(--color-w-info-bg)] px-[14px] py-[12px] text-[var(--color-brand-primary)]">
-          <MaskIcon src={clockInfoUrl} size={18} className="mt-px" />
-          <div className="flex min-w-0 flex-1 flex-col items-start gap-[2px]">
-            <p className="text-[14px] font-semibold leading-[20px]">{banner?.title}</p>
-            <p className="text-[13px] leading-[18px]">{banner?.quote}</p>
-            <button type="button" onClick={onCallDone} className="text-[13px] font-semibold leading-[18px] hover:underline">
-              Mark call as done
-            </button>
-          </div>
-        </div>
-      </Show>
-
-      <Show when={theirs}>
-        <p className="rounded-[12px] bg-[var(--color-w-neutral-bg)] px-[14px] py-[12px] text-[13px] leading-[18px] text-[var(--color-w-neutral-fg)]">
-          This is {table.owner}’s table. Ask {table.owner} or your manager to hand it over before you serve it.
-        </p>
-      </Show>
-
-      <Show when={!!d?.order}>
-        <div className="overflow-hidden rounded-[16px] border border-[var(--color-border-subtle)] bg-[var(--color-panel-bg)]">
-          <div className="flex items-center justify-between bg-[var(--color-page-bg)] px-[14px] py-[12px] text-[13px] font-semibold leading-[18px] text-[var(--color-text-primary)]">
-            <span>{d?.order?.head}</span>
-            <span>{d?.order?.total}</span>
-          </div>
-          <ul>
-            <Repeat each={d?.order?.lines ?? []}>
-              {(l) => (
-                <li
-                  key={l.name}
-                  className="flex items-center gap-[10px] border-t border-[var(--color-border-subtle)] px-[14px] py-[11px]"
-                >
-                  <span className="text-[13px] font-semibold leading-[18px] text-[var(--color-text-muted)]">{l.qty}×</span>
-                  <span className="min-w-0 flex-1 truncate text-[14px] font-medium leading-[20px] text-[var(--color-text-primary)]">
-                    {l.name}
-                  </span>
-                  <span
-                    className={cn(
-                      "shrink-0 text-[12px] font-medium leading-[16px]",
-                      l.tone === "cooking" ? "text-[var(--color-passed-fg)]" : "text-[var(--color-done-fg)]",
-                    )}
-                  >
-                    {l.status}
-                  </span>
-                </li>
-              )}
-            </Repeat>
-          </ul>
-        </div>
-      </Show>
-
-      <Show when={!theirs}>
-        <div className="grid grid-cols-2 gap-[8px] md:grid-cols-3">
-          <PillButton
-            tone="outline"
-            iconMask={addOrderUrl}
-            className="col-span-2 gap-[6px] px-[8px] md:col-span-1 md:text-[14px]"
-            onClick={() => onAction("Add to order")}
+      <div className="flex items-center justify-between rounded-[12px] bg-[var(--color-w-neutral-bg)] px-[14px] py-[12px]">
+        <span className="text-[13px] leading-[18px] text-[var(--color-w-neutral-fg)]">Guests seated</span>
+        <div className="flex items-center gap-[10px]">
+          <button
+            type="button"
+            onClick={() => onSetSeated(Math.max(0, (table.seatedCount ?? 0) - 1))}
+            className="flex size-[26px] items-center justify-center rounded-full border border-[var(--color-border-subtle)] text-[15px] font-semibold text-[var(--color-text-primary)]"
+            aria-label="Fewer guests"
           >
-            Add to order
-          </PillButton>
-          <PillButton tone="outline" iconMask={moveUrl} className="gap-[6px] px-[8px] md:text-[14px]" onClick={() => onAction("Move table")}>
-            Move table
-          </PillButton>
-          <PillButton tone="outline" iconMask={handOverUrl} className="gap-[6px] px-[8px] md:text-[14px]" onClick={() => onAction("Hand over")}>
-            Hand over
-          </PillButton>
+            −
+          </button>
+          <span className="w-[20px] text-center text-[14px] font-semibold text-[var(--color-text-primary)]">
+            {table.seatedCount ?? 0}
+          </span>
+          <button
+            type="button"
+            onClick={() => onSetSeated((table.seatedCount ?? 0) + 1)}
+            className="flex size-[26px] items-center justify-center rounded-full border border-[var(--color-border-subtle)] text-[15px] font-semibold text-[var(--color-text-primary)]"
+            aria-label="More guests"
+          >
+            +
+          </button>
         </div>
-        <PillButton tone="go" icon={clearCheckUrl} className="w-full" onClick={onClear}>
-          Clear table
-        </PillButton>
+      </div>
+
+      <Show
+        when={!!order}
+        fallback={
+          <p className="rounded-[16px] border border-dashed border-[var(--color-border-subtle)] px-[14px] py-[16px] text-center text-[13px] leading-[18px] text-[var(--color-text-muted)]">
+            No open order on this table right now.
+          </p>
+        }
+      >
+        {order && (
+          <div className="overflow-hidden rounded-[16px] border border-[var(--color-border-subtle)] bg-[var(--color-panel-bg)]">
+            <div className="flex items-center justify-between bg-[var(--color-page-bg)] px-[14px] py-[12px] text-[13px] font-semibold leading-[18px] text-[var(--color-text-primary)]">
+              <span>Order {order.ref}</span>
+              <span>{formatMoney(order.total)}</span>
+            </div>
+            <ul>
+              <Repeat each={order.lines}>
+                {(l) => (
+                  <li
+                    key={l.id}
+                    className="flex items-center gap-[10px] border-t border-[var(--color-border-subtle)] px-[14px] py-[11px]"
+                  >
+                    <span className="text-[13px] font-semibold leading-[18px] text-[var(--color-text-muted)]">{l.qty}×</span>
+                    <span className="min-w-0 flex-1 truncate text-[14px] font-medium leading-[20px] text-[var(--color-text-primary)]">
+                      {l.itemName}
+                    </span>
+                  </li>
+                )}
+              </Repeat>
+            </ul>
+          </div>
+        )}
       </Show>
+
+      <div className="flex flex-col gap-[6px]">
+        <span className="text-[12px] font-medium leading-[16px] text-[var(--color-text-muted)]">Owned by</span>
+        <select
+          value={table.ownerUserId ?? ""}
+          onChange={(e) => onAssign(e.target.value || null)}
+          className="h-[38px] rounded-[10px] border border-[var(--color-border-subtle)] bg-[var(--color-panel-bg)] px-[10px] text-[14px] text-[var(--color-text-primary)]"
+        >
+          <option value="">Unassigned</option>
+          <Repeat each={colleagues}>
+            {(c) => (
+              <option key={c.userId} value={c.userId}>
+                {c.name}
+              </option>
+            )}
+          </Repeat>
+        </select>
+      </div>
+
+      <div className="grid grid-cols-2 gap-[8px] md:grid-cols-3">
+        <PillButton
+          tone="outline"
+          iconMask={addOrderUrl}
+          className="col-span-2 gap-[6px] px-[8px] md:col-span-1 md:text-[14px]"
+          onClick={onAddToOrder}
+        >
+          Add to order
+        </PillButton>
+      </div>
+      <PillButton tone="go" icon={clearCheckUrl} className="w-full" onClick={onClear}>
+        Clear table
+      </PillButton>
     </div>
   );
 }
@@ -247,24 +278,13 @@ const GUEST_OPTIONS = [1, 2, 3, 4, 5, 6];
 function SeatDialog({
   open,
   onClose,
-  tables,
-  initialTableId,
   onSeat,
 }: Readonly<{
   open: boolean;
   onClose: () => void;
-  tables: FloorTable[];
-  initialTableId?: string;
-  onSeat: (t: FloorTable, guests: number) => void;
+  onSeat: (guests: number) => void;
 }>) {
   const [guests, setGuests] = useState(3);
-  const fits = useMemo(() => tables.filter((t) => t.free && !t.owner && t.seats >= guests), [tables, guests]);
-  const [pick, setPick] = useState<string | undefined>(initialTableId);
-  const chosen = fits.find((t) => t.id === pick) ?? fits[0];
-
-  useEffect(() => {
-    if (open) setPick(initialTableId);
-  }, [open, initialTableId]);
 
   return (
     <WaiterModal open={open} onClose={onClose} label="Seat walk-in guests" width={460}>
@@ -291,55 +311,19 @@ function SeatDialog({
           )}
         </Repeat>
       </div>
-      <p className="text-[14px] font-medium leading-[20px] text-[var(--color-text-primary)]">
-        Your free tables that fit {guests === 6 ? "6+" : guests}
+      {/* Opening a new table session (POST /staff/branches/:id/sessions) is gated manage-tables,
+          which Waiter's seed doesn't have — only a manager/owner can start a fresh session. Once a
+          session exists, Waiter can see it on the floor and claim/seat/clear it fully. */}
+      <p className="rounded-[12px] bg-[var(--color-w-neutral-bg)] px-[14px] py-[12px] text-[13px] leading-[18px] text-[var(--color-w-neutral-fg)]">
+        Seating a new walk-in needs a manager or owner to open the table. Once it's open, it'll
+        show up on your floor and you can claim it and set the guest count yourself.
       </p>
-      <Show
-        when={fits.length > 0}
-        fallback={
-          <p className="rounded-[12px] bg-[var(--color-w-neutral-bg)] px-[14px] py-[12px] text-[13px] leading-[18px] text-[var(--color-w-neutral-fg)]">
-            None of your free tables seat {guests === 6 ? "6 or more" : guests}. Ask your manager to join tables.
-          </p>
-        }
-      >
-        <div role="radiogroup" aria-label="Free table" className="grid grid-cols-2 gap-[8px]">
-          <Repeat each={fits}>
-            {(t) => {
-              const on = chosen?.id === t.id;
-              return (
-                <button
-                  key={t.id}
-                  type="button"
-                  role="radio"
-                  aria-checked={on}
-                  onClick={() => setPick(t.id)}
-                  className={cn(
-                    "flex flex-col rounded-[12px] px-[14px] py-[12px] text-left transition-colors",
-                    on
-                      ? "border-2 border-[var(--color-brand-primary)] bg-[var(--color-badge-bg)] px-[13px] py-[11px]"
-                      : "border border-[var(--color-border-subtle)] bg-[var(--color-panel-bg)] hover:bg-[var(--color-page-bg)]",
-                  )}
-                >
-                  <span className="text-[16px] font-semibold leading-[22px] text-[var(--color-text-primary)]">{t.label}</span>
-                  <span className="text-[12px] leading-[16px] text-[var(--color-text-muted)]">
-                    {t.area === "main" ? "Main hall" : "Terrace"} · {t.seats} seats
-                  </span>
-                </button>
-              );
-            }}
-          </Repeat>
-        </div>
-      </Show>
       <div className="flex justify-end gap-[8px] pt-[2px]">
         <PillButton tone="outline" className="hidden md:flex" onClick={onClose}>
           Cancel
         </PillButton>
-        <PillButton
-          tone="brand"
-          className={cn("max-md:w-full", !chosen && "pointer-events-none opacity-50")}
-          onClick={() => chosen && onSeat(chosen, guests)}
-        >
-          {chosen ? `Seat ${guests} ${guests === 1 ? "guest" : "guests"} at ${chosen.label}` : "No table fits"}
+        <PillButton tone="brand" className="max-md:w-full" onClick={() => onSeat(guests)}>
+          Got it
         </PillButton>
       </div>
     </WaiterModal>
@@ -369,83 +353,164 @@ function NoTables({ onAsk }: Readonly<{ onAsk: () => void }>) {
   );
 }
 
+interface FloorTableRow {
+  tableId: string;
+  sessionId: string;
+  ownerUserId: string | null;
+  seatedCount: number | null;
+  openedAt: string;
+  openOrders: number;
+}
+
 export function WaiterTablesScreen() {
+  const { user } = useAuth();
   const { toast } = useToast();
   const { isEmpty } = useDevState();
   const navigate = useNavigate();
   const { tableId } = useParams<{ tableId?: string }>();
-  const [filter, setFilter] = useState<Filter>("all");
-  const [tables, setTables] = useState(TABLES);
-  const [doneCalls, setDoneCalls] = useState<string[]>([]);
+  const branchId = user?.homeBranchId ?? null;
+  const [orders, setOrders] = useState<OrderView[]>([]);
+  const [floor, setFloor] = useState<FloorTableRow[]>([]);
+  const [calls, setCalls] = useState<CallView[]>([]);
+  const [tableLabels, setTableLabels] = useState<{ id: string; label: string }[]>([]);
+  const [colleagues, setColleagues] = useState<{ userId: string; name: string }[]>([]);
   const [seatOpen, setSeatOpen] = useState(false);
-  const [seatTableId, setSeatTableId] = useState<string>();
+
+  const load = useCallback(async () => {
+    if (!branchId) return;
+    try {
+      const [o, f, c] = await Promise.all([
+        apiClient.get<OrderView[]>(EP.STAFF_BRANCH_ORDERS(branchId)),
+        apiClient.get<FloorTableRow[]>(EP.STAFF_BRANCH_FLOOR(branchId)),
+        apiClient.get<CallView[]>(EP.STAFF_BRANCH_CALLS(branchId)),
+      ]);
+      setOrders(o ?? []);
+      setFloor(f ?? []);
+      setCalls(c ?? []);
+    } catch (err) {
+      toast(err instanceof ApiError ? resolveError(err).message : "Could not load the floor.", "error");
+    }
+  }, [branchId, toast]);
+
+  useEffect(() => {
+    load();
+    const id = window.setInterval(load, 10_000);
+    return () => window.clearInterval(id);
+  }, [load]);
+
+  useEffect(() => {
+    if (!branchId) return;
+    apiClient
+      .get<{ id: string; label: string }[]>(EP.STAFF_BRANCH_TABLES(branchId))
+      .then((rows) => setTableLabels(rows ?? []))
+      .catch(() => setTableLabels([]));
+    apiClient
+      .get<{ userId: string; name: string }[]>(EP.STAFF_BRANCH_ROSTER(branchId))
+      .then((rows) => setColleagues(rows ?? []))
+      .catch(() => setColleagues([]));
+  }, [branchId]);
+
+  const ordersBySession = useMemo(() => {
+    const map = new Map<string, OrderView>();
+    for (const o of orders) {
+      if (o.sessionId && o.status !== "served" && o.status !== "voided") map.set(o.sessionId, o);
+    }
+    return map;
+  }, [orders]);
+
+  const callingTableIds = useMemo(
+    () => new Set(calls.filter((c) => c.status === "waiting" || c.status === "accepted").map((c) => c.tableId)),
+    [calls],
+  );
+
+  const colleagueName = useCallback(
+    (userId: string | null) => (userId ? colleagues.find((c) => c.userId === userId)?.name ?? null : null),
+    [colleagues],
+  );
+
+  const tables: FloorRow[] = useMemo(
+    () =>
+      floor.map((row): FloorRow => {
+        const order = ordersBySession.get(row.sessionId);
+        const mine = row.ownerUserId === user?.id;
+        const calling = callingTableIds.has(row.tableId);
+        const label = tableLabels.find((t) => t.id === row.tableId)?.label ?? `Table ${row.tableId.slice(0, 4)}`;
+        const ownerName = row.ownerUserId ? colleagueName(row.ownerUserId) ?? "Someone else" : null;
+        const seatedNote = row.seatedCount != null ? `${row.seatedCount} guest${row.seatedCount === 1 ? "" : "s"}` : "Seated";
+        const status = calling ? "Calling you" : order ? "Active order" : mine ? "You're on it" : ownerName ? `${ownerName}'s table` : "Open";
+        const tone: TableTone = calling ? "negative" : order?.status === "ready" ? "positive" : mine ? "info" : "neutral";
+        const meta = order ? `${seatedNote} · Order ${order.ref} · ${formatMoney(order.total)}` : seatedNote;
+        return {
+          id: row.tableId,
+          sessionId: row.sessionId,
+          label,
+          ownerUserId: row.ownerUserId,
+          ownerName,
+          seatedCount: row.seatedCount,
+          openOrders: row.openOrders,
+          calling,
+          mine,
+          tone,
+          status,
+          meta,
+        };
+      }),
+    [floor, ordersBySession, callingTableIds, tableLabels, colleagueName, user?.id],
+  );
 
   const selected = tables.find((t) => t.id === tableId);
-  const needs = tables.filter(needsYou);
-  const visible = tables.filter((t) =>
-    filter === "main" ? t.area === "main" : filter === "terrace" ? t.area === "terrace" : filter === "needs" ? needsYou(t) : true,
-  );
-  const main = visible.filter((t) => t.area === "main");
-  const terrace = visible.filter((t) => t.area === "terrace");
-  const mineCount = tables.filter((t) => !t.owner).length;
+  const visible = tables;
+  const mineCount = tables.filter((t) => t.mine).length;
 
-  function openTable(t: FloorTable) {
-    if (t.free) {
-      setSeatTableId(t.id);
-      setSeatOpen(true);
-      return;
+  async function setSeated(sessionId: string, seatedCount: number | null) {
+    try {
+      await apiClient.post(EP.STAFF_SESSION_SEATED(sessionId), { seatedCount });
+      await load();
+    } catch (err) {
+      toast(err instanceof ApiError ? resolveError(err).message : "Could not update the guest count.", "error");
     }
+  }
+
+  async function assignOwner(sessionId: string, ownerUserId: string | null) {
+    try {
+      await apiClient.post(EP.STAFF_SESSION_ASSIGN(sessionId), { ownerUserId });
+      await load();
+      toast(ownerUserId === user?.id ? "You're on this table now" : ownerUserId ? "Table handed over" : "Table unassigned", "success");
+    } catch (err) {
+      toast(err instanceof ApiError ? resolveError(err).message : "Could not reassign the table.", "error");
+    }
+  }
+
+  async function clearTable(sessionId: string) {
+    try {
+      await apiClient.post(EP.STAFF_SESSION_CLOSE(sessionId), {});
+      navigate(ROUTES.WAITER.TABLES.absPath);
+      await load();
+      toast("Table cleared", "success");
+    } catch (err) {
+      toast(err instanceof ApiError ? resolveError(err).message : "Could not clear the table.", "error");
+    }
+  }
+
+  function openTable(t: FloorRow) {
     if (t.id === tableId) return navigate(ROUTES.WAITER.TABLES.absPath);
     navigate(ROUTES.WAITER.TABLE_DETAIL.absPath.replace(":tableId", t.id));
-  }
-  const close = () => navigate(ROUTES.WAITER.TABLES.absPath);
-
-  function seat(t: FloorTable, guests: number) {
-    setTables((prev) =>
-      prev.map((x) =>
-        x.id === t.id
-          ? { ...x, free: false, status: "Seated", tone: "info", meta: `${guests} ${guests === 1 ? "guest" : "guests"} · just seated`, guests }
-          : x,
-      ),
-    );
-    setSeatOpen(false);
-    toast(`${guests} ${guests === 1 ? "guest" : "guests"} seated at ${t.label}`, "success");
-  }
-  function clear(t: FloorTable) {
-    setTables((prev) =>
-      prev.map((x) =>
-        x.id === t.id
-          ? { ...x, free: true, calling: false, onIt: false, status: "Free", tone: "neutral", meta: `${x.seats} seats`, guests: undefined }
-          : x,
-      ),
-    );
-    toast(`${t.label} cleared and free for new guests`, "success");
-    close();
-  }
-  function callDone(t: FloorTable) {
-    setDoneCalls((p) => [...p, t.id]);
-    setTables((prev) =>
-      prev.map((x) =>
-        x.id === t.id && (x.calling || x.onIt)
-          ? { ...x, calling: false, onIt: false, status: "Seated", tone: "info", meta: `${x.guests ?? x.seats} guests` }
-          : x,
-      ),
-    );
-    toast(`${t.label} call marked as done`, "success");
   }
 
   const detail = selected && (
     <TableDetail
       table={selected}
-      callDone={doneCalls.includes(selected.id)}
-      onCallDone={() => callDone(selected)}
-      onClear={() => clear(selected)}
-      onAction={(label) => toast(`${label} · ${selected.label}`, "info")}
+      order={ordersBySession.get(selected.sessionId) ?? null}
+      colleagues={colleagues}
+      onAddToOrder={() => toast("Add to order from the Orders tab for this table.", "info")}
+      onSetSeated={(n) => setSeated(selected.sessionId, n)}
+      onAssign={(ownerUserId) => assignOwner(selected.sessionId, ownerUserId)}
+      onClear={() => clearTable(selected.sessionId)}
     />
   );
 
   const seatButton = (
-    <PillButton tone="brand" icon={seatAddUrl} onClick={() => { setSeatTableId(undefined); setSeatOpen(true); }}>
+    <PillButton tone="brand" icon={seatAddUrl} onClick={() => setSeatOpen(true)}>
       Seat walk-in guests
     </PillButton>
   );
@@ -478,49 +543,15 @@ export function WaiterTablesScreen() {
         <div className="@container/tables flex min-w-0 flex-1 flex-col gap-[16px]">
           <PageTitle
             title="Tables"
-            subtitle={`Main hall & Terrace · ${mineCount} yours`}
+            subtitle={`${mineCount} table${mineCount === 1 ? "" : "s"} yours · ${visible.length} open`}
             trailing={<div className="hidden md:block">{seatButton}</div>}
           />
-          <div className="flex flex-col gap-[12px] @[760px]/tables:flex-row @[760px]/tables:items-center @[760px]/tables:justify-between">
-            <FilterChips
-              label="Filter tables"
-              value={filter}
-              onChange={setFilter}
-              items={[
-                { value: "all", label: "All" },
-                { value: "main", label: "Main hall" },
-                { value: "terrace", label: "Terrace" },
-                { value: "needs", label: `Needs you · ${needs.length}` },
-              ]}
-            />
-            <ul aria-label="Legend" className="flex flex-wrap gap-x-[12px] gap-y-[4px]">
-              <Repeat each={LEGEND}>
-                {(l) => (
-                  <li key={l.label} className="flex items-center gap-[5px] text-[12px] leading-[16px] text-[var(--color-text-muted)]">
-                    <span className={cn("size-[8px] rounded-full", l.dot)} aria-hidden="true" />
-                    {l.label}
-                  </li>
-                )}
-              </Repeat>
-            </ul>
-          </div>
-          <Area
-            title="Main hall"
-            aside={`${main.length} ${main.length === 1 ? "table" : "tables"}`}
-            tables={main}
-            selectedId={selected?.id}
-            onOpen={openTable}
-          />
-          <Area
-            title="Terrace"
-            aside={`${terrace.length} tables · ${terrace.filter((t) => t.owner).length} Blessing’s`}
-            tables={terrace}
-            selectedId={selected?.id}
-            onOpen={openTable}
-          />
+          {/* Area split isn't on the wire yet (FloorTableView has no areaId) — every open table
+              is shown in one list, ordered by whether it's calling, then whether it's yours. */}
+          <Area title="Open tables" aside={`${visible.length} ${visible.length === 1 ? "table" : "tables"}`} tables={visible} selectedId={selected?.id} onOpen={openTable} />
           <Show when={visible.length === 0}>
             <p className="rounded-[16px] border border-dashed border-[var(--color-border-subtle)] px-[16px] py-[24px] text-center text-[14px] leading-[20px] text-[var(--color-text-muted)]">
-              Nothing needs you right now.
+              No tables are open right now.
             </p>
           </Show>
           <div className="md:hidden [&>button]:w-full">{seatButton}</div>
@@ -540,9 +571,10 @@ export function WaiterTablesScreen() {
       <SeatDialog
         open={seatOpen}
         onClose={() => setSeatOpen(false)}
-        tables={tables}
-        initialTableId={seatTableId}
-        onSeat={seat}
+        onSeat={(guests) => {
+          setSeatOpen(false);
+          toast(`Noted — ${guests} ${guests === 1 ? "guest" : "guests"}. Ask a manager to open the table, then claim it here.`, "info");
+        }}
       />
     </WaiterShell>
   );

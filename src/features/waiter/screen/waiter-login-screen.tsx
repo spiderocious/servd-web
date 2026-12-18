@@ -4,27 +4,29 @@ import { Repeat } from "meemaw";
 import { cn } from "@shared/utils/cn";
 import { ROUTES } from "@shared/constants/routes";
 import { useToast } from "@shared/context/toast-context";
-import { WaiterAvatar } from "../layout/waiter-shell";
-import { shiftActions } from "../model/shift-store";
+import { useAuth } from "@shared/context/auth-context";
+import { apiClient } from "@shared/services/api-client";
+import { EP } from "@shared/constants/endpoints";
+import { ApiError } from "@shared/types/api-error";
+import { resolveError } from "@shared/api/codes";
+import { WaiterAvatar, initialsOf } from "../layout/waiter-shell";
 
 /* Waiter · PIN lock (Figma 6006:3642 mobile, 6006:5123 web). Reached from "Log out". */
 
-/** Mock PIN for the demo build (no auth backend yet). */
-const MOCK_PIN = "1234";
-const MAX_TRIES = 3;
 const KEYS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "", "0", "del"];
 
 export function WaiterLoginScreen() {
   const navigate = useNavigate();
   const { toast } = useToast();
+  const { user } = useAuth();
   const [pin, setPin] = useState("");
-  const [triesLeft, setTriesLeft] = useState(MAX_TRIES);
   const [wrong, setWrong] = useState(false);
-  const locked = triesLeft === 0;
+  const [locked, setLocked] = useState(false);
+  const [checking, setChecking] = useState(false);
 
   const press = useCallback(
     (key: string) => {
-      if (locked) return;
+      if (locked || checking) return;
       if (key === "del") {
         setPin(wrong ? "" : pin.slice(0, -1));
         setWrong(false);
@@ -33,17 +35,26 @@ export function WaiterLoginScreen() {
       const next = wrong ? key : pin + key;
       setWrong(false);
       setPin(next);
-      if (next.length < 4) return;
-      if (next === MOCK_PIN) {
-        shiftActions.startShift();
-        toast("Welcome back, Tunde", "success");
-        navigate(ROUTES.WAITER.CALLS.absPath);
-        return;
-      }
-      setWrong(true);
-      setTriesLeft((t) => Math.max(0, t - 1));
+      if (next.length < 4 || !user) return;
+      setChecking(true);
+      apiClient
+        .post(EP.AUTH_PIN_VERIFY, { userId: user.id, pin: next })
+        .then(() => {
+          toast(`Welcome back, ${user.name}`, "success");
+          navigate(ROUTES.WAITER.CALLS.absPath);
+        })
+        .catch((err) => {
+          if (err instanceof ApiError) {
+            const resolved = resolveError(err);
+            if (err.code === "SV-AUTH-ERR-0106") setLocked(true);
+            else setWrong(true);
+            toast(resolved.message, "error");
+          }
+          setPin("");
+        })
+        .finally(() => setChecking(false));
     },
-    [locked, wrong, pin, navigate, toast],
+    [locked, checking, wrong, pin, user, navigate, toast],
   );
 
   useEffect(() => {
@@ -58,16 +69,18 @@ export function WaiterLoginScreen() {
   const message = locked
     ? "Too many wrong PINs. A manager has to unlock this device."
     : wrong
-      ? `Wrong PIN. ${triesLeft} ${triesLeft === 1 ? "try" : "tries"} left before a manager has to unlock you.`
+      ? "Wrong PIN. Try again."
       : "";
 
   return (
     <main className="flex min-h-dvh justify-center bg-[var(--color-page-bg)] px-[16px] pb-[24px] pt-[40px] md:pt-[60px]">
       <div className="flex w-full max-w-[380px] flex-col items-center gap-[10px] text-center">
-        <WaiterAvatar size={64} />
-        <h1 className="text-[22px] font-semibold leading-[28px] text-[var(--color-text-primary)]">Welcome back, Tunde</h1>
+        <WaiterAvatar size={64} initials={initialsOf(user?.name)} />
+        <h1 className="text-[22px] font-semibold leading-[28px] text-[var(--color-text-primary)]">
+          Welcome back{user?.name ? `, ${user.name.split(" ")[0]}` : ""}
+        </h1>
         <p className="text-[14px] leading-[20px] text-[var(--color-text-muted)]">
-          You were away for 20 minutes, so we locked the app. Enter your 4 digit PIN.
+          The app locked while you were away. Enter your 4 digit PIN.
         </p>
         <div
           role="img"
@@ -123,7 +136,7 @@ export function WaiterLoginScreen() {
           onClick={() => navigate(ROUTES.ONBOARDING.LOGIN.absPath)}
           className="text-[14px] font-semibold leading-[20px] text-[var(--color-brand-primary)] hover:underline"
         >
-          Not Tunde? Switch user
+          Not {user?.name?.split(" ")[0] ?? "you"}? Switch user
         </button>
       </div>
     </main>

@@ -196,7 +196,7 @@ export function OwnerSettingsPlanScreen() {
                   </div>
                   <div className="flex items-end gap-[6px] whitespace-nowrap">
                     <span className="text-[28px] font-medium leading-[38px] tracking-[-0.56px] text-[var(--color-text-primary)]">
-                      {formatMoney({ amount: p.prices[cycle], currency: p.currency, currencyCode: p.currency })}
+                      {formatMoney(p.prices[cycle])}
                     </span>
                     <span className={T.small}>/ {per}</span>
                   </div>

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Repeat, Show } from 'meemaw'
 import { Search, AlertTriangle } from '@icons'
 import { Input } from '@ui/primitives/input'
@@ -7,21 +7,68 @@ import { cn } from '@shared/utils/cn'
 import { KitchenShell } from '../layout/kitchen-shell'
 import { TakeoffModal } from '../components/takeoff-modal'
 import { SizeToggleDrawer } from '../components/size-toggle-drawer'
-import menuMock from '../mocks/kitchen-menu.json'
+import { useAuth } from '@shared/context/auth-context'
+import { useToast } from '@shared/context/toast-context'
+import { apiClient } from '@shared/services/api-client'
+import { EP } from '@shared/constants/endpoints'
+import { ApiError } from '@shared/types/api-error'
+import { resolveError } from '@shared/api/codes'
+import type { BusinessView, BranchView } from '@features/owner/types/settings'
 import boardMock from '../mocks/kitchen-orders-board.json'
 
 type DishStatus = 'available' | 'sold_out' | 'unavailable'
 
+interface KitchenOptionView {
+  id: string
+  label: string
+  state: DishStatus
+  until: string | null
+}
+
+interface KitchenItemView {
+  itemId: string
+  name: string
+  groupId: string
+  groupName: string
+  state: DishStatus
+  until: string | null
+  variations: KitchenOptionView[]
+  sides: KitchenOptionView[]
+}
+
+/** The row shape `DishRow`/`TakeoffModal`/`SizeToggleDrawer` render — a thin view over
+ * `KitchenItemView`, since those components were built against the old mock `Dish` shape (which
+ * had price/meta fields the real API doesn't return). */
 interface Dish {
   id: string
   name: string
-  meta: string
+  groupName: string
   status: DishStatus
   available: boolean
   untilNote?: string
-  variationNote?: string
-  sizes?: { id: string; label: string; price: string; available: boolean; note?: string }[]
-  addOns?: { id: string; label: string; price: string; available: boolean; note?: string }[]
+  sizes?: { id: string; label: string; available: boolean }[]
+  addOns?: { id: string; label: string; available: boolean }[]
+}
+
+function untilNoteFor(state: DishStatus, until: string | null): string | undefined {
+  if (state === 'available') return undefined
+  const label = state === 'sold_out' ? 'Sold out' : 'Unavailable'
+  if (!until) return undefined
+  const d = new Date(until)
+  return `${label} until ${d.toLocaleString(undefined, { hour: 'numeric', minute: '2-digit', hour12: true })}`
+}
+
+function toDish(item: KitchenItemView): Dish {
+  return {
+    id: item.itemId,
+    name: item.name,
+    groupName: item.groupName,
+    status: item.state,
+    available: item.state === 'available',
+    untilNote: untilNoteFor(item.state, item.until),
+    sizes: item.variations.map((v) => ({ id: v.id, label: v.label, available: v.state === 'available' })),
+    addOns: item.sides.map((s) => ({ id: s.id, label: s.label, available: s.state === 'available' })),
+  }
 }
 
 type FilterChip = 'all' | 'available' | 'off'
@@ -58,13 +105,11 @@ function DishRow({
             </span>
           )}
         </div>
-        <span className="text-[13px] leading-[18px] text-[var(--color-text-muted)]">{dish.meta}</span>
-        {(dish.untilNote || dish.variationNote) && (
+        <span className="text-[13px] leading-[18px] text-[var(--color-text-muted)]">{dish.groupName}</span>
+        {dish.untilNote && (
           <div className="flex items-center gap-1.5 mt-1">
             <AlertTriangle size={14} className="shrink-0 text-[var(--color-text-muted)]" aria-hidden="true" />
-            <span className="text-[13px] leading-[18px] text-[var(--color-text-muted)]">
-              {dish.untilNote ?? dish.variationNote}
-            </span>
+            <span className="text-[13px] leading-[18px] text-[var(--color-text-muted)]">{dish.untilNote}</span>
           </div>
         )}
       </div>
@@ -98,27 +143,69 @@ function DishRow({
 }
 
 export function KitchenMenuScreen() {
+  const { user } = useAuth()
+  const { toast } = useToast()
+  const branchId = user?.homeBranchId ?? null
+  const [business, setBusiness] = useState<BusinessView | null>(null)
+  const [branch, setBranch] = useState<BranchView | null>(null)
   const [activeCategory, setActiveCategory] = useState('all')
   const [filter, setFilter] = useState<FilterChip>('all')
   const [query, setQuery] = useState('')
-  const [groups, setGroups] = useState(menuMock.groups as { id: string; label: string; dishes: Dish[] }[])
+  const [items, setItems] = useState<KitchenItemView[]>([])
   const [takeoffDish, setTakeoffDish] = useState<Dish | null>(null)
   const [optionsDish, setOptionsDish] = useState<Dish | null>(null)
 
-  const offCount = useMemo(
-    () => groups.flatMap((g) => g.dishes).filter((d) => !d.available).length,
-    [groups],
-  )
+  const loadItems = useCallback(async () => {
+    try {
+      const rows = await apiClient.get<KitchenItemView[]>(EP.KITCHEN_ITEMS)
+      setItems(rows ?? [])
+    } catch (err) {
+      toast(err instanceof ApiError ? resolveError(err).message : 'Could not load the menu.', 'error')
+    }
+  }, [toast])
 
-  function setDishAvailability(dishId: string, available: boolean) {
-    setGroups((prev) =>
-      prev.map((g) => ({
-        ...g,
-        dishes: g.dishes.map((d) =>
-          d.id === dishId ? { ...d, available, status: available ? 'available' : d.status } : d,
-        ),
-      })),
-    )
+  useEffect(() => {
+    loadItems()
+  }, [loadItems])
+
+  useEffect(() => {
+    Promise.all([
+      apiClient.get<BusinessView>(EP.OWNER_BUSINESS_PROFILE),
+      apiClient.get<BranchView[]>(EP.OWNER_BUSINESS_BRANCHES),
+    ])
+      .then(([biz, branches]) => {
+        setBusiness(biz)
+        setBranch(branches.find((b) => b.id === branchId) ?? null)
+      })
+      .catch(() => {})
+  }, [branchId])
+
+  const dishes = useMemo(() => items.map(toDish), [items])
+  const offCount = useMemo(() => dishes.filter((d) => !d.available).length, [dishes])
+
+  const categories = useMemo(() => {
+    const byGroup = new Map<string, { id: string; label: string; count: number }>()
+    for (const it of items) {
+      const g = byGroup.get(it.groupId) ?? { id: it.groupId, label: it.groupName, count: 0 }
+      g.count += 1
+      byGroup.set(it.groupId, g)
+    }
+    return [{ id: 'all', label: 'All dishes', count: items.length }, ...byGroup.values()]
+  }, [items])
+
+  async function setAvailability(targetKind: 'item' | 'variation' | 'side', targetId: string, state: DishStatus, until: string | null) {
+    try {
+      await apiClient.post(EP.KITCHEN_AVAILABILITY, {
+        targetKind,
+        targetId,
+        state,
+        until,
+        branchId,
+      })
+      await loadItems()
+    } catch (err) {
+      toast(err instanceof ApiError ? resolveError(err).message : 'Could not update availability.', 'error')
+    }
   }
 
   function handleToggle(dish: Dish, next: boolean) {
@@ -126,23 +213,18 @@ export function KitchenMenuScreen() {
       setTakeoffDish(dish)
       return
     }
-    setDishAvailability(dish.id, true)
+    setAvailability('item', dish.id, 'available', null)
   }
 
-  function confirmTakeoff(status: DishStatus, note?: string) {
+  function confirmTakeoff(status: DishStatus, until: string | null) {
     if (!takeoffDish) return
-    setGroups((prev) =>
-      prev.map((g) => ({
-        ...g,
-        dishes: g.dishes.map((d) =>
-          d.id === takeoffDish.id ? { ...d, available: false, status, untilNote: note } : d,
-        ),
-      })),
-    )
+    setAvailability('item', takeoffDish.id, status, until)
     setTakeoffDish(null)
   }
 
-  const visibleGroups = groups
+  const visibleGroups = categories
+    .filter((c) => c.id !== 'all')
+    .map((g) => ({ ...g, dishes: dishes.filter((d) => items.find((it) => it.itemId === d.id)?.groupId === g.id) }))
     .filter((g) => activeCategory === 'all' || g.id === activeCategory)
     .map((g) => ({
       ...g,
@@ -158,15 +240,15 @@ export function KitchenMenuScreen() {
   return (
     <KitchenShell
       active="menu"
-      restaurantName={boardMock.restaurant.name}
-      branchName={boardMock.restaurant.branch}
+      restaurantName={business?.name ?? ''}
+      branchName={branch?.name ?? ''}
       headerStats={boardMock.headerStats}
     >
       <div className="flex-1 min-h-0 flex overflow-hidden">
         {/* Categories sidebar */}
         <aside className="hidden md:flex w-[240px] shrink-0 flex-col gap-1 p-5 border-r border-[var(--color-border-subtle)] overflow-y-auto">
           <span className="text-[12px] leading-4 font-medium text-[var(--color-text-muted)] px-3 pb-2">Categories</span>
-          <Repeat each={menuMock.categories}>
+          <Repeat each={categories}>
             {(cat) => (
               <button
                 key={cat.id}
@@ -193,7 +275,7 @@ export function KitchenMenuScreen() {
                 {offCount} off the menu now
               </span>
               <span className="text-[12px] leading-4 text-[var(--color-text-muted)]">
-                {menuMock.offMenuNow.note}
+                Guests and waiters stop seeing these until they&rsquo;re turned back on.
               </span>
             </div>
           </Show>
@@ -230,7 +312,7 @@ export function KitchenMenuScreen() {
 
           {/* Category chips — mobile only */}
           <div className="md:hidden flex items-center gap-1.5 px-4 py-3 border-b border-[var(--color-border-subtle)] overflow-x-auto shrink-0">
-            <Repeat each={menuMock.categories}>
+            <Repeat each={categories}>
               {(cat) => (
                 <button
                   key={cat.id}
@@ -266,7 +348,9 @@ export function KitchenMenuScreen() {
                       <span className="text-[13px] leading-5 font-semibold text-[var(--color-text-primary)]">
                         {group.label}
                       </span>
-                      <span className="text-[12px] leading-4 text-[var(--color-text-muted)]">Available</span>
+                      <span className="text-[12px] leading-4 text-[var(--color-text-muted)]">
+                        {group.dishes.filter((d) => d.available).length}/{group.dishes.length} available
+                      </span>
                     </div>
                     <Repeat each={group.dishes}>
                       {(dish) => (
@@ -295,6 +379,11 @@ export function KitchenMenuScreen() {
       <SizeToggleDrawer
         dish={optionsDish}
         onClose={() => setOptionsDish(null)}
+        onToggleWhole={(next) => {
+          if (optionsDish) setAvailability('item', optionsDish.id, next ? 'available' : 'sold_out', null)
+        }}
+        onToggleSize={(sizeId, next) => setAvailability('variation', sizeId, next ? 'available' : 'sold_out', null)}
+        onToggleAddOn={(addOnId, next) => setAvailability('side', addOnId, next ? 'available' : 'sold_out', null)}
       />
     </KitchenShell>
   )

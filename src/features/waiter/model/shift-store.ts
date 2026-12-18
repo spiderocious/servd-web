@@ -1,58 +1,98 @@
-import { useSyncExternalStore } from "react";
+import { useCallback, useEffect, useState } from "react";
+import { apiClient } from "@shared/services/api-client";
+import { EP } from "@shared/constants/endpoints";
+import { ApiError } from "@shared/types/api-error";
 
-/** Shift status shared by the waiter header pill and the Me screen (mock, per session). */
-export type ShiftStatus = "on" | "break" | "off";
+/** Mirrors the backend's shift.State constants (shift.types.go). */
+export type ShiftStatus = "scheduled" | "on" | "break" | "off";
 
-export interface ShiftState {
-  status: ShiftStatus;
-  /** Break length in minutes; null means "until back". */
+export interface ShiftView {
+  id: string;
+  userId: string;
+  branchId: string;
+  state: ShiftStatus;
+  scheduledStart: string | null;
+  scheduledEnd: string | null;
+  areasPlanned: string[];
+  areasTonight: string[];
+  startedAt: string | null;
+  breakStartedAt: string | null;
+  /** Planned break length in minutes; null = open-ended ("until I'm back"). */
   breakMinutes: number | null;
-  /** Epoch ms when the current break started. */
-  breakStartedAt: number | null;
+  coverUserId: string | null;
+  /** Who took over this waiter's tables at end of shift, if named. */
+  handoverUserId: string | null;
+  endsAt: string | null;
 }
 
-const KEY = "servd-waiter-shift";
-const DEFAULT: ShiftState = { status: "on", breakMinutes: null, breakStartedAt: null };
+export interface RosterEntryView {
+  userId: string;
+  name: string;
+  state: "on" | "break";
+  areasTonight: string[];
+  startedAt: string | null;
+}
 
-function read(): ShiftState {
+export interface MeView {
+  current: ShiftView | null;
+  next: ShiftView | null;
+}
+
+/** The waiter "Me" screen's shift state: GET /staff/shift is the source of truth, polled + refetched after every action. */
+export function useShift() {
+  const [me, setMe] = useState<MeView | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  const load = useCallback(async () => {
+    try {
+      const res = await apiClient.get<MeView>(EP.STAFF_SHIFT);
+      setMe(res);
+    } catch {
+      setMe(null);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    load();
+  }, [load]);
+
+  const current = me?.current ?? null;
+  const status: ShiftStatus = current?.state ?? "off";
+
+  return {
+    loading,
+    status,
+    current,
+    next: me?.next ?? null,
+    breakMinutes: current?.breakMinutes ?? null,
+    breakStartedAt: current?.breakStartedAt ? new Date(current.breakStartedAt).getTime() : null,
+    areasTonight: current?.areasTonight ?? [],
+    refresh: load,
+  };
+}
+
+async function unwrap(call: Promise<unknown>) {
   try {
-    const raw = sessionStorage.getItem(KEY);
-    return raw ? { ...DEFAULT, ...(JSON.parse(raw) as ShiftState) } : DEFAULT;
-  } catch {
-    return DEFAULT;
+    await call;
+  } catch (err) {
+    if (err instanceof ApiError) throw err;
+    throw err;
   }
 }
 
-let state: ShiftState = read();
-const listeners = new Set<() => void>();
-
-function set(next: ShiftState) {
-  state = next;
-  sessionStorage.setItem(KEY, JSON.stringify(next));
-  listeners.forEach((l) => l());
-}
-
 export const shiftActions = {
-  startBreak(minutes: number | null) {
-    set({ status: "break", breakMinutes: minutes, breakStartedAt: Date.now() });
+  start(branchId: string, areasTonight?: string[]) {
+    return unwrap(apiClient.post(EP.STAFF_SHIFT_START, { branchId, areasTonight }));
+  },
+  startBreak(coverUserId?: string | null, minutes?: number | null) {
+    return unwrap(apiClient.post(EP.STAFF_SHIFT_BREAK, { coverUserId, minutes }));
   },
   endBreak() {
-    set({ ...DEFAULT });
+    return unwrap(apiClient.post(EP.STAFF_SHIFT_RESUME, {}));
   },
-  endShift() {
-    set({ status: "off", breakMinutes: null, breakStartedAt: null });
-  },
-  startShift() {
-    set({ ...DEFAULT });
+  endShift(handoverUserId?: string | null) {
+    return unwrap(apiClient.post(EP.STAFF_SHIFT_END, { handoverUserId }));
   },
 };
-
-export function useShift(): ShiftState {
-  return useSyncExternalStore(
-    (cb) => {
-      listeners.add(cb);
-      return () => listeners.delete(cb);
-    },
-    () => state,
-  );
-}

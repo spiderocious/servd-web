@@ -3,6 +3,7 @@ import { NavLink, useLocation } from "react-router-dom";
 import { Repeat, Show } from "meemaw";
 import { ROUTES } from "@shared/constants/routes";
 import { cn } from "@shared/utils/cn";
+import { useAuth } from "@shared/context/auth-context";
 import { MaskIcon } from "@features/owner/layout/owner-nav";
 import {
   railCallsUrl,
@@ -128,6 +129,11 @@ function MobileTabBar() {
 }
 
 const PILL: Record<ShiftStatus, { label: string; cls: string; dot: string }> = {
+  scheduled: {
+    label: "Scheduled",
+    cls: "bg-[var(--color-kbd-bg)] text-[var(--color-text-primary)]",
+    dot: "bg-[var(--color-w-free-dot)]",
+  },
   on: {
     label: "On shift",
     cls: "bg-[var(--color-positive-bg)] text-[var(--color-done-fg)]",
@@ -161,6 +167,12 @@ export function ShiftPill() {
   );
 }
 
+export function initialsOf(name: string | undefined) {
+  if (!name) return undefined;
+  const parts = name.trim().split(/\s+/);
+  return ((parts[0]?.[0] ?? "") + (parts[1]?.[0] ?? "")).toUpperCase() || undefined;
+}
+
 export function WaiterAvatar({
   size = 40,
   initials = "TB",
@@ -183,17 +195,27 @@ export function WaiterAvatar({
   );
 }
 
+function shiftEndLabel(endsAt: string | null) {
+  if (!endsAt) return null;
+  return `until ${new Date(endsAt).toLocaleTimeString("en-GB", { hour: "numeric", minute: "2-digit", hour12: true })}`;
+}
+
 function WaiterHeader() {
+  const { user } = useAuth();
+  const { current } = useShift();
+  const endLabel = shiftEndLabel(current?.endsAt ?? null);
   return (
     <header className="sticky top-0 z-[50] flex h-[64px] shrink-0 items-center gap-[12px] border-b border-[var(--color-border-subtle)] bg-[var(--color-panel-bg)] px-[16px] py-[12px]">
-      <WaiterAvatar />
+      <WaiterAvatar initials={initialsOf(user?.name)} />
       <div className="flex min-w-0 flex-1 flex-col">
         <p className="truncate text-[15px] font-semibold leading-[20px] text-[var(--color-text-primary)]">
-          Tunde Bakare
+          {user?.name ?? "Waiter"}
         </p>
-        <p className="truncate text-[12px] leading-[16px] text-[var(--color-text-muted)]">
-          Main hall &amp; Terrace · until 11:00 pm
-        </p>
+        {/* Area assignment has no backend data path (Gap 9, flagged-kitchen.md) — only the
+            real shift end time is shown here instead of a fabricated area string. */}
+        <Show when={!!endLabel}>
+          <p className="truncate text-[12px] leading-[16px] text-[var(--color-text-muted)]">{endLabel}</p>
+        </Show>
       </div>
       <ShiftPill />
     </header>

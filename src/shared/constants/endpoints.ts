@@ -26,8 +26,9 @@ export const EP = {
   OWNER_PERMISSIONS: '/owner/permissions',
   OWNER_ROLES: '/owner/roles',
   OWNER_ROLE: (roleId: string) => `/owner/roles/${roleId}`,
-  // Staff (FLAG-01): list + create only — no PATCH/DELETE exist yet (see flagged.md).
   OWNER_STAFF: '/owner/staff',
+  // GAP 12: edit a teammate's name/phone/role/branch after invite.
+  OWNER_STAFF_MEMBER: (staffId: string) => `/owner/staff/${staffId}`,
 
   /* Business — profile, branches, areas, devices, settings */
   OWNER_BUSINESS_PROFILE: '/owner/business/profile',
@@ -62,6 +63,8 @@ export const EP = {
   OWNER_MENU_GROUP_ITEMS: (id: string) => `/owner/menu-groups/${id}/items`,
   OWNER_MENU_ITEM: (itemId: string) => `/owner/items/${itemId}`,
   KITCHEN_MENU: '/kitchen/menu',
+  // GAP 2: full named item list + per-size/add-on state for the kitchen 86-board.
+  KITCHEN_ITEMS: '/kitchen/items',
   KITCHEN_AVAILABILITY: '/kitchen/availability',
 
   /* Order — guest order, register, kitchen tickets, sessions */
@@ -77,15 +80,26 @@ export const EP = {
   STAFF_ORDER_VOID: (id: string) => `/staff/orders/${id}/void`,
   STAFF_ORDER_BUMP_PREP: (id: string) => `/staff/orders/${id}/bump-prep`,
   STAFF_BRANCH_ORDERS: (branchId: string) => `/staff/branches/${branchId}/orders`,
+  // GAP 5: pass ?status= — omitted/'active' (default, not-ready), 'ready', or 'all'.
   STAFF_BRANCH_TICKETS: (branchId: string) => `/staff/branches/${branchId}/tickets`,
   STAFF_BRANCH_SESSIONS: (branchId: string) => `/staff/branches/${branchId}/sessions`,
+  // GAP 9: occupied-table floor plan (ownership, seated count, open-order count).
+  STAFF_BRANCH_FLOOR: (branchId: string) => `/staff/branches/${branchId}/floor`,
+  // GAP 7: kitchen stations for the branch.
+  STAFF_BRANCH_STATIONS: (branchId: string) => `/staff/branches/${branchId}/stations`,
+  STAFF_STATION: (stationId: string) => `/staff/stations/${stationId}`,
   STAFF_TICKET: (ticketId: string) => `/staff/tickets/${ticketId}`,
   STAFF_TICKET_START: (ticketId: string) => `/staff/tickets/${ticketId}/start`,
   STAFF_TICKET_READY: (ticketId: string) => `/staff/tickets/${ticketId}/ready`,
   STAFF_TICKET_LINE_DONE: (ticketId: string, lineId: string) =>
     `/staff/tickets/${ticketId}/lines/${lineId}/done`,
+  // GAP 7: route (or clear, with stationId: null) a ticket to a station.
+  STAFF_TICKET_STATION: (ticketId: string) => `/staff/tickets/${ticketId}/station`,
   STAFF_SESSION: (sessionId: string) => `/staff/sessions/${sessionId}`,
   STAFF_SESSION_CLOSE: (sessionId: string) => `/staff/sessions/${sessionId}/close`,
+  // GAP 9: floor actions — assign/clear the owning waiter, set the guest count.
+  STAFF_SESSION_ASSIGN: (sessionId: string) => `/staff/sessions/${sessionId}/assign`,
+  STAFF_SESSION_SEATED: (sessionId: string) => `/staff/sessions/${sessionId}/seated`,
 
   /* Call — waiter calls (guest + staff) */
   GUEST_CALL: (tableToken: string) => `/calls/${tableToken}`,
@@ -105,6 +119,8 @@ export const EP = {
   STAFF_SHIFT_BREAK: '/staff/shift/break',
   STAFF_SHIFT_RESUME: '/staff/shift/resume',
   STAFF_SHIFT_END: '/staff/shift/end',
+  // GAP 10: who else is on shift right now — for the break-cover and hand-off pickers.
+  STAFF_BRANCH_ROSTER: (branchId: string) => `/staff/branches/${branchId}/roster`,
   OWNER_SCHEDULE: '/owner/schedule',
   OWNER_SCHEDULE_ITEM: (id: string) => `/owner/schedule/${id}`,
   OWNER_BRANCH_SCHEDULE: (branchId: string) => `/owner/branches/${branchId}/schedule`,
@@ -152,6 +168,8 @@ export const EP = {
   OWNER_TABLE_QR: (id: string) => `/owner/tables/${id}/qr`,
   OWNER_TABLE_SCANS: (id: string) => `/owner/tables/${id}/scans`,
   TABLE_SCAN: (token: string) => `/t/${token}/scan`,
+  // GAP 3: staff-reachable table list (take-orders) for real labels on Kitchen/Waiter boards.
+  STAFF_BRANCH_TABLES: (branchId: string) => `/staff/branches/${branchId}/tables`,
 
   /** FLAG-14: presigned upload target; kind/contentType/filename in, uploadUrl+publicUrl out. */
   OWNER_UPLOADS: '/owner/uploads',

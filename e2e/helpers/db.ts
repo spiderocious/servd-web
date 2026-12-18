@@ -41,3 +41,26 @@ export function readItemIdByName(businessName: string, itemName: string): string
   if (!id) throw new Error(`No item found for business "${businessName}" item "${itemName}"`)
   return id
 }
+
+/**
+ * Test-only DB poke, same spirit as reading the OTP straight from Redis (helpers/otp.ts).
+ *
+ * New gap found writing waiter.spec.ts (flagged-kitchen.md): no screen anywhere in the real
+ * product — not the owner's table screen, not any staff screen — ever calls the real
+ * `POST /staff/branches/:branchId/sessions` (open a table session). A guest's QR order only
+ * attaches to a session if one is already open (order.service.go's PlaceOrder calls
+ * GetOpenSessionForTable, never opens one), and creating the table doesn't open one either. So a
+ * real walk-in, ordering today, never shows as occupied on the real GAP-9 floor plan. This insert
+ * stands in for that missing "seat this table" product action so the test can still drive the real
+ * floor/assign/seated screens end to end; never do this through apiClient/EP in application code.
+ */
+export function openTableSessionForBusiness(businessName: string): void {
+  const sql = `
+    INSERT INTO table_sessions (business_id, branch_id, table_id)
+    SELECT t.business_id, t.branch_id, t.id FROM tables t
+    JOIN businesses b ON b.id = t.business_id
+    WHERE b.name = '${businessName.replace(/'/g, "''")}'
+    ORDER BY t.created_at DESC LIMIT 1;
+  `
+  execFileSync('psql', [DATABASE_URL, '-c', sql])
+}

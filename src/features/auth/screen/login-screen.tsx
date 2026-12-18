@@ -9,10 +9,17 @@ import { apiClient } from '@shared/services/api-client'
 import { EP } from '@shared/constants/endpoints'
 import { ApiError } from '@shared/types/api-error'
 import { resolveError } from '@shared/api/codes'
+import type { ChallengeView } from '@shared/types/auth'
 
-// POST /auth/otp only accepts an email address — there is no phone/WhatsApp OTP delivery on the
+// POST /auth/login only accepts an email address — there is no phone/WhatsApp OTP delivery on the
 // backend, so the phone-login toggle that used to be here was dropped rather than wired to
 // something that doesn't exist. See flagged.md (open question carried from PLAN.md).
+//
+// Calling with just {email} *initiates* the auth-method challenge (today always OTP — see
+// ChallengeView) rather than sending a code via the old standalone /auth/otp primitive. The server
+// decides whether to actually send an email (a login for an unknown address gets the identical
+// response but no email), so this UI never learns whether the account exists — see
+// flagged-resolved.md "AUTH FLOW CHANGE".
 export function LoginScreen() {
   const navigate = useNavigate()
   const [value, setValue] = useState('')
@@ -36,7 +43,13 @@ export function LoginScreen() {
     if (!validate()) return
     setLoading(true)
     try {
-      await apiClient.post(EP.AUTH_OTP, { address: value }, { skipAuth: true })
+      const challenge = await apiClient.post<ChallengeView>(EP.AUTH_LOGIN, { email: value }, { skipAuth: true })
+      // Today `challenge` is always "otp" — every other value is a future method (password/passkey/
+      // trusted-device skip) this screen doesn't render yet. Fall back to the OTP screen either way
+      // so an unhandled future value doesn't strand the user with no next step.
+      if (challenge.challenge !== 'otp') {
+        console.warn(`[auth] unhandled login challenge type: ${challenge.challenge}`)
+      }
       navigate(ROUTES.ONBOARDING.ENTER_CODE.absPath, { state: { email: value, from: 'login' } })
     } catch (err) {
       if (err instanceof ApiError) setError(resolveError(err).message)

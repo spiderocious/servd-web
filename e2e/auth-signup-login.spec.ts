@@ -38,15 +38,13 @@ test('fresh sign-up completes real backend OTP flow and lands on the owner dashb
   await page.getByLabel('Email address').fill(email)
   await page.getByLabel('Phone number').fill('08011112222')
   await page.getByLabel('Restaurant type').selectOption({ index: 1 })
-  // Lagos specifically: the sign-up mock's lgaByState only has entries for Lagos/FCT-Abuja/Rivers
-  // (see notice.md) — most other states, including the alphabetically-first "Abia" (what index: 1
-  // used to select here), cascade to an empty, disabled LGA select and hang this test.
-  await page.getByLabel('State').selectOption('Lagos')
+  await page.getByLabel('State').selectOption({ index: 1 })
   await page.getByLabel('LGA').selectOption({ index: 1 })
   await page.getByRole('button', { name: 'Continue' }).click()
 
-  // The screen's own "Continue" click is the signup flow's one and only /auth/otp call for this
-  // email — never issue a second one here, it would just burn into the shared per-IP budget.
+  // The screen's own "Continue" click is the signup flow's one and only POST /auth/signup
+  // {email} initiate call for this email — never issue a second one here, it would just burn
+  // into the shared per-IP budget.
   await expect(page).toHaveURL(/\/onboarding\/enter-code/)
   await expect(page.getByText(email)).toBeVisible()
 
@@ -64,8 +62,8 @@ test('returning user logs in via real backend OTP and lands on the owner dashboa
   const email = signedUpEmail
 
   // Wait out the real 30s per-email resend cooldown left over from the signup test's own
-  // /auth/otp call, rather than retry-looping — every retry would cost another slot of the
-  // shared per-IP budget (flagged.md FLAG-10).
+  // POST /auth/signup {email} initiate call, rather than retry-looping — every retry would cost
+  // another slot of the shared per-IP budget (flagged.md FLAG-10).
   await page.waitForTimeout(OTP_RESEND_COOLDOWN_MS)
 
   await page.goto('/onboarding/login')

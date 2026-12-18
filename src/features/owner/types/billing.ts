@@ -4,14 +4,16 @@ export type BillingCycle = 'monthly' | 'quarterly' | 'annual'
 
 export type SubscriptionStatus = 'trialing' | 'active' | 'past_due' | 'paused' | 'cancelled'
 
-/** NOT a standard Money object per price — see flagged.md FLAG-08. `prices`/`limits` are bare
- * minor-unit/count integers keyed by cycle/limit name; `currency` applies to every price here. */
+/** `prices[cycle]` is a real Money object per cycle (flagged.md FLAG-08, resolved round 2) —
+ * {amount, currency, currencyCode}, same shape as every other money value in the API. `limits`
+ * stays bare counts (not money). See `src/features/auth/api/plans.ts` for the same shape already
+ * handled correctly on the sign-up plan picker. */
 export interface PlanView {
   id: string
   code: string
   name: string
   currency: string
-  prices: Record<BillingCycle, number>
+  prices: Record<BillingCycle, Money>
   limits: Record<string, number>
   features: Record<string, boolean>
 }

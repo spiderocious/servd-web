@@ -14,17 +14,20 @@ import { resolveError } from '@shared/api/codes'
 import { useToast } from '@shared/context/toast-context'
 import signUpMock from '../mocks/sign-up.json'
 import statesAndLgas from '../mocks/states-and-lgas.json'
+import type { ChallengeView } from '@shared/types/auth'
 
-// POST /auth/signup only accepts { email, code, businessName, ownerName } — confirmed live against
-// the local backend. `restaurantType`/`cuisineType` have a home via a follow-up
-// PATCH /owner/business/profile { type, cuisine } (FLAG-09's resolution added `cuisine` alongside
-// the existing `type`); `state`/`lga` have a home on the business's default branch via
-// PATCH /owner/business/branches/:branchId, confirmed live — see flagged.md FLAG-09.
+// POST /auth/signup is two-phase: {email} alone *initiates* the challenge (sends the code — see
+// ChallengeView; a signup email is always new, so there's nothing to leak, unlike login); the
+// later verify/create call with {email, code, businessName, ownerName} is unchanged and still only
+// accepts those fields — confirmed live against the local backend. `restaurantType`/`cuisineType`
+// have a home via a follow-up PATCH /owner/business/profile { type, cuisine } (FLAG-09's resolution
+// added `cuisine` alongside the existing `type`); `state`/`lga` have a home on the business's default
+// branch via PATCH /owner/business/branches/:branchId, confirmed live — see flagged.md FLAG-09.
 //
-// `state`/`lga` hold states-and-lgas.json codes (e.g. "LA", "LA-LG011") while the user picks, so an
-// LGA name that repeats across states (there are two "Surulere"s) stays unambiguous — resolved back
-// to plain names right before the PATCH, since that's the wire shape the backend branch endpoint
-// expects (see handleSubmit below).
+// `state`/`lga` hold states-and-lgas.json codes (e.g. "SERVD-LA-025", "SERVD-LA-025-LG011") while the
+// user picks, so an LGA name that repeats across states (there are two "Surulere"s) stays
+// unambiguous — resolved back to plain names right before the PATCH, since that's the wire shape the
+// backend branch endpoint expects (see handleSubmit below).
 type SignUpFields = {
   fullName: string
   businessName: string
@@ -87,7 +90,10 @@ export function SignUpScreen() {
     }
     setLoading(true)
     try {
-      await apiClient.post(EP.AUTH_OTP, { address: fields.email }, { skipAuth: true })
+      const challenge = await apiClient.post<ChallengeView>(EP.AUTH_SIGNUP, { email: fields.email }, { skipAuth: true })
+      if (challenge.challenge !== 'otp') {
+        console.warn(`[auth] unhandled signup challenge type: ${challenge.challenge}`)
+      }
       const stateName = selectedState?.name ?? fields.state
       const lgaName = lgaOptions.find((l) => l.code === fields.lga)?.name ?? fields.lga
       navigate(ROUTES.ONBOARDING.ENTER_CODE.absPath, {

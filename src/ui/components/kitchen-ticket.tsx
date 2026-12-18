@@ -1,12 +1,14 @@
 import { Clock, AlertTriangle, Check } from '@icons'
 import { cn } from '@shared/utils/cn'
-import type { HTMLAttributes } from 'react'
+import type { HTMLAttributes, ReactNode } from 'react'
 
 export interface TicketItem {
   quantity: number
   name: string
   note?: string | null
   done?: boolean
+  /** How long ago this line was marked done (e.g. "2m ago"), shown next to its name once done. */
+  doneLabel?: string | null
 }
 
 export type TicketStatus = 'new' | 'preparing' | 'ready'
@@ -25,6 +27,8 @@ export interface KitchenTicketProps extends HTMLAttributes<HTMLDivElement> {
   onAction?: () => void
   actionLabel?: string
   actionDisabled?: boolean
+  /** Extra content rendered between the item list and the action button (e.g. a station picker). */
+  footerSlot?: ReactNode
 }
 
 const statusActionMap: Record<TicketStatus, string> = {
@@ -84,6 +88,7 @@ export function KitchenTicket({
   onAction,
   actionLabel,
   actionDisabled = false,
+  footerSlot,
   className,
   ...rest
 }: Readonly<KitchenTicketProps>) {
@@ -157,6 +162,9 @@ export function KitchenTicket({
                   )}
                 >
                   {item.name}
+                  {item.done && item.doneLabel && (
+                    <span className="font-normal text-[var(--color-text-muted)]"> · {item.doneLabel}</span>
+                  )}
                 </span>
                 {item.note && (
                   <span
@@ -182,6 +190,8 @@ export function KitchenTicket({
             </p>
           </div>
         )}
+
+        {footerSlot}
 
         {/* Action button */}
         {(onAction || isReady) && (

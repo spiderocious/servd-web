@@ -1,7 +1,14 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { Repeat, Show } from "meemaw";
 import { cn } from "@shared/utils/cn";
+import { useAuth } from "@shared/context/auth-context";
 import { useToast } from "@shared/context/toast-context";
+import { apiClient } from "@shared/services/api-client";
+import { EP } from "@shared/constants/endpoints";
+import { sseClient } from "@shared/services/sse-client";
+import { ApiError } from "@shared/types/api-error";
+import { resolveError } from "@shared/api/codes";
+import { formatMoney } from "@shared/utils/money";
 import { MaskIcon } from "@features/owner/layout/owner-nav";
 import {
   bellServiceUrl,
@@ -12,7 +19,7 @@ import {
   clockRedUrl,
 } from "@ui/assets/waiter";
 import { WaiterShell } from "../layout/waiter-shell";
-import { CALLS, DONE_TODAY, type WaiterCall } from "../mocks/waiter-mock";
+import type { OrderView } from "../types/orders";
 import {
   FilterChips,
   PageTitle,
@@ -21,26 +28,57 @@ import {
   TableTile,
   TodaySummary,
 } from "./parts/waiter-ui";
-import { useNow } from "./parts/use-now";
 
-/* Waiter · Calls (Figma 6006:2739 web, 6006:2581 mobile, 6006:2622 order more). */
+/* Waiter · Calls (Figma 6006:2739 web, 6006:2581 mobile, 6006:2622 order more). Real backend:
+   internal/modules/call (call.routes.go, call.types.go) — a complete waiting/accepted/done/
+   cancelled lifecycle gated `table-calls`, which Waiter's seed has. Table label/area/floor-plan
+   data (CallView.tableId/areaId are just ids) has no reachable name anywhere — Gap 3/9,
+   flagged-kitchen.md — so this screen shows table/area ids where the mock showed designed labels,
+   with an honest note rather than fabricated floor-plan positions. */
+
+export interface CallView {
+  id: string;
+  branchId: string;
+  tableId: string | null;
+  areaId: string | null;
+  status: "waiting" | "accepted" | "done" | "cancelled";
+  reasonId: string | null;
+  reasonLabel: string | null;
+  note: string | null;
+  source: "guest" | "kitchen";
+  estimateSeconds: number;
+  takingLonger: boolean;
+  acceptedBy: string | null;
+  linkedOrderId: string | null;
+  responseSeconds: number | null;
+  createdAt: string;
+  acceptedAt: string | null;
+  doneAt: string | null;
+  cancelledAt: string | null;
+}
 
 type Filter = "waiting" | "mine" | "done";
 
-interface LiveCall extends WaiterCall {
-  /** Epoch ms the timer counts from. */
-  since: number;
-}
+const POLL_MS = 10_000;
 
 function clock(sec: number) {
   const m = Math.floor(sec / 60);
-  return `${m}:${String(sec % 60).padStart(2, "0")}`;
+  return `${m}:${String(Math.max(0, sec) % 60).padStart(2, "0")}`;
 }
 
-function TimerPill({ call, sec }: Readonly<{ call: LiveCall; sec: number }>) {
-  if (call.state === "done") return null;
-  const mine = call.state === "mine";
-  const late = !mine && sec >= 120;
+function secondsSince(iso: string, nowMs: number) {
+  return Math.max(0, Math.floor((nowMs - new Date(iso).getTime()) / 1000));
+}
+
+function tableLabel(call: CallView) {
+  if (call.tableId) return { label: "Table", number: call.tableId.slice(0, 4) };
+  return { label: "Call", number: "—" };
+}
+
+function TimerPill({ call, sec }: Readonly<{ call: CallView; sec: number }>) {
+  if (call.status === "done" || call.status === "cancelled") return null;
+  const mine = call.status === "accepted";
+  const late = !mine && call.takingLonger;
   const tone = mine
     ? "bg-[var(--color-badge-bg)] text-[var(--color-brand-primary)]"
     : late
@@ -70,7 +108,7 @@ function CallCard({
   onPass,
   onHelp,
 }: Readonly<{
-  call: LiveCall;
+  call: CallView;
   sec: number;
   selected: boolean;
   onOpen: () => void;
@@ -79,8 +117,9 @@ function CallCard({
   onPass: () => void;
   onHelp: () => void;
 }>) {
-  const mine = call.state === "mine";
-  const done = call.state === "done";
+  const mine = call.status === "accepted";
+  const done = call.status === "done" || call.status === "cancelled";
+  const tile = tableLabel(call);
   return (
     <article
       className={cn(
@@ -94,20 +133,24 @@ function CallCard({
         <button
           type="button"
           onClick={onOpen}
-          aria-label={`Open ${call.tileLabel} ${call.tileNumber} · ${call.title}`}
+          aria-label={`Open ${tile.label} ${tile.number} · ${call.reasonLabel ?? "Call"}`}
           className="absolute inset-0 rounded-[14px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-border-focus)]"
         />
       </Show>
       <div className="pointer-events-none relative flex items-start gap-[12px]">
-        <TableTile label={call.tileLabel} number={call.tileNumber} tone={mine ? "brand" : done ? "positive" : "warning"} />
+        <TableTile label={tile.label} number={tile.number} tone={mine ? "brand" : done ? "positive" : "warning"} />
         <div className="flex min-w-0 flex-1 flex-col gap-[2px]">
-          <h3 className="text-[16px] font-semibold leading-[22px] text-[var(--color-text-primary)]">{call.title}</h3>
-          <p className="text-[13px] leading-[18px] text-[var(--color-text-muted)]">{call.where}</p>
+          <h3 className="text-[16px] font-semibold leading-[22px] text-[var(--color-text-primary)]">
+            {call.reasonLabel ?? "Call"}
+          </h3>
+          <p className="text-[13px] leading-[18px] text-[var(--color-text-muted)]">
+            {call.source === "kitchen" ? "From the kitchen" : "From a guest"}
+          </p>
         </div>
         <TimerPill call={call} sec={sec} />
         <Show when={done}>
           <span className="shrink-0 text-[12px] font-medium leading-[16px] text-[var(--color-done-fg)]">
-            Done in {clock(call.elapsed)}
+            {call.status === "cancelled" ? "Cancelled" : `Done in ${clock(sec)}`}
           </span>
         </Show>
       </div>
@@ -147,44 +190,30 @@ function TimerCard({ sec }: Readonly<{ sec: number }>) {
       <p className="text-[44px] font-semibold leading-[52px] tracking-[-0.88px] tabular-nums">
         {mm}:{ss}
       </p>
-      <p className="text-[13px] leading-[18px]">Guest sees “Tunde is on the way”</p>
     </div>
   );
 }
 
-function WhereCard({ call }: Readonly<{ call: LiveCall }>) {
+function WhereCard({ call }: Readonly<{ call: CallView }>) {
   return (
     <section className="flex flex-col gap-[12px] rounded-[16px] border border-[var(--color-border-subtle)] bg-[var(--color-panel-bg)] p-[16px]">
       <div className="flex items-baseline justify-between gap-[8px]">
-        <h3 className="text-[15px] font-semibold leading-[20px] text-[var(--color-text-primary)]">{call.area}</h3>
-        <span className="truncate text-[13px] leading-[18px] text-[var(--color-text-muted)]">{call.spot}</span>
+        <h3 className="text-[15px] font-semibold leading-[20px] text-[var(--color-text-primary)]">Table</h3>
+        <span className="truncate text-[13px] leading-[18px] text-[var(--color-text-muted)]">
+          {call.tableId ? call.tableId.slice(0, 8) : "No table on this call"}
+        </span>
       </div>
-      <ul aria-label={`${call.area} floor plan`} className="grid grid-cols-4 gap-[8px] @[400px]/panel:flex @[400px]/panel:flex-wrap">
-        <Repeat each={call.floor ?? []}>
-          {(t) => {
-            const here = t === call.table;
-            return (
-              <li
-                key={t}
-                aria-current={here ? "true" : undefined}
-                className={cn(
-                  "flex h-[48px] items-center justify-center rounded-[10px] text-[13px] leading-[18px] @[400px]/panel:w-[70px]",
-                  here
-                    ? "border-2 border-[var(--color-brand-primary)] bg-[var(--color-badge-bg)] font-semibold text-[var(--color-brand-primary)]"
-                    : "bg-[var(--color-kbd-bg)] font-medium text-[var(--color-text-muted)]",
-                )}
-              >
-                {t}
-              </li>
-            );
-          }}
-        </Repeat>
-      </ul>
+      {/* Table labels and the floor plan have no reachable backend data for Waiter (Gap 3/9,
+          flagged-kitchen.md) — showing the honest gap instead of a fabricated floor layout. */}
+      <p className="text-[13px] leading-[18px] text-[var(--color-text-muted)]">
+        Table names and the floor plan aren't available to this role yet — flagged in
+        flagged-kitchen.md.
+      </p>
     </section>
   );
 }
 
-function RequestCard({ call, onOrder }: Readonly<{ call: LiveCall; onOrder: () => void }>) {
+function RequestCard({ call, order, onOrder }: Readonly<{ call: CallView; order: OrderView | null; onOrder: () => void }>) {
   return (
     <section className="flex flex-col gap-[10px] rounded-[16px] border border-[var(--color-border-subtle)] bg-[var(--color-panel-bg)] p-[16px]">
       <Show when={!!call.note}>
@@ -193,18 +222,26 @@ function RequestCard({ call, onOrder }: Readonly<{ call: LiveCall; onOrder: () =
         <span className="h-px bg-[var(--color-border-subtle)]" aria-hidden="true" />
       </Show>
       <Show
-        when={!!call.order}
-        fallback={<p className="text-[13px] leading-[18px] text-[var(--color-text-muted)]">No open order on this table yet</p>}
+        when={!!order}
+        fallback={
+          <p className="text-[13px] leading-[18px] text-[var(--color-text-muted)]">
+            {call.linkedOrderId ? "Loading linked order…" : "No open order on this table yet"}
+          </p>
+        }
       >
-        <button type="button" onClick={onOrder} className="flex items-center gap-[8px] text-left">
-          <span className="flex min-w-0 flex-1 flex-col">
-            <span className="text-[14px] font-semibold leading-[20px] text-[var(--color-text-primary)]">
-              Open order · {call.order?.code}
+        {order && (
+          <button type="button" onClick={onOrder} className="flex items-center gap-[8px] text-left">
+            <span className="flex min-w-0 flex-1 flex-col">
+              <span className="text-[14px] font-semibold leading-[20px] text-[var(--color-text-primary)]">
+                Open order · {order.ref}
+              </span>
+              <span className="text-[13px] leading-[18px] text-[var(--color-text-muted)]">
+                {order.lines.length} items · {formatMoney(order.total)}
+              </span>
             </span>
-            <span className="text-[13px] leading-[18px] text-[var(--color-text-muted)]">{call.order?.meta}</span>
-          </span>
-          <MaskIcon src={chevronRightUrl} size={18} className="text-[var(--color-text-muted)]" />
-        </button>
+            <MaskIcon src={chevronRightUrl} size={18} className="text-[var(--color-text-muted)]" />
+          </button>
+        )}
       </Show>
     </section>
   );
@@ -213,13 +250,15 @@ function RequestCard({ call, onOrder }: Readonly<{ call: LiveCall; onOrder: () =
 function CallDetail({
   call,
   sec,
+  order,
   onDone,
   onAdd,
   onHelp,
   onOrder,
 }: Readonly<{
-  call: LiveCall;
+  call: CallView;
   sec: number;
+  order: OrderView | null;
   onDone: () => void;
   onAdd: () => void;
   onHelp: () => void;
@@ -231,12 +270,12 @@ function CallDetail({
         <div className="flex flex-col gap-[16px]">
           <TimerCard sec={sec} />
           <div className="hidden @[560px]/panel:block">
-            <RequestCard call={call} onOrder={onOrder} />
+            <RequestCard call={call} order={order} onOrder={onOrder} />
           </div>
         </div>
         <WhereCard call={call} />
         <div className="@[560px]/panel:hidden">
-          <RequestCard call={call} onOrder={onOrder} />
+          <RequestCard call={call} order={order} onOrder={onOrder} />
         </div>
       </div>
       <div className="flex flex-wrap gap-[8px] @[560px]/panel:flex-nowrap @[560px]/panel:gap-[12px]">
@@ -266,54 +305,132 @@ function useIsLg() {
 }
 
 export function WaiterCallsScreen() {
+  const { user } = useAuth();
   const { toast } = useToast();
-  const now = useNow();
+  const branchId = user?.homeBranchId ?? null;
   const isLg = useIsLg();
   const [filter, setFilter] = useState<Filter>("waiting");
-  const [calls, setCalls] = useState<LiveCall[]>(() => {
-    const t = Date.now();
-    return CALLS.map((c) => ({ ...c, since: t - c.elapsed * 1000 }));
-  });
-  const [selectedId, setSelectedId] = useState<string | null>(CALLS.find((c) => c.state === "mine")?.id ?? null);
+  const [calls, setCalls] = useState<CallView[]>([]);
+  const [linkedOrder, setLinkedOrder] = useState<OrderView | null>(null);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
   const [pageOpen, setPageOpen] = useState(false);
+  const [nowMs, setNowMs] = useState(() => Date.now());
 
-  const secOf = (c: LiveCall) => Math.max(0, Math.floor((now - c.since) / 1000));
-  const mine = calls.filter((c) => c.state === "mine");
-  const waiting = calls.filter((c) => c.state === "waiting");
-  const done = calls.filter((c) => c.state === "done");
-  const doneCount = DONE_TODAY + done.length - CALLS.filter((c) => c.state === "done").length;
+  const load = useCallback(async () => {
+    if (!branchId) return;
+    try {
+      const rows = await apiClient.get<CallView[]>(EP.STAFF_BRANCH_CALLS(branchId));
+      setCalls(rows ?? []);
+    } catch (err) {
+      toast(err instanceof ApiError ? resolveError(err).message : "Could not load calls.", "error");
+    }
+  }, [branchId, toast]);
+
+  useEffect(() => {
+    load();
+    const id = window.setInterval(load, POLL_MS);
+    return () => window.clearInterval(id);
+  }, [load]);
+
+  useEffect(() => {
+    let debounce: number | undefined;
+    const onEvent = () => {
+      window.clearTimeout(debounce);
+      debounce = window.setTimeout(load, 150);
+    };
+    const unsubs = [
+      sseClient.subscribe("call.call.created", onEvent),
+      sseClient.subscribe("call.call.accepted", onEvent),
+      sseClient.subscribe("call.call.passed", onEvent),
+      sseClient.subscribe("call.call.done", onEvent),
+      sseClient.subscribe("call.call.cancelled", onEvent),
+    ];
+    return () => {
+      window.clearTimeout(debounce);
+      unsubs.forEach((u) => u());
+    };
+  }, [load]);
+
+  useEffect(() => {
+    const id = window.setInterval(() => setNowMs(Date.now()), 1_000);
+    return () => window.clearInterval(id);
+  }, []);
+
+  const secOf = (c: CallView) =>
+    c.status === "accepted" && c.acceptedAt
+      ? secondsSince(c.acceptedAt, nowMs)
+      : c.status === "done" && c.doneAt
+        ? Math.max(0, Math.floor((new Date(c.doneAt).getTime() - new Date(c.createdAt).getTime()) / 1000))
+        : secondsSince(c.createdAt, nowMs);
+
+  const mine = calls.filter((c) => c.status === "accepted");
+  const waiting = calls.filter((c) => c.status === "waiting");
+  const done = calls.filter((c) => c.status === "done" || c.status === "cancelled");
   const selected = useMemo(
-    () => calls.find((c) => c.id === selectedId && c.state === "mine") ?? mine[0] ?? null,
+    () => calls.find((c) => c.id === selectedId && c.status === "accepted") ?? mine[0] ?? null,
     [calls, selectedId, mine],
   );
 
-  function update(id: string, patch: Partial<LiveCall>) {
-    setCalls((prev) => prev.map((c) => (c.id === id ? { ...c, ...patch } : c)));
+  useEffect(() => {
+    if (!selected?.linkedOrderId) {
+      setLinkedOrder(null);
+      return;
+    }
+    let cancelled = false;
+    apiClient
+      .get<OrderView>(EP.STAFF_ORDER(selected.linkedOrderId))
+      .then((o) => {
+        if (!cancelled) setLinkedOrder(o);
+      })
+      .catch(() => {
+        if (!cancelled) setLinkedOrder(null);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [selected?.linkedOrderId]);
+
+  async function run(action: () => Promise<unknown>, successMsg: string) {
+    try {
+      await action();
+      toast(successMsg, "success");
+      await load();
+    } catch (err) {
+      toast(err instanceof ApiError ? resolveError(err).message : "That action failed.", "error");
+    }
   }
-  function accept(c: LiveCall) {
-    update(c.id, { state: "mine", since: Date.now() });
+
+  function accept(c: CallView) {
     setSelectedId(c.id);
-    toast(`You’re on ${c.tileLabel.toLowerCase()} ${c.tileNumber}. The guest has been told.`, "success");
+    run(() => apiClient.post(EP.STAFF_CALL_ACCEPT(c.id), {}), "You’re on it. The guest has been told.");
   }
-  function markDone(c: LiveCall) {
-    update(c.id, { state: "done", elapsed: secOf(c) });
+  function markDone(c: CallView) {
     setPageOpen(false);
-    toast(`${c.tileLabel} ${c.tileNumber} call marked as done`, "success");
+    run(() => apiClient.post(EP.STAFF_CALL_DONE(c.id), {}), "Call marked as done");
   }
-  function pass(c: LiveCall) {
-    setCalls((prev) => prev.filter((x) => x.id !== c.id));
-    toast(`Passed ${c.tileLabel.toLowerCase()} ${c.tileNumber} to Amaka`, "info");
+  function pass(c: CallView) {
+    run(() => apiClient.post(EP.STAFF_CALL_PASS(c.id), {}), "Call passed back to the floor");
   }
-  const help = (c: LiveCall) => toast(`Help requested for ${c.tileLabel.toLowerCase()} ${c.tileNumber}`, "info");
-  const addToOrder = (c: LiveCall) => toast(`Adding to ${c.order?.code ?? "a new order"}`, "info");
-  const openOrder = (c: LiveCall) => toast(`${c.order?.code} · ${c.order?.meta}`, "info");
-  function open(c: LiveCall) {
+  // "Call for help" and "Add to order" have no dedicated backend action on a call — the mock's
+  // local toasts are kept as a visible affordance (per the never-drop rule) with an honest note
+  // instead of a fabricated server call.
+  const help = () => toast("Help requests aren't wired to a backend action yet — flagged in flagged-kitchen.md.", "info");
+  const addToOrder = () => toast("Adding items from here isn't wired yet — flagged in flagged-kitchen.md.", "info");
+  const openOrder = (o: OrderView) => toast(`Order ${o.ref} · ${formatMoney(o.total)}`, "info");
+  function open(c: CallView) {
     setSelectedId(c.id);
     if (!isLg) setPageOpen(true);
   }
 
   const waitingCount = waiting.length;
-  const card = (c: LiveCall) => (
+  const doneToday = done.length;
+  const respondedCalls = calls.filter((c) => c.responseSeconds !== null);
+  const avgResponse =
+    respondedCalls.length === 0
+      ? "—"
+      : clock(Math.round(respondedCalls.reduce((sum, c) => sum + (c.responseSeconds ?? 0), 0) / respondedCalls.length));
+
+  const card = (c: CallView) => (
     <CallCard
       key={c.id}
       call={c}
@@ -323,7 +440,7 @@ export function WaiterCallsScreen() {
       onAccept={() => accept(c)}
       onDone={() => markDone(c)}
       onPass={() => pass(c)}
-      onHelp={() => help(c)}
+      onHelp={help}
     />
   );
 
@@ -336,7 +453,7 @@ export function WaiterCallsScreen() {
             subtitle={
               waitingCount === 0
                 ? "No tables are waiting on your floor"
-                : `${waitingCount} ${waitingCount === 1 ? "table is" : "tables are"} waiting on your floor`
+                : `${waitingCount} ${waitingCount === 1 ? "table is" : "tables are"} waiting`
             }
           />
           <FilterChips
@@ -346,7 +463,7 @@ export function WaiterCallsScreen() {
             items={[
               { value: "waiting", label: "Waiting", count: waitingCount },
               { value: "mine", label: "Mine", count: mine.length },
-              { value: "done", label: "Done", count: doneCount },
+              { value: "done", label: "Done", count: doneToday },
             ]}
           />
 
@@ -389,9 +506,9 @@ export function WaiterCallsScreen() {
           <TodaySummary
             className="lg:hidden"
             stats={[
-              { value: String(doneCount), label: "answered today" },
-              { value: "1m 08s", label: "avg response" },
-              { value: "0", label: "missed" },
+              { value: String(doneToday), label: "answered today" },
+              { value: avgResponse, label: "avg response" },
+              { value: String(waitingCount), label: "waiting now" },
             ]}
           />
         </div>
@@ -415,16 +532,17 @@ export function WaiterCallsScreen() {
             {selected && (
               <>
                 <h2 className="border-b border-[var(--color-border-subtle)] px-[16px] py-[14px] text-[16px] font-semibold leading-[22px] text-[var(--color-text-primary)]">
-                  {selected.tileLabel} {selected.tileNumber} · {selected.title}
+                  {selected.reasonLabel ?? "Call"}
                 </h2>
                 <div className="overflow-y-auto px-[16px] pb-[24px] pt-[20px]">
                   <CallDetail
                     call={selected}
                     sec={secOf(selected)}
+                    order={linkedOrder}
                     onDone={() => markDone(selected)}
-                    onAdd={() => addToOrder(selected)}
-                    onHelp={() => help(selected)}
-                    onOrder={() => openOrder(selected)}
+                    onAdd={addToOrder}
+                    onHelp={help}
+                    onOrder={() => linkedOrder && openOrder(linkedOrder)}
                   />
                 </div>
               </>
@@ -439,7 +557,7 @@ export function WaiterCallsScreen() {
           <div
             role="dialog"
             aria-modal="true"
-            aria-label={`${selected.tileLabel} ${selected.tileNumber} · ${selected.title}`}
+            aria-label={selected.reasonLabel ?? "Call"}
             className="fixed inset-0 z-[120] flex flex-col bg-[var(--color-page-bg)] animate-[menu-sheet-in_240ms_cubic-bezier(0.32,0.72,0,1)] motion-reduce:animate-none"
           >
             <div className="flex h-[56px] shrink-0 items-center gap-[8px] border-b border-[var(--color-border-subtle)] bg-[var(--color-panel-bg)] px-[8px]">
@@ -452,7 +570,7 @@ export function WaiterCallsScreen() {
                 <MaskIcon src={chevronRightUrl} size={18} className="rotate-180 text-[var(--color-text-primary)]" />
               </button>
               <h2 className="text-[16px] font-semibold leading-[22px] text-[var(--color-text-primary)]">
-                {selected.tileLabel} {selected.tileNumber} · {selected.title}
+                {selected.reasonLabel ?? "Call"}
               </h2>
             </div>
             <div className="flex-1 overflow-y-auto px-[16px] pb-[max(24px,env(safe-area-inset-bottom))] pt-[20px]">
@@ -460,10 +578,11 @@ export function WaiterCallsScreen() {
                 <CallDetail
                   call={selected}
                   sec={secOf(selected)}
+                  order={linkedOrder}
                   onDone={() => markDone(selected)}
-                  onAdd={() => addToOrder(selected)}
-                  onHelp={() => help(selected)}
-                  onOrder={() => openOrder(selected)}
+                  onAdd={addToOrder}
+                  onHelp={help}
+                  onOrder={() => linkedOrder && openOrder(linkedOrder)}
                 />
               </div>
             </div>
