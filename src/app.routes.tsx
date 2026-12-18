@@ -10,6 +10,12 @@ const DesignSystemScreen = lazy(() =>
   })),
 );
 
+const IndexScreen = lazy(() =>
+  import("./features/auth/screen/index-screen").then((m) => ({
+    default: m.IndexScreen,
+  })),
+);
+
 const SignUpScreen = lazy(() =>
   import("./features/auth/screen/sign-up-screen").then((m) => ({
     default: m.SignUpScreen,
@@ -267,6 +273,10 @@ export const routes: RouteObject[] = [
     path: ROUTES.ROOT.absPath,
     Component: AppEntrypoint,
     children: [
+      {
+        index: true,
+        Component: IndexScreen,
+      },
       {
         path: ROUTES.DESIGN_SYSTEM.relativePath,
         Component: DesignSystemScreen,
