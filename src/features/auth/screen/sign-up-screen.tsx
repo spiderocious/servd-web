@@ -13,12 +13,18 @@ import { ApiError } from '@shared/types/api-error'
 import { resolveError } from '@shared/api/codes'
 import { useToast } from '@shared/context/toast-context'
 import signUpMock from '../mocks/sign-up.json'
+import statesAndLgas from '../mocks/states-and-lgas.json'
 
 // POST /auth/signup only accepts { email, code, businessName, ownerName } — confirmed live against
 // the local backend. `restaurantType`/`cuisineType` have a home via a follow-up
 // PATCH /owner/business/profile { type, cuisine } (FLAG-09's resolution added `cuisine` alongside
 // the existing `type`); `state`/`lga` have a home on the business's default branch via
 // PATCH /owner/business/branches/:branchId, confirmed live — see flagged.md FLAG-09.
+//
+// `state`/`lga` hold states-and-lgas.json codes (e.g. "LA", "LA-LG011") while the user picks, so an
+// LGA name that repeats across states (there are two "Surulere"s) stays unambiguous — resolved back
+// to plain names right before the PATCH, since that's the wire shape the backend branch endpoint
+// expects (see handleSubmit below).
 type SignUpFields = {
   fullName: string
   businessName: string
@@ -69,9 +75,8 @@ export function SignUpScreen() {
     }
   }
 
-  const lgaOptions = fields.state
-    ? (signUpMock.lgaByState as Record<string, string[]>)[fields.state] ?? []
-    : []
+  const selectedState = statesAndLgas.states.find((s) => s.code === fields.state)
+  const lgaOptions = selectedState?.lgas ?? []
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
@@ -83,6 +88,8 @@ export function SignUpScreen() {
     setLoading(true)
     try {
       await apiClient.post(EP.AUTH_OTP, { address: fields.email }, { skipAuth: true })
+      const stateName = selectedState?.name ?? fields.state
+      const lgaName = lgaOptions.find((l) => l.code === fields.lga)?.name ?? fields.lga
       navigate(ROUTES.ONBOARDING.ENTER_CODE.absPath, {
         state: {
           email: fields.email,
@@ -91,8 +98,8 @@ export function SignUpScreen() {
           ownerName: fields.fullName,
           restaurantType: fields.restaurantType,
           cuisineType: fields.cuisineType,
-          branchState: fields.state,
-          branchLga: fields.lga,
+          branchState: stateName,
+          branchLga: lgaName,
         },
       })
     } catch (err) {
@@ -228,8 +235,8 @@ export function SignUpScreen() {
                 placeholder="State"
                 error={errors.state}
               >
-                {signUpMock.states.map((s) => (
-                  <option key={s} value={s}>{s}</option>
+                {statesAndLgas.states.map((s) => (
+                  <option key={s.code} value={s.code}>{s.name}</option>
                 ))}
               </Select>
             </FormField>
@@ -243,7 +250,7 @@ export function SignUpScreen() {
                 disabled={!fields.state || lgaOptions.length === 0}
               >
                 {lgaOptions.map((l) => (
-                  <option key={l} value={l}>{l}</option>
+                  <option key={l.code} value={l.code}>{l.name}</option>
                 ))}
               </Select>
             </FormField>
