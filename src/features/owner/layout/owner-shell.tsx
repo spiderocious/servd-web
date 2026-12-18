@@ -266,6 +266,7 @@ function SearchModal({ onClose }: { onClose: () => void }) {
 
 function AccountMenu({ onClose }: { onClose: () => void }) {
   const navigate = useNavigate();
+  const { user, logout } = useAuth();
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -284,15 +285,15 @@ function AccountMenu({ onClose }: { onClose: () => void }) {
       <div className="flex items-center gap-[12px] px-[16px] py-[16px] border-b border-[var(--color-border-subtle)]">
         <div className="w-[32px] h-[32px] rounded-full bg-[var(--color-text-primary)] flex items-center justify-center shrink-0">
           <span className="text-[16px] font-medium text-white leading-none">
-            A
+            {(user?.name ?? "?").charAt(0).toUpperCase()}
           </span>
         </div>
         <div className="flex flex-col min-w-0">
           <p className="text-[14px] text-[var(--color-text-primary)] leading-[21.6px] truncate">
-            Adaeze Nwosu
+            {user?.name ?? "—"}
           </p>
           <p className="text-[14px] text-[var(--color-text-disabled)] leading-[21.6px]">
-            Admin
+            {user?.email ?? ""}
           </p>
         </div>
       </div>
@@ -346,7 +347,11 @@ function AccountMenu({ onClose }: { onClose: () => void }) {
       <div className="border-t border-[var(--color-border-subtle)] p-[4px]">
         <button
           type="button"
-          onClick={onClose}
+          onClick={() => {
+            onClose();
+            logout();
+            navigate(ROUTES.ONBOARDING.LOGIN.absPath);
+          }}
           className="w-full flex items-center gap-[10px] h-[32px] pl-[12px] pr-[8px] rounded-[6px] text-[14px] text-[var(--color-text-primary)] hover:bg-[var(--color-page-bg)] transition-colors"
         >
           <LogOut size={16} className="text-[var(--color-text-muted)]" />
