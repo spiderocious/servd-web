@@ -1,14 +1,15 @@
 import planMock from '../mocks/plan-select.json'
+import { parseMoneyAmount, type Money } from '@shared/utils/money'
 
-// GET /plans does NOT return a Money object per price (see shared/utils/money.ts and
-// flagged.md FLAG-08) — it's bare minor-unit integers per cycle, with one currency for the whole
-// plan. Handled here with bespoke parsing rather than the shared money utilities.
+// GET /plans's `prices[cycle]` is a real Money object per cycle (flagged.md FLAG-08, resolved
+// round 2) — {amount, currency, currencyCode}, same shape as every other money value in the API.
+// `data[].currency` still exists at the top level and matches each price's currency.
 export interface ApiPlan {
   id: string
   code: string
   name: string
   currency: string
-  prices: { annual: number; monthly: number; quarterly: number }
+  prices: { annual: Money; monthly: Money; quarterly: Money }
 }
 
 export type BillingCycle = keyof typeof planMock.cycles
@@ -29,16 +30,20 @@ export function formatMinorUnits(minor: number, currency: string): string {
   return `${symbol}${Math.round(minor / 100).toLocaleString('en-NG')}`
 }
 
+function moneyForCycle(plan: ApiPlan, cycle: BillingCycle): Money {
+  if (cycle === 'annually') return plan.prices.annual
+  if (cycle === 'monthly') return plan.prices.monthly
+  return plan.prices.quarterly
+}
+
 export function priceForCycle(plan: ApiPlan, cycle: BillingCycle): { price: string; period: string } {
-  if (cycle === 'annually') return { price: formatMinorUnits(plan.prices.annual, plan.currency), period: '/ year' }
-  if (cycle === 'monthly') return { price: formatMinorUnits(plan.prices.monthly, plan.currency), period: '/ month' }
-  return { price: formatMinorUnits(plan.prices.quarterly, plan.currency), period: '/ quarter' }
+  const money = moneyForCycle(plan, cycle)
+  const period = cycle === 'annually' ? '/ year' : cycle === 'monthly' ? '/ month' : '/ quarter'
+  return { price: formatMinorUnits(Number(parseMoneyAmount(money.amount)), money.currencyCode), period }
 }
 
 export function amountForCycle(plan: ApiPlan, cycle: BillingCycle): number {
-  if (cycle === 'annually') return plan.prices.annual / 100
-  if (cycle === 'monthly') return plan.prices.monthly / 100
-  return plan.prices.quarterly / 100
+  return Number(parseMoneyAmount(moneyForCycle(plan, cycle).amount)) / 100
 }
 
 export function cyclePeriodLabel(cycle: BillingCycle): string {

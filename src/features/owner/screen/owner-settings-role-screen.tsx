@@ -1,16 +1,12 @@
-import { useState } from "react";
-import { Navigate, useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
+import { Navigate } from "react-router-dom";
 import { ROUTES } from "@shared/constants/routes";
 import { cn } from "@shared/utils/cn";
-import { useToast } from "@shared/context/toast-context";
-import alertX22 from "@ui/assets/settings/alert-x-22.svg";
+import { PERMISSION_GROUPS, roleDescription, toneForId, useTeam } from "./settings/team-data";
+import { T } from "./settings/shared";
+import { Avatar } from "./settings/staff-tab";
 import lock12 from "@ui/assets/settings/lock-12.svg";
-import { PERMISSION_GROUPS, team, useTeam } from "./settings/team-data";
-import { Field, RowMenu, SelectInput, StatusPill, T } from "./settings/shared";
-import { Avatar, STATUS } from "./settings/staff-tab";
 import {
-  AssignPeopleDialog,
-  ConfirmModal,
   CustomBadge,
   PERMISSION_ICON,
   RoleButton,
@@ -31,27 +27,21 @@ const card =
 export function OwnerSettingsRoleScreen() {
   const { roleId } = useParams();
   const navigate = useNavigate();
-  const { toast } = useToast();
-  const { roles, staff } = useTeam();
-  const [assignOpen, setAssignOpen] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [deleteOpen, setDeleteOpen] = useState(false);
-  const [moveTo, setMoveTo] = useState("waiter");
+  const { roles, staff, loading } = useTeam();
 
   const role = roles.find((r) => r.id === roleId);
-  if (!role) {
+  if (!loading && !role) {
     return <Navigate to={ROUTES.OWNER.SETTINGS_ROLES.absPath} replace />;
   }
+  if (!role) return null;
 
   const isOwner = role.kind === "owner";
+  const isImmutable = role.kind === "owner" || role.kind === "builtin";
   const members = staff.filter((s) => s.roleId === role.id);
   const on = new Set(role.permissions);
   const editPath = ROUTES.OWNER.SETTINGS_ROLE_EDIT.absPath.replace(
     ":roleId",
     role.id,
-  );
-  const moveTargets = roles.filter(
-    (r) => r.id !== role.id && r.kind !== "owner",
   );
 
   const stats = [
@@ -76,11 +66,11 @@ export function OwnerSettingsRoleScreen() {
     <RolePage crumb={role.name}>
       <RoleHeading
         title={role.name}
-        subtitle={role.description || "No description yet"}
+        subtitle={roleDescription(role) ?? "No description"}
         badge={
           role.kind === "custom" ? (
             <CustomBadge />
-          ) : isOwner ? (
+          ) : isImmutable ? (
             <span className="flex items-center gap-[4px] rounded-full bg-[var(--color-kbd-bg)] px-[8px] py-[2px]">
               <img
                 src={lock12}
@@ -95,37 +85,15 @@ export function OwnerSettingsRoleScreen() {
           ) : null
         }
       >
-        {isOwner ? (
+        {isImmutable ? (
           <RoleButton onClick={() => navigate(editPath)}>
             View permissions
           </RoleButton>
         ) : (
-          <>
-            <RoleButton onClick={() => setAssignOpen(true)}>
-              Update staff
-            </RoleButton>
-            <RoleButton variant="primary" onClick={() => navigate(editPath)}>
-              Edit role
-            </RoleButton>
-          </>
+          <RoleButton variant="primary" onClick={() => navigate(editPath)}>
+            Edit role
+          </RoleButton>
         )}
-        {role.kind === "custom" ? (
-          <RowMenu
-            open={menuOpen}
-            onOpenChange={setMenuOpen}
-            label={`More actions for ${role.name}`}
-            items={[
-              {
-                label: "Delete role",
-                danger: true,
-                onSelect: () => {
-                  setMoveTo(moveTargets[0]?.id ?? "waiter");
-                  setDeleteOpen(true);
-                },
-              },
-            ]}
-          />
-        ) : null}
       </RoleHeading>
 
       <dl className="grid w-full grid-cols-1 overflow-hidden rounded-[16px] border border-[var(--color-border-subtle)] bg-[var(--color-panel-bg)] sm:grid-cols-3 max-sm:[&>*+*]:border-t sm:[&>*+*]:border-l [&>*+*]:border-[var(--color-border-subtle)]">
@@ -158,11 +126,12 @@ export function OwnerSettingsRoleScreen() {
           {members.length === 0 ? (
             <div className="flex flex-col items-start gap-[12px] border-t border-[var(--color-border-subtle)] px-[20px] py-[20px]">
               <p className={T.bodyMuted}>
-                No one has this role yet. Move people over from their current
-                role.
+                No one has this role yet. Invite someone into it, or move an existing staff
+                member over by inviting them again (there's no reassign action yet — see
+                flagged.md FLAG-27/FLAG-28).
               </p>
-              <RoleButton onClick={() => setAssignOpen(true)}>
-                Assign people
+              <RoleButton onClick={() => navigate(ROUTES.OWNER.SETTINGS_STAFF_INVITE.absPath)}>
+                Invite staff
               </RoleButton>
             </div>
           ) : (
@@ -172,16 +141,13 @@ export function OwnerSettingsRoleScreen() {
                   key={m.id}
                   className="flex items-center gap-[12px] border-t border-[var(--color-border-subtle)] px-[20px] py-[12px]"
                 >
-                  <Avatar name={m.name} tone={m.tone} />
+                  <Avatar name={m.name} tone={toneForId(m.id)} />
                   <span className="flex min-w-0 flex-1 flex-col gap-px">
                     <span className={cn(T.label, "truncate")}>{m.name}</span>
                     <span className={cn(T.small, "truncate")}>
-                      {m.branch} · {m.contact}
+                      {m.email ?? m.phone ?? "—"}
                     </span>
                   </span>
-                  <StatusPill tone={STATUS[m.status].tone}>
-                    {STATUS[m.status].label}
-                  </StatusPill>
                 </li>
               ))}
             </ul>
@@ -246,56 +212,6 @@ export function OwnerSettingsRoleScreen() {
           })}
         </section>
       </div>
-
-      <AssignPeopleDialog
-        open={assignOpen}
-        role={role}
-        roles={roles}
-        staff={staff}
-        onClose={() => setAssignOpen(false)}
-        onAssign={(ids) => {
-          ids.forEach((id) => team.updateStaff(id, { roleId: role.id }));
-          setAssignOpen(false);
-          toast(`${peopleLabel(ids.length)} shown moved to ${role.name} here — doesn't persist yet (see notice.md)`, "info");
-        }}
-      />
-
-      <ConfirmModal
-        open={deleteOpen}
-        icon={alertX22}
-        title={`Delete ${role.name}?`}
-        body={
-          members.length > 0
-            ? `${peopleLabel(members.length)} ${members.length === 1 ? "has" : "have"} this role. Pick a role to move them to. They get its permissions the next time their app refreshes.`
-            : "No one has this role, so nobody's access changes. This frees up a custom role slot."
-        }
-        extra={
-          members.length > 0 ? (
-            <Field label="Move people to" htmlFor="role-move-to">
-              <SelectInput
-                id="role-move-to"
-                value={moveTo}
-                onChange={(e) => setMoveTo(e.target.value)}
-              >
-                {moveTargets.map((r) => (
-                  <option key={r.id} value={r.id}>
-                    {r.name}
-                  </option>
-                ))}
-              </SelectInput>
-            </Field>
-          ) : null
-        }
-        cancelLabel="Keep role"
-        confirmLabel="Delete role"
-        danger
-        onCancel={() => setDeleteOpen(false)}
-        onConfirm={() => {
-          team.removeRole(role.id, moveTo);
-          toast(`${role.name} shown deleted here — doesn't persist yet (see notice.md)`, "info");
-          navigate(ROUTES.OWNER.SETTINGS_ROLES.absPath);
-        }}
-      />
     </RolePage>
   );
 }

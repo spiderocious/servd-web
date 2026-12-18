@@ -34,6 +34,14 @@ const CODE_OVERRIDES: Partial<Record<string, { action?: ErrorAction; message?: s
   // Guest-facing item-not-sellable copy, less technical than the generic envelope message.
   'SV-ORD-ERR-0020': { message: 'This item just sold out.' },
   'SV-ORD-ERR-0021': { message: "That item isn't on the menu right now." },
+
+  // SV-AUTH-ERR-0110 is reused by the backend for two different business rules (not a bug to work
+  // around on this side, just a shared code): the custom-role cap on POST /owner/roles, and an
+  // attempt to PATCH an owner/builtin (immutable) role. Its envelope message always reads as the
+  // former ("You've reached your plan's limit for custom roles"), which is wrong on the PATCH path
+  // — the role editor should never actually hit this (it hides edit controls for non-custom roles
+  // already), but override the copy here in case a stale UI state lets the request through.
+  'SV-AUTH-ERR-0110': { message: "This role can't be changed. Clone it into a custom role to edit a copy." },
 }
 
 export interface ResolvedError {

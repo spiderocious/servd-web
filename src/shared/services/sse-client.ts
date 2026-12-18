@@ -3,10 +3,13 @@ import { EP } from '@shared/constants/endpoints'
 import { tokenStore } from './token-store'
 
 /**
- * GET /stream only accepts auth via the `Authorization` header (confirmed live — a `?token=` query
- * param is rejected with SV-AUTH-ERR-0001, same as no auth at all). The native `EventSource` API
- * cannot set custom headers, so this is a fetch-based SSE client: a streaming `fetch()` with the
- * header, parsing the `event: \ndata: \n\n` wire format by hand. See flagged.md FLAG-07.
+ * GET /stream now accepts auth via either the `Authorization` header or a `?token=<access>` query
+ * param (header wins) — the query-param option was added in flagged.md FLAG-07 round 2 to unblock
+ * a plain `EventSource`, which can't set custom headers. This client predates that and stays on the
+ * header-based approach: a streaming `fetch()` with the header, parsing the
+ * `event: \ndata: \n\n` wire format by hand. That's still the preferred path (no token in the URL,
+ * so nothing to leak into logs) — switch to `EventSource` + `?token=` only if a simpler client
+ * without streaming-fetch support needs this later.
  */
 
 type SseHandler = (data: unknown) => void

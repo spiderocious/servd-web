@@ -26,6 +26,8 @@ export const EP = {
   OWNER_PERMISSIONS: '/owner/permissions',
   OWNER_ROLES: '/owner/roles',
   OWNER_ROLE: (roleId: string) => `/owner/roles/${roleId}`,
+  // Staff (FLAG-01): list + create only — no PATCH/DELETE exist yet (see flagged.md).
+  OWNER_STAFF: '/owner/staff',
 
   /* Business — profile, branches, areas, devices, settings */
   OWNER_BUSINESS_PROFILE: '/owner/business/profile',

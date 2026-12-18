@@ -3,8 +3,7 @@ import { ROUTES } from "@shared/constants/routes";
 import plusSquare from "@ui/assets/settings/plus-square-16.svg";
 import lock12 from "@ui/assets/settings/lock-12.svg";
 import chevronRight from "@ui/assets/settings/chevron-right-18.svg";
-import { useCurrentPlanCode } from "./billing-data";
-import { CUSTOM_ROLE_LIMIT, useTeam } from "./team-data";
+import { CUSTOM_ROLE_LIMIT, roleDescription, useTeam } from "./team-data";
 import { CustomBadge, RoleButton, peopleLabel } from "./roles-shared";
 
 export const rolePath = (id: string) =>
@@ -12,14 +11,10 @@ export const rolePath = (id: string) =>
 
 export function RolesTab() {
   const navigate = useNavigate();
-  const { roles, staff } = useTeam();
-  const plan = useCurrentPlanCode();
+  const { roles, staff, loading } = useTeam();
 
   const customCount = roles.filter((r) => r.kind === "custom").length;
-  const unlimited = plan === "business";
-  const noCustom = plan === "starter";
-  const atLimit = !unlimited && customCount >= CUSTOM_ROLE_LIMIT;
-  const canCreate = !noCustom && !atLimit;
+  const atLimit = customCount >= CUSTOM_ROLE_LIMIT;
 
   return (
     <div className="flex w-full flex-col gap-[20px] pt-[28px]">
@@ -30,13 +25,6 @@ export function RolesTab() {
         <p className="text-[14px] leading-[20px] text-[var(--color-text-muted)]">
           Add or customise roles to control what each person on your team can
           see and do.
-        </p>
-      </div>
-
-      <div className="rounded-[12px] border border-[var(--color-border-subtle)] bg-[var(--color-page-bg)] px-[16px] py-[12px]">
-        <p className="text-[14px] leading-[20px] text-[var(--color-text-muted)]">
-          This page is still sample data — there's no real staff account behind any role yet (see
-          notice.md), so role changes made here don't persist.
         </p>
       </div>
 
@@ -51,13 +39,13 @@ export function RolesTab() {
         </h3>
         <p className="text-[14px] leading-[20px] text-[var(--color-text-muted)]">
           {atLimit
-            ? `Pro includes up to ${CUSTOM_ROLE_LIMIT} custom roles. Delete one you no longer need, or move to Business for unlimited roles.`
-            : "Build a role with exactly the permissions you need, like Supervisor or Bartender. Custom roles are on the Pro plan and above."}
+            ? `You've reached the limit of ${CUSTOM_ROLE_LIMIT} custom roles. Edit an existing one instead.`
+            : "Build a role with exactly the permissions you need, like Supervisor or Bartender."}
         </p>
         <div className="flex flex-wrap gap-[10px] pt-[4px]">
           <RoleButton
             variant="primary"
-            disabled={!canCreate}
+            disabled={atLimit}
             onClick={() => navigate(ROUTES.OWNER.SETTINGS_ROLE_NEW.absPath)}
           >
             <img
@@ -68,25 +56,14 @@ export function RolesTab() {
             />
             Create role
           </RoleButton>
-          {atLimit ? (
-            <RoleButton
-              onClick={() =>
-                navigate(ROUTES.OWNER.SETTINGS_BILLING_PLAN.absPath)
-              }
-            >
-              See Business plan
-            </RoleButton>
-          ) : noCustom ? (
-            <RoleButton
-              onClick={() =>
-                navigate(ROUTES.OWNER.SETTINGS_BILLING_PLAN.absPath)
-              }
-            >
-              Compare plans
-            </RoleButton>
-          ) : null}
         </div>
       </section>
+
+      {loading ? (
+        <p className="py-[24px] text-center text-[14px] text-[var(--color-text-muted)]">
+          Loading roles…
+        </p>
+      ) : null}
 
       <ul
         aria-label="Roles"
@@ -106,7 +83,7 @@ export function RolesTab() {
                     <span className="text-[16px] font-semibold leading-[22px] text-[var(--color-text-primary)]">
                       {r.name}
                     </span>
-                    {r.kind === "owner" ? (
+                    {r.kind === "owner" || r.kind === "builtin" ? (
                       <span className="flex items-center gap-[4px] rounded-full bg-[var(--color-kbd-bg)] px-[8px] py-[2px]">
                         <img
                           src={lock12}
@@ -122,7 +99,7 @@ export function RolesTab() {
                     {r.kind === "custom" ? <CustomBadge /> : null}
                   </span>
                   <span className="text-[14px] leading-[20px] text-[var(--color-text-muted)]">
-                    {r.description || "No description"}
+                    {roleDescription(r) ?? "No description"}
                   </span>
                 </span>
                 <span className="shrink-0 whitespace-nowrap text-[13px] font-medium leading-[18px] text-[var(--color-text-muted)]">

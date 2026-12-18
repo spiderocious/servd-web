@@ -3,6 +3,8 @@ import { useNavigate } from "react-router-dom";
 import { ROUTES } from "@shared/constants/routes";
 import { cn } from "@shared/utils/cn";
 import { useToast } from "@shared/context/toast-context";
+import { ApiError } from "@shared/types/api-error";
+import { resolveError } from "@shared/api/codes";
 import {
   CheckboxBox,
   Field,
@@ -13,8 +15,8 @@ import {
   T,
   TextInput,
 } from "./settings/shared";
-import { team, useTeam } from "./settings/team-data";
-import type { AvatarTone, PermissionId } from "./settings/team-data";
+import { createStaff, roleDescription, useTeam } from "./settings/team-data";
+import type { PermissionId } from "./settings/team-data";
 
 /** The short permission list shown when inviting one person (Figma 208:61333). */
 const GROUPS: { name: string; items: { id: PermissionId; label: string }[] }[] =
@@ -44,69 +46,69 @@ const GROUPS: { name: string; items: { id: PermissionId; label: string }[] }[] =
     },
   ];
 
+/** Keyed by role name (real role ids are UUIDs, not stable slugs). */
 const HINTS: Record<string, string> = {
-  manager:
+  Manager:
     "Managers can run every part of the restaurant except billing and payouts",
-  cashier: "Cashiers can take payments, print bills and issue small refunds",
-  kitchen:
+  Cashier: "Cashiers can take payments, print bills and issue small refunds",
+  Kitchen:
     "Kitchen staff see tickets on the kitchen screen and mark dishes sold out",
-  waiter: "Waiters can take orders for tables and see when food is ready",
+  Waiter: "Waiters can take orders for tables and see when food is ready",
 };
 
-const TONES: AvatarTone[] = ["green", "pink", "blue", "amber", "purple"];
 const newPasscode = () => String(Math.floor(1000 + Math.random() * 9000));
 
 /** Staff · Invite (Figma 208:61276). Full-screen, outside the dashboard shell. */
 export function OwnerSettingsInviteScreen() {
   const navigate = useNavigate();
   const { toast } = useToast();
-  const { roles, staff } = useTeam();
+  const { roles, loading: rolesLoading, refetch } = useTeam();
   const assignable = roles.filter((r) => r.kind !== "owner");
 
-  const [roleId, setRoleId] = useState("waiter");
-  const role = roles.find((r) => r.id === roleId)!;
-  const [perms, setPerms] = useState<PermissionId[]>(role.permissions);
+  const [roleId, setRoleId] = useState<string | null>(null);
+  const role = roles.find((r) => r.id === roleId) ?? assignable[0] ?? null;
+  const activePerms = role?.permissions ?? [];
   const [first, setFirst] = useState("");
   const [last, setLast] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [passcode, setPasscode] = useState(newPasscode);
+  const [usePasscode, setUsePasscode] = useState(false);
   const [tried, setTried] = useState(false);
+  const [sending, setSending] = useState(false);
   const [editingCode, setEditingCode] = useState<string | null>(null);
 
-  const isKitchen = roleId === "kitchen";
+  const isKitchen = role?.name === "Kitchen";
   const emailOk = /^\S+@\S+\.\S+$/.test(email.trim());
   const nameOk = first.trim().length > 0;
-  const valid = nameOk && (emailOk || (isKitchen && email.trim() === ""));
+  const valid = nameOk && emailOk && role != null;
   const back = () => navigate(ROUTES.OWNER.SETTINGS_STAFF.absPath);
 
   function chooseRole(id: string) {
     setRoleId(id);
-    setPerms(roles.find((r) => r.id === id)!.permissions);
   }
 
-  function send() {
+  async function send() {
     setTried(true);
-    if (!valid) return;
+    if (!valid || !role || sending) return;
     const name = `${first.trim()} ${last.trim()}`.trim();
-    const passcodeOnly = isKitchen && !emailOk;
-    team.addStaff({
-      id: `s${Date.now()}`,
-      name,
-      contact: passcodeOnly ? "Passcode only" : email.trim(),
-      roleId,
-      branch: "Lekki Phase 1",
-      status: passcodeOnly ? "active" : "invited",
-      lastActive: passcodeOnly ? "Not yet" : "Sent just now",
-      tone: TONES[staff.length % TONES.length]!,
-    });
-    toast(
-      passcodeOnly
-        ? `${name} added here as a preview. Staff accounts don't persist yet (see notice.md)`
-        : `Invite shown as a preview here. Staff accounts don't persist yet (see notice.md)`,
-      "info",
-    );
-    back();
+    setSending(true);
+    try {
+      await createStaff({
+        name,
+        email: email.trim(),
+        phone: phone.trim() || undefined,
+        roleId: role.id,
+        pin: usePasscode ? passcode : undefined,
+      });
+      await refetch();
+      toast(`Invite sent to ${name}`, "success");
+      back();
+    } catch (err) {
+      toast(err instanceof ApiError ? resolveError(err).message : "Could not send the invite.", "error");
+    } finally {
+      setSending(false);
+    }
   }
 
   return (
@@ -116,8 +118,8 @@ export function OwnerSettingsInviteScreen() {
         onClose={back}
         closeLabel="Close and go back to staff"
       >
-        <PillButton variant="primary" onClick={send}>
-          {isKitchen && !emailOk ? "Add staff" : "Send invite"}
+        <PillButton variant="primary" onClick={send} disabled={sending || rolesLoading}>
+          {sending ? "Sending…" : "Send invite"}
         </PillButton>
       </FullScreenHeader>
 
@@ -129,11 +131,11 @@ export function OwnerSettingsInviteScreen() {
         <Field
           label="Role"
           htmlFor="inv-role"
-          hint={HINTS[roleId] ?? role.description}
+          hint={role ? (HINTS[role.name] ?? roleDescription(role) ?? undefined) : undefined}
         >
           <SelectInput
             id="inv-role"
-            value={roleId}
+            value={role?.id ?? ""}
             onChange={(e) => chooseRole(e.target.value)}
           >
             {assignable.map((r) => (
@@ -149,8 +151,8 @@ export function OwnerSettingsInviteScreen() {
         <section className="flex flex-col gap-[16px]">
           <h2 className={T.title}>Staff details</h2>
           <p className={T.small}>
-            We’ll email them a link to set up their account. Kitchen staff can
-            skip email and use a passcode only.
+            Staff sign in with a one-time code sent to their email, so an email address is
+            required for everyone.
           </p>
           <FieldRow>
             <Field label="First name" htmlFor="inv-first">
@@ -181,7 +183,6 @@ export function OwnerSettingsInviteScreen() {
           <FieldRow>
             <Field
               label="Email address"
-              optional={isKitchen}
               htmlFor="inv-email"
             >
               <TextInput
@@ -221,22 +222,17 @@ export function OwnerSettingsInviteScreen() {
             <div className="flex min-w-0 flex-1 flex-col gap-[4px]">
               <h2 className={T.title}>Permissions</h2>
               <p className={T.small}>
-                Set by the {role.name} role. Change anything just for this
-                person.
+                {role ? `Set by the ${role.name} role.` : ""} Permissions are per-role, not per
+                person — to give this one person something different, create a custom role
+                first (see flagged.md FLAG-31).
               </p>
             </div>
-            <button
-              type="button"
-              onClick={() => setPerms(role.permissions)}
-              className="shrink-0 text-[14px] font-medium leading-[20px] tracking-[-0.056px] text-[var(--color-brand-primary)] hover:underline"
-            >
-              Reset to role
-            </button>
           </div>
           <div className="grid grid-cols-1 gap-[12px] sm:grid-cols-3">
             {GROUPS.map((g) => (
               <fieldset
                 key={g.name}
+                disabled
                 className="flex flex-col gap-[12px] rounded-[12px] border border-[var(--color-border-subtle)] bg-[var(--color-panel-bg)] p-[14px]"
               >
                 <legend className="sr-only">{g.name}</legend>
@@ -244,21 +240,17 @@ export function OwnerSettingsInviteScreen() {
                   {g.name}
                 </p>
                 {g.items.map((it) => {
-                  const on = perms.includes(it.id);
+                  const on = activePerms.includes(it.id);
                   return (
                     <label
                       key={it.id}
-                      className="flex cursor-pointer items-start gap-[10px]"
+                      className="flex items-start gap-[10px] opacity-70"
                     >
                       <input
                         type="checkbox"
                         className="peer sr-only"
                         checked={on}
-                        onChange={() =>
-                          setPerms((p) =>
-                            on ? p.filter((x) => x !== it.id) : [...p, it.id],
-                          )
-                        }
+                        readOnly
                       />
                       <span className="mt-[1px] rounded-[5px] peer-focus-visible:ring-2 peer-focus-visible:ring-[var(--color-border-focus)] peer-focus-visible:ring-offset-2">
                         <CheckboxBox checked={on} />
@@ -272,16 +264,29 @@ export function OwnerSettingsInviteScreen() {
           </div>
         </section>
 
-        {isKitchen ? (
-          <>
-            <hr className="border-[var(--color-border-subtle)]" />
-            <section className="flex flex-col gap-[12px]">
-              <h2 className={T.title}>Staff passcode</h2>
-              <p className={T.small}>
-                Used to sign in on the register and kitchen screen. Share it
-                with them privately. You can change it any time.
-              </p>
-              <div className="flex w-full flex-wrap items-center gap-[8px] rounded-[14px] bg-[#14171c] p-[10px] shadow-[0px_8px_10px_0px_#00000029]">
+        <hr className="border-[var(--color-border-subtle)]" />
+        <section className="flex flex-col gap-[12px]">
+          <label className="flex cursor-pointer items-start gap-[10px]">
+            <input
+              type="checkbox"
+              className="peer sr-only"
+              checked={usePasscode}
+              onChange={(e) => setUsePasscode(e.target.checked)}
+            />
+            <span className="mt-[1px] rounded-[5px] peer-focus-visible:ring-2 peer-focus-visible:ring-[var(--color-border-focus)] peer-focus-visible:ring-offset-2">
+              <CheckboxBox checked={usePasscode} />
+            </span>
+            <span className="flex flex-col gap-[2px]">
+              <span className={T.body}>Also set a shared-device passcode</span>
+              <span className={T.small}>
+                {isKitchen
+                  ? "Handy for a shared kitchen screen. Doesn't replace their email sign-in."
+                  : "For signing in on a shared register or screen. Doesn't replace their email sign-in."}
+              </span>
+            </span>
+          </label>
+          {usePasscode ? (
+            <div className="flex w-full flex-wrap items-center gap-[8px] rounded-[14px] bg-[#14171c] p-[10px] shadow-[0px_8px_10px_0px_#00000029]">
                 {editingCode !== null ? (
                   <input
                     autoFocus
@@ -345,9 +350,8 @@ export function OwnerSettingsInviteScreen() {
                   </button>
                 ))}
               </div>
-            </section>
-          </>
-        ) : null}
+          ) : null}
+        </section>
       </main>
     </div>
   );

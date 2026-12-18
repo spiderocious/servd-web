@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect } from "react";
 import type { ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
@@ -6,7 +6,6 @@ import { ROUTES } from "@shared/constants/routes";
 import { cn } from "@shared/utils/cn";
 import { Switch } from "@ui/primitives/switch";
 import tick12 from "@ui/assets/settings/check-tick-12.svg";
-import search14 from "@ui/assets/settings/search-14.svg";
 import iconTakeOrders from "@ui/assets/settings/perm/take-orders.svg";
 import iconTableCalls from "@ui/assets/settings/perm/table-calls.svg";
 import iconMarkServed from "@ui/assets/settings/perm/mark-served.svg";
@@ -22,8 +21,8 @@ import iconReports from "@ui/assets/settings/perm/view-reports.svg";
 import iconStaff from "@ui/assets/settings/perm/manage-staff.svg";
 import iconBranches from "@ui/assets/settings/perm/manage-branches.svg";
 import { OwnerShell } from "../../layout/owner-shell";
-import { AVATAR, PERMISSION_GROUPS, initials } from "./team-data";
-import type { PermissionId, Role, StaffMember } from "./team-data";
+import { PERMISSION_GROUPS } from "./team-data";
+import type { PermissionId } from "./team-data";
 
 export const PERMISSION_ICON: Record<PermissionId, string> = {
   "take-orders": iconTakeOrders,
@@ -525,184 +524,3 @@ export function ChangeList({
   );
 }
 
-/* ── Assign people (Update staff, 4119:47006) ────────────── */
-
-function SmallAvatar({ member }: { member: StaffMember }) {
-  const c = AVATAR[member.tone];
-  return (
-    <span
-      aria-hidden="true"
-      className="flex size-[28px] shrink-0 items-center justify-center rounded-[14px] text-[11px] font-semibold leading-[14px]"
-      style={{ backgroundColor: c.bg, color: c.fg }}
-    >
-      {initials(member.name)}
-    </span>
-  );
-}
-
-const firstName = (n: string) => n.split(" ")[0] ?? n;
-
-export function AssignPeopleDialog({
-  open,
-  role,
-  roles,
-  staff,
-  skipLabel = "Cancel",
-  onClose,
-  onAssign,
-}: {
-  open: boolean;
-  role: Role;
-  roles: Role[];
-  staff: StaffMember[];
-  skipLabel?: string;
-  onClose: () => void;
-  onAssign: (ids: string[]) => void;
-}) {
-  const [query, setQuery] = useState("");
-  const [picked, setPicked] = useState<string[]>([]);
-
-  useEffect(() => {
-    if (open) {
-      setQuery("");
-      setPicked([]);
-    }
-  }, [open]);
-
-  const nameOf = (id: string) => roles.find((r) => r.id === id)?.name ?? "—";
-  const members = staff.filter((s) => s.roleId === role.id);
-  const candidates = staff.filter((s) => s.roleId !== role.id);
-  const q = query.trim().toLowerCase();
-  const visible = [...candidates, ...members].filter(
-    (s) =>
-      !q ||
-      s.name.toLowerCase().includes(q) ||
-      nameOf(s.roleId).toLowerCase().includes(q),
-  );
-
-  const note = useMemo(() => {
-    if (picked.length === 0) return null;
-    const moving = staff.filter((s) => picked.includes(s.id));
-    const bySource = new Map<string, number>();
-    moving.forEach((s) =>
-      bySource.set(s.roleId, (bySource.get(s.roleId) ?? 0) + 1),
-    );
-    const changes = [...bySource.entries()].map(([rid, n]) => {
-      const total = staff.filter((s) => s.roleId === rid).length;
-      return `${nameOf(rid)} will go from ${total} ${total === 1 ? "person" : "people"} to ${total - n}`;
-    });
-    const who = moving.map((s) => firstName(s.name));
-    const whoText =
-      who.length <= 2 ? who.join(" and ") : `${who.length} people`;
-    return `${changes.join(". ")}. ${whoText} ${who.length === 1 ? "gets" : "get"} the new permissions next time their app refreshes.`;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [picked, staff, roles]);
-
-  const toggle = (id: string) =>
-    setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
-
-  return (
-    <RoleModal
-      open={open}
-      label={`Assign people to ${role.name}`}
-      onClose={onClose}
-      width={520}
-      gap={14}
-    >
-      <h2 className="text-[20px] font-semibold leading-[28px] text-[var(--color-text-primary)]">
-        Assign people to {role.name}
-      </h2>
-      <p className="text-[14px] leading-[21px] text-[var(--color-text-muted)]">
-        Each person has one role. Picking someone moves them out of their
-        current role.
-      </p>
-      <label className="flex w-full items-center gap-[8px] rounded-[8px] border border-[var(--color-border-subtle)] px-[12px] py-[9px] focus-within:border-[var(--color-brand-primary)]">
-        <img src={search14} alt="" aria-hidden="true" className="size-[14px]" />
-        <input
-          type="search"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search staff"
-          aria-label="Search staff"
-          className="min-w-0 flex-1 bg-transparent text-[14px] leading-[20px] text-[var(--color-text-primary)] outline-none placeholder:text-[var(--color-text-muted)]"
-        />
-      </label>
-      <div className="flex max-h-[290px] w-full flex-col overflow-y-auto rounded-[12px] border border-[var(--color-border-subtle)] [&>*+*]:border-t [&>*+*]:border-[var(--color-border-subtle)]">
-        {visible.map((s) => {
-          const locked = s.roleId === "owner" || s.roleId === role.id;
-          const isPicked = picked.includes(s.id);
-          const sub =
-            s.roleId === "owner"
-              ? "Owner · can’t be moved"
-              : s.roleId === role.id
-                ? `Already ${role.name}`
-                : isPicked
-                  ? `${nameOf(s.roleId)} → ${role.name}`
-                  : nameOf(s.roleId);
-          return (
-            <label
-              key={s.id}
-              className={cn(
-                "flex w-full items-center gap-[12px] px-[14px] py-[10px]",
-                locked
-                  ? "opacity-50"
-                  : "cursor-pointer hover:bg-[var(--color-page-bg)] has-[:focus-visible]:bg-[var(--color-page-bg)]",
-              )}
-            >
-              <input
-                type="checkbox"
-                className="sr-only"
-                checked={s.roleId === role.id || isPicked}
-                disabled={locked}
-                onChange={() => toggle(s.id)}
-                aria-label={s.name}
-              />
-              <RoleCheckbox checked={s.roleId === role.id || isPicked} />
-              <SmallAvatar member={s} />
-              <span className="flex min-w-0 flex-1 flex-col gap-px">
-                <span className="truncate text-[14px] font-medium leading-[20px] text-[var(--color-text-primary)]">
-                  {s.name}
-                </span>
-                <span
-                  className={cn(
-                    "truncate text-[12px] leading-[16px]",
-                    isPicked
-                      ? "text-[var(--color-brand-primary)]"
-                      : "text-[var(--color-text-muted)]",
-                  )}
-                >
-                  {sub}
-                </span>
-              </span>
-            </label>
-          );
-        })}
-        {visible.length === 0 ? (
-          <p className="px-[14px] py-[16px] text-[14px] leading-[20px] text-[var(--color-text-muted)]">
-            No staff match “{query}”.
-          </p>
-        ) : null}
-      </div>
-      {note ? (
-        <p
-          aria-live="polite"
-          className="w-full rounded-[10px] bg-[#fef6e7] px-[12px] py-[10px] text-[13px] leading-[18px] text-[#8a3c07]"
-        >
-          {note}
-        </p>
-      ) : null}
-      <div className="flex w-full justify-end gap-[10px]">
-        <RoleButton onClick={onClose}>{skipLabel}</RoleButton>
-        <RoleButton
-          variant="primary"
-          disabled={picked.length === 0}
-          onClick={() => onAssign(picked)}
-        >
-          {picked.length === 0
-            ? "Assign people"
-            : `Assign ${peopleLabel(picked.length)}`}
-        </RoleButton>
-      </div>
-    </RoleModal>
-  );
-}

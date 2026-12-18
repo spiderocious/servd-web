@@ -1,4 +1,9 @@
-import { useSyncExternalStore } from "react";
+import { useCallback, useEffect, useState } from "react";
+import { apiClient } from "@shared/services/api-client";
+import { EP } from "@shared/constants/endpoints";
+import { ApiError } from "@shared/types/api-error";
+import { resolveError } from "@shared/api/codes";
+import type { PermissionItem, RoleInput, RoleView, StaffInput, StaffView } from "@features/owner/types/team";
 
 /* ── Avatars ─────────────────────────────────────────────── */
 
@@ -11,6 +16,15 @@ export const AVATAR: Record<AvatarTone, { bg: string; fg: string }> = {
   amber: { bg: "#fcebcf", fg: "#8a5a06" },
   purple: { bg: "#ece6fb", fg: "#5b3fb0" },
 };
+
+const AVATAR_TONES: AvatarTone[] = ["green", "pink", "blue", "amber", "purple"];
+
+/** `UserView` has no stored color — pick a stable one from the id so it never changes on refetch. */
+export function toneForId(id: string): AvatarTone {
+  let hash = 0;
+  for (let i = 0; i < id.length; i++) hash = (hash * 31 + id.charCodeAt(i)) >>> 0;
+  return AVATAR_TONES[hash % AVATAR_TONES.length]!;
+}
 
 export const initials = (name: string) =>
   name
@@ -166,382 +180,93 @@ export const ALL_PERMISSIONS: PermissionId[] = PERMISSION_GROUPS.flatMap((g) =>
 
 /* ── Roles ───────────────────────────────────────────────── */
 
-export interface Role {
-  id: string;
-  name: string;
-  description: string;
-  kind: "owner" | "built-in" | "custom";
-  permissions: PermissionId[];
-  /** Limit to orders, tables and calls in each person's own branches. */
-  branchOnly?: boolean;
+export type Role = RoleView;
+
+/** `RoleView` has no `description` on the wire (FLAG-29) — these are shown for the 4 seeded
+ * builtins only, keyed by name (the backend seeds these exact names, see identity.service.go's
+ * builtinRoles()). Custom roles never get a description; the create/edit form doesn't collect
+ * one. */
+const BUILTIN_DESCRIPTIONS: Record<string, string> = {
+  Owner: "Full access to everything, including billing, payouts and deleting the restaurant.",
+  Manager: "Everything except managing branches.",
+  Cashier: "Payments, bills, refunds and reports.",
+  Kitchen: "Kitchen display, ticket status and marking dishes sold out.",
+  Waiter: "Table calls, taking orders and serving them.",
+};
+
+export function roleDescription(role: Role): string | null {
+  return BUILTIN_DESCRIPTIONS[role.name] ?? null;
 }
 
-const SEED_ROLES: Role[] = [
-  {
-    id: "owner",
-    name: "Owner",
-    description:
-      "Full access to everything, including billing, payouts and deleting the restaurant.",
-    kind: "owner",
-    permissions: ALL_PERMISSIONS,
-  },
-  {
-    id: "manager",
-    name: "Manager",
-    description:
-      "Everything except billing, payouts and deleting the restaurant.",
-    kind: "built-in",
-    permissions: ALL_PERMISSIONS.filter((p) => p !== "manage-branches"),
-  },
-  {
-    id: "cashier",
-    name: "Cashier",
-    description: "Payments, bills and refunds up to ₦20,000.",
-    kind: "built-in",
-    permissions: [
-      "collect-payments",
-      "print-bills",
-      "issue-refunds",
-      "mark-served",
-      "view-reports",
-    ],
-  },
-  {
-    id: "kitchen",
-    name: "Kitchen",
-    description: "Kitchen display, ticket status and marking dishes sold out.",
-    kind: "built-in",
-    permissions: ["mark-served", "sold-out"],
-    branchOnly: true,
-  },
-  {
-    id: "waiter",
-    name: "Waiter",
-    description: "Table calls, taking orders and serving them.",
-    kind: "built-in",
-    permissions: [
-      "take-orders",
-      "table-calls",
-      "mark-served",
-      "collect-payments",
-      "print-bills",
-      "sold-out",
-    ],
-    branchOnly: true,
-  },
-  {
-    id: "supervisor",
-    name: "Supervisor",
-    description: "Runs the floor on busy nights.",
-    kind: "custom",
-    permissions: [
-      "take-orders",
-      "table-calls",
-      "mark-served",
-      "edit-orders",
-      "cancel-orders",
-      "collect-payments",
-      "print-bills",
-      "issue-refunds",
-      "sold-out",
-      "view-reports",
-    ],
-  },
-  {
-    id: "bartender",
-    name: "Bartender",
-    description: "Bar orders, tabs and drinks sold out.",
-    kind: "custom",
-    permissions: ["take-orders", "collect-payments", "print-bills", "sold-out"],
-    branchOnly: true,
-  },
-  {
-    id: "head-chef",
-    name: "Head chef",
-    description: "Kitchen display, prep times and the menu.",
-    kind: "custom",
-    permissions: ["mark-served", "sold-out", "edit-menus"],
-  },
-  {
-    id: "host",
-    name: "Host",
-    description: "Seats guests and opens tables.",
-    kind: "custom",
-    permissions: ["table-calls", "manage-tables"],
-    branchOnly: true,
-  },
-  {
-    id: "runner",
-    name: "Runner",
-    description: "Carries ready orders and marks them served.",
-    kind: "custom",
-    permissions: ["table-calls", "mark-served"],
-    branchOnly: true,
-  },
-];
+/** The custom-role cap (FLAG-30): a flat 20 per business today, not plan-tiered as the old mock
+ * assumed — there's no API to read it, so this mirrors the backend's `maxRoles` default
+ * (identity.service.go). `POST /owner/roles` is the real source of truth; this is only used to
+ * gray out "Create a custom role" before making a request that would fail anyway. */
+export const CUSTOM_ROLE_LIMIT = 20;
 
 /* ── Staff ───────────────────────────────────────────────── */
 
-export type StaffStatus = "active" | "invited" | "disabled";
+export type StaffMember = StaffView;
 
-export interface StaffMember {
-  id: string;
-  name: string;
-  /** Email, or "Passcode only" for kitchen staff without an account. */
-  contact: string;
-  roleId: string;
-  branch: string;
-  status: StaffStatus;
-  lastActive: string;
-  tone: AvatarTone;
-}
+export const roleName = (roles: Role[], id: string | null) =>
+  roles.find((r) => r.id === id)?.name ?? "—";
 
-export const BRANCHES = ["Lekki Phase 1", "Victoria Island", "Ikeja GRA"];
+/* ── Store (real fetches — no more client-only mock state) ─ */
 
-const SEED_STAFF: StaffMember[] = [
-  {
-    id: "s1",
-    name: "Adaeze Okafor",
-    contact: "adaeze@peppersoupvilla.ng",
-    roleId: "owner",
-    branch: "All branches",
-    status: "active",
-    lastActive: "Now",
-    tone: "green",
-  },
-  {
-    id: "s2",
-    name: "Tunde Bakare",
-    contact: "tunde@peppersoupvilla.ng",
-    roleId: "manager",
-    branch: "Lekki Phase 1",
-    status: "active",
-    lastActive: "5 mins ago",
-    tone: "pink",
-  },
-  {
-    id: "s3",
-    name: "Chioma Eze",
-    contact: "chioma@peppersoupvilla.ng",
-    roleId: "cashier",
-    branch: "Lekki Phase 1",
-    status: "active",
-    lastActive: "2 hours ago",
-    tone: "blue",
-  },
-  {
-    id: "s4",
-    name: "Ibrahim Musa",
-    contact: "Passcode only",
-    roleId: "kitchen",
-    branch: "Victoria Island",
-    status: "active",
-    lastActive: "Yesterday",
-    tone: "amber",
-  },
-  {
-    id: "s5",
-    name: "Funke Adeyemi",
-    contact: "funke.a@gmail.com",
-    roleId: "waiter",
-    branch: "Lekki Phase 1",
-    status: "active",
-    lastActive: "Yesterday",
-    tone: "purple",
-  },
-  {
-    id: "s6",
-    name: "Emeka Obi",
-    contact: "emeka.obi@gmail.com",
-    roleId: "kitchen",
-    branch: "Ikeja GRA",
-    status: "invited",
-    lastActive: "Sent 2 days ago",
-    tone: "green",
-  },
-  {
-    id: "s7",
-    name: "Grace Nwosu",
-    contact: "grace.n@gmail.com",
-    roleId: "waiter",
-    branch: "Victoria Island",
-    status: "disabled",
-    lastActive: "12 Nov",
-    tone: "pink",
-  },
-  {
-    id: "s8",
-    name: "Bola Ahmed",
-    contact: "bola.ahmed@gmail.com",
-    roleId: "manager",
-    branch: "Victoria Island",
-    status: "active",
-    lastActive: "1 hour ago",
-    tone: "blue",
-  },
-  {
-    id: "s9",
-    name: "Ngozi Uche",
-    contact: "ngozi.u@gmail.com",
-    roleId: "cashier",
-    branch: "Victoria Island",
-    status: "active",
-    lastActive: "3 hours ago",
-    tone: "amber",
-  },
-  {
-    id: "s10",
-    name: "Yusuf Bello",
-    contact: "yusuf.b@gmail.com",
-    roleId: "cashier",
-    branch: "Ikeja GRA",
-    status: "active",
-    lastActive: "Today",
-    tone: "purple",
-  },
-  {
-    id: "s11",
-    name: "Kelechi Nnamdi",
-    contact: "Passcode only",
-    roleId: "kitchen",
-    branch: "Lekki Phase 1",
-    status: "active",
-    lastActive: "Now",
-    tone: "green",
-  },
-  {
-    id: "s12",
-    name: "Aisha Lawal",
-    contact: "Passcode only",
-    roleId: "kitchen",
-    branch: "Lekki Phase 1",
-    status: "active",
-    lastActive: "Now",
-    tone: "pink",
-  },
-  {
-    id: "s13",
-    name: "Segun Ola",
-    contact: "Passcode only",
-    roleId: "kitchen",
-    branch: "Victoria Island",
-    status: "active",
-    lastActive: "Today",
-    tone: "blue",
-  },
-  {
-    id: "s14",
-    name: "Zainab Sani",
-    contact: "zainab.s@gmail.com",
-    roleId: "waiter",
-    branch: "Lekki Phase 1",
-    status: "active",
-    lastActive: "Now",
-    tone: "amber",
-  },
-  {
-    id: "s15",
-    name: "David Okon",
-    contact: "david.okon@gmail.com",
-    roleId: "waiter",
-    branch: "Ikeja GRA",
-    status: "active",
-    lastActive: "Today",
-    tone: "purple",
-  },
-  {
-    id: "s16",
-    name: "Halima Garba",
-    contact: "halima.g@gmail.com",
-    roleId: "waiter",
-    branch: "Victoria Island",
-    status: "active",
-    lastActive: "Yesterday",
-    tone: "green",
-  },
-  {
-    id: "s17",
-    name: "Samuel Etim",
-    contact: "samuel.etim@gmail.com",
-    roleId: "supervisor",
-    branch: "Lekki Phase 1",
-    status: "active",
-    lastActive: "30 mins ago",
-    tone: "pink",
-  },
-  {
-    id: "s18",
-    name: "Ifeoma Chukwu",
-    contact: "ifeoma.c@gmail.com",
-    roleId: "supervisor",
-    branch: "Victoria Island",
-    status: "active",
-    lastActive: "Yesterday",
-    tone: "blue",
-  },
-];
-
-/* ── Store ───────────────────────────────────────────────── */
-
-/** Pro plan allowance. */
-export const CUSTOM_ROLE_LIMIT = 5;
-
-interface TeamState {
+interface TeamData {
   roles: Role[];
   staff: StaffMember[];
+  permissions: PermissionItem[];
 }
 
-let state: TeamState = { roles: SEED_ROLES, staff: SEED_STAFF };
-const listeners = new Set<() => void>();
-
-function emit(next: TeamState) {
-  state = next;
-  listeners.forEach((l) => l());
-}
-
+/** Loads roles, staff and the permission catalogue together (every Staff/Roles screen needs at
+ * least two of the three) and exposes mutators that call the real endpoints then refetch. There's
+ * no bulk/patch/delete here because the backend doesn't have those endpoints yet — see FLAG-26
+ * (no DELETE role), FLAG-27 (no PATCH staff), FLAG-28 (no bulk role-assign) in flagged.md. */
 export function useTeam() {
-  return useSyncExternalStore(
-    (l) => {
-      listeners.add(l);
-      return () => listeners.delete(l);
-    },
-    () => state,
-  );
+  const [data, setData] = useState<TeamData | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  const load = useCallback(async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      const [roles, staff, permissionsRes] = await Promise.all([
+        apiClient.get<RoleView[]>(EP.OWNER_ROLES),
+        apiClient.get<StaffView[]>(EP.OWNER_STAFF),
+        apiClient.get<{ permissions: PermissionItem[] }>(EP.OWNER_PERMISSIONS),
+      ]);
+      setData({ roles, staff, permissions: permissionsRes.permissions });
+    } catch (err) {
+      setError(err instanceof ApiError ? resolveError(err).message : "Could not load staff and roles.");
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    load();
+  }, [load]);
+
+  return {
+    roles: data?.roles ?? [],
+    staff: data?.staff ?? [],
+    permissions: data?.permissions ?? [],
+    loading,
+    error,
+    refetch: load,
+  };
 }
 
-export const team = {
-  get: () => state,
-  upsertRole(role: Role) {
-    const exists = state.roles.some((r) => r.id === role.id);
-    emit({
-      ...state,
-      roles: exists
-        ? state.roles.map((r) => (r.id === role.id ? role : r))
-        : [...state.roles, role],
-    });
-  },
-  /** Removes a role and moves everyone on it to `fallbackRoleId`. */
-  removeRole(roleId: string, fallbackRoleId: string) {
-    emit({
-      roles: state.roles.filter((r) => r.id !== roleId),
-      staff: state.staff.map((s) =>
-        s.roleId === roleId ? { ...s, roleId: fallbackRoleId } : s,
-      ),
-    });
-  },
-  addStaff(member: StaffMember) {
-    emit({ ...state, staff: [...state.staff, member] });
-  },
-  updateStaff(id: string, patch: Partial<StaffMember>) {
-    emit({
-      ...state,
-      staff: state.staff.map((s) => (s.id === id ? { ...s, ...patch } : s)),
-    });
-  },
-  removeStaff(id: string) {
-    emit({ ...state, staff: state.staff.filter((s) => s.id !== id) });
-  },
-};
+export async function createRole(input: RoleInput): Promise<RoleView> {
+  return apiClient.post<RoleView>(EP.OWNER_ROLES, input);
+}
 
-export const roleName = (roles: Role[], id: string) =>
-  roles.find((r) => r.id === id)?.name ?? "—";
+export async function updateRole(roleId: string, input: RoleInput): Promise<RoleView> {
+  return apiClient.patch<RoleView>(EP.OWNER_ROLE(roleId), input);
+}
+
+export async function createStaff(input: StaffInput): Promise<StaffView> {
+  return apiClient.post<StaffView>(EP.OWNER_STAFF, input);
+}

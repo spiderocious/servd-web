@@ -8,6 +8,9 @@ import {
 import { ROUTES } from "@shared/constants/routes";
 import { cn } from "@shared/utils/cn";
 import { useToast } from "@shared/context/toast-context";
+import { useAuth } from "@shared/context/auth-context";
+import { ApiError } from "@shared/types/api-error";
+import { resolveError } from "@shared/api/codes";
 import chevronDown16 from "@ui/assets/settings/chevron-down-16.svg";
 import optionCheck from "@ui/assets/branch-switcher/check.svg";
 import fullAccess18 from "@ui/assets/settings/full-access-18.svg";
@@ -15,10 +18,9 @@ import fullAccess22 from "@ui/assets/settings/full-access-22.svg";
 import branch18 from "@ui/assets/settings/branch-18.svg";
 import info18 from "@ui/assets/settings/info-18.svg";
 import alertX22 from "@ui/assets/settings/alert-x-22.svg";
-import { ALL_PERMISSIONS, team, useTeam } from "./settings/team-data";
-import type { PermissionId, Role } from "./settings/team-data";
+import { ALL_PERMISSIONS, createRole, updateRole, useTeam } from "./settings/team-data";
+import type { PermissionId } from "./settings/team-data";
 import {
-  AssignPeopleDialog,
   ChangeList,
   ConfirmModal,
   PermissionTables,
@@ -186,47 +188,58 @@ export function OwnerSettingsRoleEditorScreen() {
   const [params] = useSearchParams();
   const navigate = useNavigate();
   const { toast } = useToast();
-  const { roles, staff } = useTeam();
+  const { roles, staff, loading, refetch } = useTeam();
+  const { user } = useAuth();
 
   const isNew = !roleId;
   const existing = roles.find((r) => r.id === roleId);
 
-  // Viewer: the signed-in owner by default. `?viewer=<staffId>` previews the
-  // screen as someone else (e.g. a waiter without "Manage staff").
-  const viewer =
-    staff.find((s) => s.id === params.get("viewer")) ??
-    staff.find((s) => s.roleId === "owner");
-  const viewerRole = roles.find((r) => r.id === viewer?.roleId);
-  const canManage =
-    viewerRole?.kind === "owner" ||
-    !!viewerRole?.permissions.includes("manage-staff");
-  const ownerName =
-    staff.find((s) => s.roleId === "owner")?.name ?? "the owner";
+  // Viewer: the signed-in user by default — they're the owner unless `?viewer=<staffId>` previews
+  // the screen as someone else (e.g. a waiter without "Manage staff"). The signed-in user's own
+  // role/permissions come straight off the session (GET /auth/me), not the staff roster — the
+  // roster never includes the owner (GET /owner/staff excludes them), so looking the owner up
+  // there always failed.
+  const previewing = staff.find((s) => s.id === params.get("viewer"));
+  const canManage = !previewing
+    ? true
+    : !!roles.find((r) => r.id === previewing.roleId)?.permissions.includes("manage-staff");
+  const ownerName = user?.name ?? "the owner";
 
   const [name, setName] = useState(existing?.name ?? "");
-  const [description, setDescription] = useState(existing?.description ?? "");
   const [startFrom, setStartFrom] = useState("blank");
   const [perms, setPerms] = useState<PermissionId[]>(
-    existing?.permissions ?? [],
+    (existing?.permissions as PermissionId[] | undefined) ?? [],
   );
   const [branchOnly, setBranchOnly] = useState(existing?.branchOnly ?? false);
   const [nameTried, setNameTried] = useState(false);
   const [confirmFull, setConfirmFull] = useState(false);
   const [confirmLeave, setConfirmLeave] = useState(false);
   const [confirmUpdate, setConfirmUpdate] = useState(false);
-  const [assignFor, setAssignFor] = useState<Role | null>(null);
+  const [saving, setSaving] = useState(false);
 
-  if (!isNew && !existing) {
+  // `existing` is undefined on first render (roles load async) — sync form state in once it
+  // arrives. Keyed on existing.id so a later refetch (e.g. after Save) doesn't clobber live edits.
+  const syncedFor = useRef<string | null>(null);
+  useEffect(() => {
+    if (!existing || syncedFor.current === existing.id) return;
+    syncedFor.current = existing.id;
+    setName(existing.name);
+    setPerms((existing.permissions as PermissionId[]) ?? []);
+    setBranchOnly(!!existing.branchOnly);
+  }, [existing]);
+
+  if (!loading && !isNew && !existing) {
     return <Navigate to={ROUTES.OWNER.SETTINGS_ROLES.absPath} replace />;
   }
+  if (!isNew && !existing) return null;
 
-  const isOwnerRole = existing?.kind === "owner";
-  const readOnly = isOwnerRole || !canManage;
+  const isImmutable = existing?.kind === "owner" || existing?.kind === "builtin";
+  const readOnly = isImmutable || !canManage;
   const editableDetails = isNew || existing?.kind === "custom";
   const members = existing ? staff.filter((s) => s.roleId === existing.id) : [];
   const fullAccess = perms.length === TOTAL_PERMISSIONS;
 
-  const copySources = roles.filter((r) => r.kind === "built-in");
+  const copySources = roles.filter((r) => r.kind === "builtin");
   const startOptions = [
     { id: "blank", label: "Blank", description: "No permissions turned on" },
     ...copySources.map((r) => ({
@@ -248,19 +261,20 @@ export function OwnerSettingsRoleEditorScreen() {
       ? `There's already a role called ${trimmedName}`
       : null;
 
+  const existingPerms = (existing?.permissions as PermissionId[] | undefined) ?? [];
+
   const dirty = isNew
-    ? trimmedName !== "" || description.trim() !== "" || perms.length > 0
+    ? trimmedName !== "" || perms.length > 0
     : !!existing &&
-      (!sameSet(perms, existing.permissions) ||
+      (!sameSet(perms, existingPerms) ||
         branchOnly !== !!existing.branchOnly ||
-        trimmedName !== existing.name ||
-        description.trim() !== existing.description);
+        trimmedName !== existing.name);
 
   const added = existing
-    ? perms.filter((p) => !existing.permissions.includes(p))
+    ? perms.filter((p) => !existingPerms.includes(p))
     : [];
   const removed = existing
-    ? existing.permissions.filter((p) => !perms.includes(p))
+    ? existingPerms.filter((p) => !perms.includes(p))
     : [];
 
   const leave = () =>
@@ -280,48 +294,49 @@ export function OwnerSettingsRoleEditorScreen() {
       return;
     }
     if (isNew) {
-      const base = trimmedName
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, "-")
-        .replace(/^-|-$/g, "");
-      const id = roles.some((r) => r.id === base)
-        ? `${base}-${Date.now()}`
-        : base;
-      const role: Role = {
-        id,
-        name: trimmedName,
-        description: description.trim(),
-        kind: "custom",
-        permissions: perms,
-        branchOnly,
-      };
-      team.upsertRole(role);
-      toast(`${role.name} shown as a preview here — roles don't persist yet (see notice.md)`, "info");
-      setAssignFor(role);
+      void doCreate();
       return;
     }
     if (members.length > 0 && (added.length > 0 || removed.length > 0)) {
       setConfirmUpdate(true);
       return;
     }
-    commit();
+    void commit();
   }
 
-  function commit() {
-    if (!existing) return;
-    team.upsertRole({
-      ...existing,
-      name: editableDetails ? trimmedName : existing.name,
-      description: editableDetails ? description.trim() : existing.description,
-      permissions: perms,
-      branchOnly,
-    });
-    setConfirmUpdate(false);
-    toast(
-      `${editableDetails ? trimmedName : existing.name} shown as a preview here — role changes don't persist yet (see notice.md)`,
-      "info",
-    );
-    navigate(rolePath(existing.id));
+  async function doCreate() {
+    if (saving) return;
+    setSaving(true);
+    try {
+      const role = await createRole({ name: trimmedName, permissions: perms, branchOnly });
+      await refetch();
+      toast(`${role.name} created`, "success");
+      navigate(rolePath(role.id));
+    } catch (err) {
+      toast(err instanceof ApiError ? resolveError(err).message : "Could not create the role.", "error");
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  async function commit() {
+    if (!existing || saving) return;
+    setSaving(true);
+    try {
+      await updateRole(existing.id, {
+        name: editableDetails ? trimmedName : existing.name,
+        permissions: perms,
+        branchOnly,
+      });
+      await refetch();
+      setConfirmUpdate(false);
+      toast(`${editableDetails ? trimmedName : existing.name} updated`, "success");
+      navigate(rolePath(existing.id));
+    } catch (err) {
+      toast(err instanceof ApiError ? resolveError(err).message : "Could not save the role.", "error");
+    } finally {
+      setSaving(false);
+    }
   }
 
   const title = isNew ? "New role" : existing!.name;
@@ -345,20 +360,25 @@ export function OwnerSettingsRoleEditorScreen() {
             <RoleButton onClick={onCancel}>Cancel</RoleButton>
             <RoleButton
               variant="primary"
-              disabled={isNew ? !trimmedName || perms.length === 0 : !dirty}
+              disabled={saving || (isNew ? !trimmedName || perms.length === 0 : !dirty)}
               onClick={save}
             >
-              {isNew ? "Create role" : "Save changes"}
+              {saving ? "Saving…" : isNew ? "Create role" : "Save changes"}
             </RoleButton>
           </>
         )}
       </RoleHeading>
 
-      {isOwnerRole ? (
+      {existing?.kind === "owner" ? (
         <RoleBanner icon={info18}>
           The Owner role always has every permission, including billing, payouts
           and deleting the restaurant, so it can't be edited. To hand it over,
           transfer ownership in Security.
+        </RoleBanner>
+      ) : existing?.kind === "builtin" ? (
+        <RoleBanner icon={info18}>
+          Built-in roles like {existing.name} can't be edited. Create a custom role to start from
+          a copy of it instead.
         </RoleBanner>
       ) : !canManage ? (
         <RoleBanner icon={info18}>
@@ -411,32 +431,12 @@ export function OwnerSettingsRoleEditorScreen() {
                   onChange={(id) => {
                     setStartFrom(id);
                     const src = roles.find((r) => r.id === id);
-                    setPerms(src ? [...src.permissions] : []);
+                    setPerms(src ? [...(src.permissions as PermissionId[])] : []);
                     setBranchOnly(src ? !!src.branchOnly : false);
                   }}
                 />
               </div>
             ) : null}
-          </div>
-          <div className="flex w-full flex-col gap-[6px]">
-            <label
-              htmlFor="role-description"
-              className="flex items-center gap-[6px]"
-            >
-              <span className={labelCls}>Description</span>
-              <span className="text-[13px] leading-[18px] text-[var(--color-text-muted)]">
-                (optional)
-              </span>
-            </label>
-            <input
-              id="role-description"
-              value={description}
-              maxLength={120}
-              autoComplete="off"
-              placeholder="What this role is for. Shown when you assign it."
-              onChange={(e) => setDescription(e.target.value)}
-              className={inputCls}
-            />
           </div>
         </div>
       ) : null}
@@ -465,7 +465,7 @@ export function OwnerSettingsRoleEditorScreen() {
         icon={branch18}
         title="Only their branches"
         description="Limit this role to orders, tables and calls in the branches each person is assigned to"
-        checked={isOwnerRole ? true : branchOnly}
+        checked={existing?.kind === "owner" ? true : branchOnly}
         disabled={readOnly}
         onCheckedChange={setBranchOnly}
       />
@@ -506,28 +506,10 @@ export function OwnerSettingsRoleEditorScreen() {
         body={`${namesSummary(members.map((m) => m.name))} ${changeVerb} straight away. Anyone signed in sees the change the next time their app refreshes.`}
         extra={<ChangeList added={added} removed={removed} />}
         confirmLabel="Update role"
+        confirmDisabled={saving}
         onCancel={() => setConfirmUpdate(false)}
-        onConfirm={commit}
+        onConfirm={() => void commit()}
       />
-
-      {assignFor ? (
-        <AssignPeopleDialog
-          open
-          role={assignFor}
-          roles={roles}
-          staff={staff}
-          skipLabel="Skip for now"
-          onClose={() => navigate(rolePath(assignFor.id))}
-          onAssign={(ids) => {
-            ids.forEach((id) => team.updateStaff(id, { roleId: assignFor.id }));
-            toast(
-              `${peopleLabel(ids.length)} shown moved to ${assignFor.name} here — doesn't persist yet (see notice.md)`,
-              "info",
-            );
-            navigate(rolePath(assignFor.id));
-          }}
-        />
-      ) : null}
     </RolePage>
   );
 }

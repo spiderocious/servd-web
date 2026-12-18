@@ -2,31 +2,20 @@ import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ROUTES } from "@shared/constants/routes";
 import { cn } from "@shared/utils/cn";
-import { useToast } from "@shared/context/toast-context";
-import { InlineSelect, PillButton, RowMenu, StatusPill, T } from "./shared";
-import type { StatusTone } from "./shared";
-import {
-  AVATAR,
-  BRANCHES,
-  initials,
-  roleName,
-  team,
-  useTeam,
-} from "./team-data";
-import type { AvatarTone, StaffStatus } from "./team-data";
+import { AVATAR, initials, roleName, toneForId, useTeam } from "./team-data";
+import type { AvatarTone } from "./team-data";
+import { PillButton, StatusPill, T } from "./shared";
 
 const PAGE_SIZE = 7;
-const COLS =
-  "grid grid-cols-[330px_130px_140px_140px_minmax(66px,1fr)] items-center";
+const COLS = "grid grid-cols-[330px_200px_minmax(66px,1fr)] items-center";
 
-export const STATUS: Record<StaffStatus, { label: string; tone: StatusTone }> =
-  {
-    active: { label: "Active", tone: "green" },
-    invited: { label: "Invited", tone: "blue" },
-    disabled: { label: "Disabled", tone: "muted" },
-  };
-
-type Filter = "all" | StaffStatus;
+/** Real `UserView.status` isn't a documented enum — fall back to a plain label for anything else
+ * the backend sends. */
+export const STATUS: Record<string, { label: string; tone: "green" | "blue" | "muted" }> = {
+  active: { label: "Active", tone: "green" },
+};
+const statusDisplay = (status: string) =>
+  STATUS[status] ?? { label: status.charAt(0).toUpperCase() + status.slice(1), tone: "muted" as const };
 
 export function Avatar({
   name,
@@ -75,35 +64,14 @@ export function Person({
 
 export function StaffTab() {
   const navigate = useNavigate();
-  const { toast } = useToast();
-  const { staff, roles } = useTeam();
-  const [filter, setFilter] = useState<Filter>("all");
-  const [branch, setBranch] = useState("all");
+  const { staff, roles, loading, error } = useTeam();
   const [page, setPage] = useState(0);
-  const [menuFor, setMenuFor] = useState<string | null>(null);
 
-  const inBranch = useMemo(
-    () =>
-      staff.filter(
-        (s) =>
-          branch === "all" ||
-          s.branch === branch ||
-          s.branch === "All branches",
-      ),
-    [staff, branch],
-  );
-  const counts = {
-    all: inBranch.length,
-    active: inBranch.filter((s) => s.status === "active").length,
-    invited: inBranch.filter((s) => s.status === "invited").length,
-    disabled: inBranch.filter((s) => s.status === "disabled").length,
-  };
-  const rows = inBranch.filter((s) => filter === "all" || s.status === filter);
-  const pages = Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
+  const pages = Math.max(1, Math.ceil(staff.length / PAGE_SIZE));
   const current = Math.min(page, pages - 1);
-  const visible = rows.slice(
-    current * PAGE_SIZE,
-    current * PAGE_SIZE + PAGE_SIZE,
+  const visible = useMemo(
+    () => staff.slice(current * PAGE_SIZE, current * PAGE_SIZE + PAGE_SIZE),
+    [staff, current],
   );
 
   return (
@@ -130,65 +98,15 @@ export function StaffTab() {
 
       <div className="rounded-[12px] border border-[var(--color-border-subtle)] bg-[var(--color-page-bg)] px-[16px] py-[12px] mb-[16px]">
         <p className={T.small}>
-          This page is still sample data — there's no way yet for the backend to create a real
-          staff login tied to a role, so invites, role changes and disable/enable here don't
-          persist (see notice.md).
+          Changing someone's role, disabling their access or removing them isn't possible from
+          here yet — the backend only supports inviting staff so far (see flagged.md FLAG-27).
         </p>
       </div>
 
-      <div className="flex w-full flex-wrap items-center gap-[10px] pb-[4px]">
-        <div
-          role="tablist"
-          aria-label="Filter staff"
-          className="flex gap-[4px] rounded-[9px] bg-[var(--color-kbd-bg)] p-[3px]"
-        >
-          {(["all", "active", "invited", "disabled"] as const).map((f) => {
-            const active = filter === f;
-            return (
-              <button
-                key={f}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => {
-                  setFilter(f);
-                  setPage(0);
-                }}
-                className={cn(
-                  "flex items-start gap-[6px] whitespace-nowrap rounded-[7px] px-[12px] py-[6px]",
-                  active
-                    ? "bg-[var(--color-panel-bg)] text-[var(--color-text-primary)]"
-                    : "text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)]",
-                )}
-              >
-                <span className="text-[14px] leading-[20px] tracking-[-0.056px]">
-                  {f === "all" ? "All" : STATUS[f].label}
-                </span>
-                <span className="text-[13px] leading-[18px] tracking-[-0.026px] text-[var(--color-text-muted)]">
-                  {counts[f]}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-        <div className="flex-1" />
-        <InlineSelect
-          aria-label="Branch"
-          value={branch}
-          onChange={(e) => {
-            setBranch(e.target.value);
-            setPage(0);
-          }}
-        >
-          <option value="all">All branches</option>
-          {BRANCHES.map((b) => (
-            <option key={b}>{b}</option>
-          ))}
-        </InlineSelect>
-      </div>
+      {error ? <p className={cn(T.small, "pb-[16px] text-[var(--color-text-danger)]")}>{error}</p> : null}
 
       <div className="w-full overflow-x-auto">
-        <div role="table" aria-label="Staff" className="min-w-[806px]">
+        <div role="table" aria-label="Staff" className="min-w-[670px]">
           <div
             role="row"
             className={cn(
@@ -196,16 +114,24 @@ export function StaffTab() {
               "border-b border-[var(--color-border-subtle)] py-[12px]",
             )}
           >
-            {["Name", "Role", "Status", "Last active"].map((h) => (
+            {["Name", "Role"].map((h) => (
               <span key={h} role="columnheader" className={T.bodyMuted}>
                 {h}
               </span>
             ))}
-            <span role="columnheader" aria-label="Actions" />
+            <span role="columnheader" aria-label="Status" />
           </div>
-          {visible.map((s) => {
-            const isOwner = s.roleId === "owner";
-            return (
+          {loading ? (
+            <p
+              className={cn(
+                T.bodyMuted,
+                "border-b border-[var(--color-border-subtle)] py-[24px] text-center",
+              )}
+            >
+              Loading staff…
+            </p>
+          ) : (
+            visible.map((s) => (
               <div
                 key={s.id}
                 role="row"
@@ -215,103 +141,27 @@ export function StaffTab() {
                 )}
               >
                 <span role="cell" className="pr-[12px]">
-                  <Person name={s.name} sub={s.contact} tone={s.tone} />
+                  <Person name={s.name} sub={s.email ?? s.phone ?? "—"} tone={toneForId(s.id)} />
                 </span>
                 <span role="cell" className={T.body}>
                   {roleName(roles, s.roleId)}
                 </span>
                 <span role="cell">
-                  <StatusPill tone={STATUS[s.status].tone}>
-                    {STATUS[s.status].label}
+                  <StatusPill tone={statusDisplay(s.status).tone}>
+                    {statusDisplay(s.status).label}
                   </StatusPill>
                 </span>
-                <span role="cell" className={T.body}>
-                  {s.lastActive}
-                </span>
-                <span role="cell" className="flex justify-end">
-                  {isOwner ? (
-                    <RowMenu
-                      open={menuFor === s.id}
-                      onOpenChange={(o) => setMenuFor(o ? s.id : null)}
-                      label={`Actions for ${s.name}`}
-                      items={[
-                        {
-                          label: "Edit profile",
-                          onSelect: () =>
-                            navigate(ROUTES.OWNER.SETTINGS.absPath),
-                        },
-                        {
-                          label: "Security settings",
-                          onSelect: () =>
-                            navigate(ROUTES.OWNER.SETTINGS_SECURITY.absPath),
-                        },
-                      ]}
-                    />
-                  ) : (
-                    <RowMenu
-                      open={menuFor === s.id}
-                      onOpenChange={(o) => setMenuFor(o ? s.id : null)}
-                      label={`Actions for ${s.name}`}
-                      items={[
-                        ...roles
-                          .filter(
-                            (r) => r.kind !== "owner" && r.id !== s.roleId,
-                          )
-                          .slice(0, 3)
-                          .map((r) => ({
-                            label: `Make ${r.name}`,
-                            onSelect: () => {
-                              team.updateStaff(s.id, { roleId: r.id });
-                              toast(`${s.name} shown as ${r.name} here — doesn't persist yet (see notice.md)`, "info");
-                            },
-                          })),
-                        s.status === "invited"
-                          ? {
-                              label: "Resend invite",
-                              onSelect: () =>
-                                toast(`Shown as sent here — invites don't persist yet (see notice.md)`, "info"),
-                            }
-                          : {
-                              label:
-                                s.status === "disabled"
-                                  ? "Turn on access"
-                                  : "Turn off access",
-                              onSelect: () => {
-                                team.updateStaff(s.id, {
-                                  status:
-                                    s.status === "disabled"
-                                      ? "active"
-                                      : "disabled",
-                                });
-                                toast(
-                                  `${s.name} shown ${s.status === "disabled" ? "re-enabled" : "disabled"} here — doesn't persist yet (see notice.md)`,
-                                  "info",
-                                );
-                              },
-                            },
-                        {
-                          label: "Remove from team",
-                          danger: true,
-                          onSelect: () => {
-                            team.removeStaff(s.id);
-                            toast(`${s.name} shown removed here — doesn't persist yet (see notice.md)`, "info");
-                          },
-                        },
-                      ]}
-                    />
-                  )}
-                </span>
               </div>
-            );
-          })}
-          {visible.length === 0 ? (
+            ))
+          )}
+          {!loading && visible.length === 0 ? (
             <p
               className={cn(
                 T.bodyMuted,
                 "border-b border-[var(--color-border-subtle)] py-[24px] text-center",
               )}
             >
-              No staff match these filters.
+              No staff yet — invite your first teammate.
             </p>
           ) : null}
         </div>
@@ -319,7 +169,7 @@ export function StaffTab() {
 
       <div className="flex w-full items-start gap-[16px] pt-[14px]">
         <p className={cn(T.small, "flex-1")}>
-          Showing {visible.length} of {rows.length} staff
+          Showing {visible.length} of {staff.length} staff
         </p>
         {current > 0 ? (
           <button
