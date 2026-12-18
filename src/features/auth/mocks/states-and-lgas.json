@@ -1,3319 +1,3319 @@
 {
   "states": [
     {
-      "code": "AB",
+      "code": "SERVD-AB-001",
       "name": "Abia",
       "lgas": [
         {
-          "code": "AB-LG001",
+          "code": "SERVD-AB-001-LG001",
           "name": "Aba North"
         },
         {
-          "code": "AB-LG002",
+          "code": "SERVD-AB-001-LG002",
           "name": "Arochukwu"
         },
         {
-          "code": "AB-LG003",
+          "code": "SERVD-AB-001-LG003",
           "name": "Aba South"
         },
         {
-          "code": "AB-LG004",
+          "code": "SERVD-AB-001-LG004",
           "name": "Bende"
         },
         {
-          "code": "AB-LG005",
+          "code": "SERVD-AB-001-LG005",
           "name": "Isiala Ngwa North"
         },
         {
-          "code": "AB-LG006",
+          "code": "SERVD-AB-001-LG006",
           "name": "Ikwuano"
         },
         {
-          "code": "AB-LG007",
+          "code": "SERVD-AB-001-LG007",
           "name": "Isiala Ngwa South"
         },
         {
-          "code": "AB-LG008",
+          "code": "SERVD-AB-001-LG008",
           "name": "Isuikwuato"
         },
         {
-          "code": "AB-LG009",
+          "code": "SERVD-AB-001-LG009",
           "name": "Obi Ngwa"
         },
         {
-          "code": "AB-LG010",
+          "code": "SERVD-AB-001-LG010",
           "name": "Ohafia"
         },
         {
-          "code": "AB-LG011",
+          "code": "SERVD-AB-001-LG011",
           "name": "Osisioma"
         },
         {
-          "code": "AB-LG012",
+          "code": "SERVD-AB-001-LG012",
           "name": "Ugwunagbo"
         },
         {
-          "code": "AB-LG013",
+          "code": "SERVD-AB-001-LG013",
           "name": "Ukwa East"
         },
         {
-          "code": "AB-LG014",
+          "code": "SERVD-AB-001-LG014",
           "name": "Ukwa West"
         },
         {
-          "code": "AB-LG015",
+          "code": "SERVD-AB-001-LG015",
           "name": "Umuahia North"
         },
         {
-          "code": "AB-LG016",
+          "code": "SERVD-AB-001-LG016",
           "name": "Umuahia South"
         },
         {
-          "code": "AB-LG017",
+          "code": "SERVD-AB-001-LG017",
           "name": "Umu Nneochi"
         }
       ]
     },
     {
-      "code": "AD",
+      "code": "SERVD-AD-002",
       "name": "Adamawa",
       "lgas": [
         {
-          "code": "AD-LG001",
+          "code": "SERVD-AD-002-LG001",
           "name": "Demsa"
         },
         {
-          "code": "AD-LG002",
+          "code": "SERVD-AD-002-LG002",
           "name": "Fufure"
         },
         {
-          "code": "AD-LG003",
+          "code": "SERVD-AD-002-LG003",
           "name": "Ganye"
         },
         {
-          "code": "AD-LG004",
+          "code": "SERVD-AD-002-LG004",
           "name": "Gayuk"
         },
         {
-          "code": "AD-LG005",
+          "code": "SERVD-AD-002-LG005",
           "name": "Gombi"
         },
         {
-          "code": "AD-LG006",
+          "code": "SERVD-AD-002-LG006",
           "name": "Grie"
         },
         {
-          "code": "AD-LG007",
+          "code": "SERVD-AD-002-LG007",
           "name": "Hong"
         },
         {
-          "code": "AD-LG008",
+          "code": "SERVD-AD-002-LG008",
           "name": "Jada"
         },
         {
-          "code": "AD-LG009",
+          "code": "SERVD-AD-002-LG009",
           "name": "Larmurde"
         },
         {
-          "code": "AD-LG010",
+          "code": "SERVD-AD-002-LG010",
           "name": "Madagali"
         },
         {
-          "code": "AD-LG011",
+          "code": "SERVD-AD-002-LG011",
           "name": "Maiha"
         },
         {
-          "code": "AD-LG012",
+          "code": "SERVD-AD-002-LG012",
           "name": "Mayo Belwa"
         },
         {
-          "code": "AD-LG013",
+          "code": "SERVD-AD-002-LG013",
           "name": "Michika"
         },
         {
-          "code": "AD-LG014",
+          "code": "SERVD-AD-002-LG014",
           "name": "Mubi North"
         },
         {
-          "code": "AD-LG015",
+          "code": "SERVD-AD-002-LG015",
           "name": "Mubi South"
         },
         {
-          "code": "AD-LG016",
+          "code": "SERVD-AD-002-LG016",
           "name": "Numan"
         },
         {
-          "code": "AD-LG017",
+          "code": "SERVD-AD-002-LG017",
           "name": "Shelleng"
         },
         {
-          "code": "AD-LG018",
+          "code": "SERVD-AD-002-LG018",
           "name": "Song"
         },
         {
-          "code": "AD-LG019",
+          "code": "SERVD-AD-002-LG019",
           "name": "Toungo"
         },
         {
-          "code": "AD-LG020",
+          "code": "SERVD-AD-002-LG020",
           "name": "Yola North"
         },
         {
-          "code": "AD-LG021",
+          "code": "SERVD-AD-002-LG021",
           "name": "Yola South"
         }
       ]
     },
     {
-      "code": "AK",
+      "code": "SERVD-AK-003",
       "name": "Akwa Ibom",
       "lgas": [
         {
-          "code": "AK-LG001",
+          "code": "SERVD-AK-003-LG001",
           "name": "Abak"
         },
         {
-          "code": "AK-LG002",
+          "code": "SERVD-AK-003-LG002",
           "name": "Eastern Obolo"
         },
         {
-          "code": "AK-LG003",
+          "code": "SERVD-AK-003-LG003",
           "name": "Eket"
         },
         {
-          "code": "AK-LG004",
+          "code": "SERVD-AK-003-LG004",
           "name": "Esit Eket"
         },
         {
-          "code": "AK-LG005",
+          "code": "SERVD-AK-003-LG005",
           "name": "Essien Udim"
         },
         {
-          "code": "AK-LG006",
+          "code": "SERVD-AK-003-LG006",
           "name": "Etim Ekpo"
         },
         {
-          "code": "AK-LG007",
+          "code": "SERVD-AK-003-LG007",
           "name": "Etinan"
         },
         {
-          "code": "AK-LG008",
+          "code": "SERVD-AK-003-LG008",
           "name": "Ibeno"
         },
         {
-          "code": "AK-LG009",
+          "code": "SERVD-AK-003-LG009",
           "name": "Ibesikpo Asutan"
         },
         {
-          "code": "AK-LG010",
+          "code": "SERVD-AK-003-LG010",
           "name": "Ibiono-Ibom"
         },
         {
-          "code": "AK-LG011",
+          "code": "SERVD-AK-003-LG011",
           "name": "Ikot Abasi"
         },
         {
-          "code": "AK-LG012",
+          "code": "SERVD-AK-003-LG012",
           "name": "Ika"
         },
         {
-          "code": "AK-LG013",
+          "code": "SERVD-AK-003-LG013",
           "name": "Ikono"
         },
         {
-          "code": "AK-LG014",
+          "code": "SERVD-AK-003-LG014",
           "name": "Ikot Ekpene"
         },
         {
-          "code": "AK-LG015",
+          "code": "SERVD-AK-003-LG015",
           "name": "Ini"
         },
         {
-          "code": "AK-LG016",
+          "code": "SERVD-AK-003-LG016",
           "name": "Mkpat-Enin"
         },
         {
-          "code": "AK-LG017",
+          "code": "SERVD-AK-003-LG017",
           "name": "Itu"
         },
         {
-          "code": "AK-LG018",
+          "code": "SERVD-AK-003-LG018",
           "name": "Mbo"
         },
         {
-          "code": "AK-LG019",
+          "code": "SERVD-AK-003-LG019",
           "name": "Nsit-Atai"
         },
         {
-          "code": "AK-LG020",
+          "code": "SERVD-AK-003-LG020",
           "name": "Nsit-Ibom"
         },
         {
-          "code": "AK-LG021",
+          "code": "SERVD-AK-003-LG021",
           "name": "Nsit-Ubium"
         },
         {
-          "code": "AK-LG022",
+          "code": "SERVD-AK-003-LG022",
           "name": "Obot Akara"
         },
         {
-          "code": "AK-LG023",
+          "code": "SERVD-AK-003-LG023",
           "name": "Okobo"
         },
         {
-          "code": "AK-LG024",
+          "code": "SERVD-AK-003-LG024",
           "name": "Onna"
         },
         {
-          "code": "AK-LG025",
+          "code": "SERVD-AK-003-LG025",
           "name": "Oron"
         },
         {
-          "code": "AK-LG026",
+          "code": "SERVD-AK-003-LG026",
           "name": "Udung-Uko"
         },
         {
-          "code": "AK-LG027",
+          "code": "SERVD-AK-003-LG027",
           "name": "Ukanafun"
         },
         {
-          "code": "AK-LG028",
+          "code": "SERVD-AK-003-LG028",
           "name": "Oruk Anam"
         },
         {
-          "code": "AK-LG029",
+          "code": "SERVD-AK-003-LG029",
           "name": "Uruan"
         },
         {
-          "code": "AK-LG030",
+          "code": "SERVD-AK-003-LG030",
           "name": "Urue-Offong/Oruko"
         },
         {
-          "code": "AK-LG031",
+          "code": "SERVD-AK-003-LG031",
           "name": "Uyo"
         }
       ]
     },
     {
-      "code": "AN",
+      "code": "SERVD-AN-004",
       "name": "Anambra",
       "lgas": [
         {
-          "code": "AN-LG001",
+          "code": "SERVD-AN-004-LG001",
           "name": "Aguata"
         },
         {
-          "code": "AN-LG002",
+          "code": "SERVD-AN-004-LG002",
           "name": "Anambra East"
         },
         {
-          "code": "AN-LG003",
+          "code": "SERVD-AN-004-LG003",
           "name": "Anaocha"
         },
         {
-          "code": "AN-LG004",
+          "code": "SERVD-AN-004-LG004",
           "name": "Awka North"
         },
         {
-          "code": "AN-LG005",
+          "code": "SERVD-AN-004-LG005",
           "name": "Anambra West"
         },
         {
-          "code": "AN-LG006",
+          "code": "SERVD-AN-004-LG006",
           "name": "Awka South"
         },
         {
-          "code": "AN-LG007",
+          "code": "SERVD-AN-004-LG007",
           "name": "Ayamelum"
         },
         {
-          "code": "AN-LG008",
+          "code": "SERVD-AN-004-LG008",
           "name": "Dunukofia"
         },
         {
-          "code": "AN-LG009",
+          "code": "SERVD-AN-004-LG009",
           "name": "Ekwusigo"
         },
         {
-          "code": "AN-LG010",
+          "code": "SERVD-AN-004-LG010",
           "name": "Idemili North"
         },
         {
-          "code": "AN-LG011",
+          "code": "SERVD-AN-004-LG011",
           "name": "Idemili South"
         },
         {
-          "code": "AN-LG012",
+          "code": "SERVD-AN-004-LG012",
           "name": "Ihiala"
         },
         {
-          "code": "AN-LG013",
+          "code": "SERVD-AN-004-LG013",
           "name": "Njikoka"
         },
         {
-          "code": "AN-LG014",
+          "code": "SERVD-AN-004-LG014",
           "name": "Nnewi North"
         },
         {
-          "code": "AN-LG015",
+          "code": "SERVD-AN-004-LG015",
           "name": "Nnewi South"
         },
         {
-          "code": "AN-LG016",
+          "code": "SERVD-AN-004-LG016",
           "name": "Ogbaru"
         },
         {
-          "code": "AN-LG017",
+          "code": "SERVD-AN-004-LG017",
           "name": "Onitsha North"
         },
         {
-          "code": "AN-LG018",
+          "code": "SERVD-AN-004-LG018",
           "name": "Onitsha South"
         },
         {
-          "code": "AN-LG019",
+          "code": "SERVD-AN-004-LG019",
           "name": "Orumba North"
         },
         {
-          "code": "AN-LG020",
+          "code": "SERVD-AN-004-LG020",
           "name": "Orumba South"
         },
         {
-          "code": "AN-LG021",
+          "code": "SERVD-AN-004-LG021",
           "name": "Oyi"
         }
       ]
     },
     {
-      "code": "BA",
+      "code": "SERVD-BA-005",
       "name": "Bauchi",
       "lgas": [
         {
-          "code": "BA-LG001",
+          "code": "SERVD-BA-005-LG001",
           "name": "Alkaleri"
         },
         {
-          "code": "BA-LG002",
+          "code": "SERVD-BA-005-LG002",
           "name": "Bauchi"
         },
         {
-          "code": "BA-LG003",
+          "code": "SERVD-BA-005-LG003",
           "name": "Bogoro"
         },
         {
-          "code": "BA-LG004",
+          "code": "SERVD-BA-005-LG004",
           "name": "Damban"
         },
         {
-          "code": "BA-LG005",
+          "code": "SERVD-BA-005-LG005",
           "name": "Darazo"
         },
         {
-          "code": "BA-LG006",
+          "code": "SERVD-BA-005-LG006",
           "name": "Dass"
         },
         {
-          "code": "BA-LG007",
+          "code": "SERVD-BA-005-LG007",
           "name": "Gamawa"
         },
         {
-          "code": "BA-LG008",
+          "code": "SERVD-BA-005-LG008",
           "name": "Ganjuwa"
         },
         {
-          "code": "BA-LG009",
+          "code": "SERVD-BA-005-LG009",
           "name": "Giade"
         },
         {
-          "code": "BA-LG010",
+          "code": "SERVD-BA-005-LG010",
           "name": "Itas/Gadau"
         },
         {
-          "code": "BA-LG011",
+          "code": "SERVD-BA-005-LG011",
           "name": "Jama'are"
         },
         {
-          "code": "BA-LG012",
+          "code": "SERVD-BA-005-LG012",
           "name": "Katagum"
         },
         {
-          "code": "BA-LG013",
+          "code": "SERVD-BA-005-LG013",
           "name": "Kirfi"
         },
         {
-          "code": "BA-LG014",
+          "code": "SERVD-BA-005-LG014",
           "name": "Misau"
         },
         {
-          "code": "BA-LG015",
+          "code": "SERVD-BA-005-LG015",
           "name": "Ningi"
         },
         {
-          "code": "BA-LG016",
+          "code": "SERVD-BA-005-LG016",
           "name": "Shira"
         },
         {
-          "code": "BA-LG017",
+          "code": "SERVD-BA-005-LG017",
           "name": "Tafawa Balewa"
         },
         {
-          "code": "BA-LG018",
+          "code": "SERVD-BA-005-LG018",
           "name": "Toro"
         },
         {
-          "code": "BA-LG019",
+          "code": "SERVD-BA-005-LG019",
           "name": "Warji"
         },
         {
-          "code": "BA-LG020",
+          "code": "SERVD-BA-005-LG020",
           "name": "Zaki"
         }
       ]
     },
     {
-      "code": "BY",
+      "code": "SERVD-BY-008",
       "name": "Bayelsa",
       "lgas": [
         {
-          "code": "BY-LG001",
+          "code": "SERVD-BY-008-LG001",
           "name": "Brass"
         },
         {
-          "code": "BY-LG002",
+          "code": "SERVD-BY-008-LG002",
           "name": "Ekeremor"
         },
         {
-          "code": "BY-LG003",
+          "code": "SERVD-BY-008-LG003",
           "name": "Kolokuma/Opokuma"
         },
         {
-          "code": "BY-LG004",
+          "code": "SERVD-BY-008-LG004",
           "name": "Nembe"
         },
         {
-          "code": "BY-LG005",
+          "code": "SERVD-BY-008-LG005",
           "name": "Ogbia"
         },
         {
-          "code": "BY-LG006",
+          "code": "SERVD-BY-008-LG006",
           "name": "Sagbama"
         },
         {
-          "code": "BY-LG007",
+          "code": "SERVD-BY-008-LG007",
           "name": "Southern Ijaw"
         },
         {
-          "code": "BY-LG008",
+          "code": "SERVD-BY-008-LG008",
           "name": "Yenagoa"
         }
       ]
     },
     {
-      "code": "BE",
+      "code": "SERVD-BE-006",
       "name": "Benue",
       "lgas": [
         {
-          "code": "BE-LG001",
+          "code": "SERVD-BE-006-LG001",
           "name": "Agatu"
         },
         {
-          "code": "BE-LG002",
+          "code": "SERVD-BE-006-LG002",
           "name": "Apa"
         },
         {
-          "code": "BE-LG003",
+          "code": "SERVD-BE-006-LG003",
           "name": "Ado"
         },
         {
-          "code": "BE-LG004",
+          "code": "SERVD-BE-006-LG004",
           "name": "Buruku"
         },
         {
-          "code": "BE-LG005",
+          "code": "SERVD-BE-006-LG005",
           "name": "Gboko"
         },
         {
-          "code": "BE-LG006",
+          "code": "SERVD-BE-006-LG006",
           "name": "Guma"
         },
         {
-          "code": "BE-LG007",
+          "code": "SERVD-BE-006-LG007",
           "name": "Gwer East"
         },
         {
-          "code": "BE-LG008",
+          "code": "SERVD-BE-006-LG008",
           "name": "Gwer West"
         },
         {
-          "code": "BE-LG009",
+          "code": "SERVD-BE-006-LG009",
           "name": "Katsina-Ala"
         },
         {
-          "code": "BE-LG010",
+          "code": "SERVD-BE-006-LG010",
           "name": "Konshisha"
         },
         {
-          "code": "BE-LG011",
+          "code": "SERVD-BE-006-LG011",
           "name": "Kwande"
         },
         {
-          "code": "BE-LG012",
+          "code": "SERVD-BE-006-LG012",
           "name": "Logo"
         },
         {
-          "code": "BE-LG013",
+          "code": "SERVD-BE-006-LG013",
           "name": "Makurdi"
         },
         {
-          "code": "BE-LG014",
+          "code": "SERVD-BE-006-LG014",
           "name": "Obi"
         },
         {
-          "code": "BE-LG015",
+          "code": "SERVD-BE-006-LG015",
           "name": "Ogbadibo"
         },
         {
-          "code": "BE-LG016",
+          "code": "SERVD-BE-006-LG016",
           "name": "Ohimini"
         },
         {
-          "code": "BE-LG017",
+          "code": "SERVD-BE-006-LG017",
           "name": "Oju"
         },
         {
-          "code": "BE-LG018",
+          "code": "SERVD-BE-006-LG018",
           "name": "Okpokwu"
         },
         {
-          "code": "BE-LG019",
+          "code": "SERVD-BE-006-LG019",
           "name": "Oturkpo"
         },
         {
-          "code": "BE-LG020",
+          "code": "SERVD-BE-006-LG020",
           "name": "Tarka"
         },
         {
-          "code": "BE-LG021",
+          "code": "SERVD-BE-006-LG021",
           "name": "Ukum"
         },
         {
-          "code": "BE-LG022",
+          "code": "SERVD-BE-006-LG022",
           "name": "Ushongo"
         },
         {
-          "code": "BE-LG023",
+          "code": "SERVD-BE-006-LG023",
           "name": "Vandeikya"
         }
       ]
     },
     {
-      "code": "BO",
+      "code": "SERVD-BO-007",
       "name": "Borno",
       "lgas": [
         {
-          "code": "BO-LG001",
+          "code": "SERVD-BO-007-LG001",
           "name": "Abadam"
         },
         {
-          "code": "BO-LG002",
+          "code": "SERVD-BO-007-LG002",
           "name": "Askira/Uba"
         },
         {
-          "code": "BO-LG003",
+          "code": "SERVD-BO-007-LG003",
           "name": "Bama"
         },
         {
-          "code": "BO-LG004",
+          "code": "SERVD-BO-007-LG004",
           "name": "Bayo"
         },
         {
-          "code": "BO-LG005",
+          "code": "SERVD-BO-007-LG005",
           "name": "Biu"
         },
         {
-          "code": "BO-LG006",
+          "code": "SERVD-BO-007-LG006",
           "name": "Chibok"
         },
         {
-          "code": "BO-LG007",
+          "code": "SERVD-BO-007-LG007",
           "name": "Damboa"
         },
         {
-          "code": "BO-LG008",
+          "code": "SERVD-BO-007-LG008",
           "name": "Dikwa"
         },
         {
-          "code": "BO-LG009",
+          "code": "SERVD-BO-007-LG009",
           "name": "Guzamala"
         },
         {
-          "code": "BO-LG010",
+          "code": "SERVD-BO-007-LG010",
           "name": "Gubio"
         },
         {
-          "code": "BO-LG011",
+          "code": "SERVD-BO-007-LG011",
           "name": "Hawul"
         },
         {
-          "code": "BO-LG012",
+          "code": "SERVD-BO-007-LG012",
           "name": "Gwoza"
         },
         {
-          "code": "BO-LG013",
+          "code": "SERVD-BO-007-LG013",
           "name": "Jere"
         },
         {
-          "code": "BO-LG014",
+          "code": "SERVD-BO-007-LG014",
           "name": "Kaga"
         },
         {
-          "code": "BO-LG015",
+          "code": "SERVD-BO-007-LG015",
           "name": "Kala/Balge"
         },
         {
-          "code": "BO-LG016",
+          "code": "SERVD-BO-007-LG016",
           "name": "Konduga"
         },
         {
-          "code": "BO-LG017",
+          "code": "SERVD-BO-007-LG017",
           "name": "Kukawa"
         },
         {
-          "code": "BO-LG018",
+          "code": "SERVD-BO-007-LG018",
           "name": "Kwaya Kusar"
         },
         {
-          "code": "BO-LG019",
+          "code": "SERVD-BO-007-LG019",
           "name": "Mafa"
         },
         {
-          "code": "BO-LG020",
+          "code": "SERVD-BO-007-LG020",
           "name": "Magumeri"
         },
         {
-          "code": "BO-LG021",
+          "code": "SERVD-BO-007-LG021",
           "name": "Maiduguri"
         },
         {
-          "code": "BO-LG022",
+          "code": "SERVD-BO-007-LG022",
           "name": "Mobbar"
         },
         {
-          "code": "BO-LG023",
+          "code": "SERVD-BO-007-LG023",
           "name": "Marte"
         },
         {
-          "code": "BO-LG024",
+          "code": "SERVD-BO-007-LG024",
           "name": "Monguno"
         },
         {
-          "code": "BO-LG025",
+          "code": "SERVD-BO-007-LG025",
           "name": "Ngala"
         },
         {
-          "code": "BO-LG026",
+          "code": "SERVD-BO-007-LG026",
           "name": "Nganzai"
         },
         {
-          "code": "BO-LG027",
+          "code": "SERVD-BO-007-LG027",
           "name": "Shani"
         }
       ]
     },
     {
-      "code": "CR",
+      "code": "SERVD-CR-009",
       "name": "Cross River",
       "lgas": [
         {
-          "code": "CR-LG001",
+          "code": "SERVD-CR-009-LG001",
           "name": "Abi"
         },
         {
-          "code": "CR-LG002",
+          "code": "SERVD-CR-009-LG002",
           "name": "Akamkpa"
         },
         {
-          "code": "CR-LG003",
+          "code": "SERVD-CR-009-LG003",
           "name": "Akpabuyo"
         },
         {
-          "code": "CR-LG004",
+          "code": "SERVD-CR-009-LG004",
           "name": "Bakassi"
         },
         {
-          "code": "CR-LG005",
+          "code": "SERVD-CR-009-LG005",
           "name": "Bekwarra"
         },
         {
-          "code": "CR-LG006",
+          "code": "SERVD-CR-009-LG006",
           "name": "Biase"
         },
         {
-          "code": "CR-LG007",
+          "code": "SERVD-CR-009-LG007",
           "name": "Boki"
         },
         {
-          "code": "CR-LG008",
+          "code": "SERVD-CR-009-LG008",
           "name": "Calabar Municipal"
         },
         {
-          "code": "CR-LG009",
+          "code": "SERVD-CR-009-LG009",
           "name": "Calabar South"
         },
         {
-          "code": "CR-LG010",
+          "code": "SERVD-CR-009-LG010",
           "name": "Etung"
         },
         {
-          "code": "CR-LG011",
+          "code": "SERVD-CR-009-LG011",
           "name": "Ikom"
         },
         {
-          "code": "CR-LG012",
+          "code": "SERVD-CR-009-LG012",
           "name": "Obanliku"
         },
         {
-          "code": "CR-LG013",
+          "code": "SERVD-CR-009-LG013",
           "name": "Obubra"
         },
         {
-          "code": "CR-LG014",
+          "code": "SERVD-CR-009-LG014",
           "name": "Obudu"
         },
         {
-          "code": "CR-LG015",
+          "code": "SERVD-CR-009-LG015",
           "name": "Odukpani"
         },
         {
-          "code": "CR-LG016",
+          "code": "SERVD-CR-009-LG016",
           "name": "Ogoja"
         },
         {
-          "code": "CR-LG017",
+          "code": "SERVD-CR-009-LG017",
           "name": "Yakuur"
         },
         {
-          "code": "CR-LG018",
+          "code": "SERVD-CR-009-LG018",
           "name": "Yala"
         }
       ]
     },
     {
-      "code": "DE",
+      "code": "SERVD-DE-010",
       "name": "Delta",
       "lgas": [
         {
-          "code": "DE-LG001",
+          "code": "SERVD-DE-010-LG001",
           "name": "Aniocha North"
         },
         {
-          "code": "DE-LG002",
+          "code": "SERVD-DE-010-LG002",
           "name": "Aniocha South"
         },
         {
-          "code": "DE-LG003",
+          "code": "SERVD-DE-010-LG003",
           "name": "Bomadi"
         },
         {
-          "code": "DE-LG004",
+          "code": "SERVD-DE-010-LG004",
           "name": "Burutu"
         },
         {
-          "code": "DE-LG005",
+          "code": "SERVD-DE-010-LG005",
           "name": "Ethiope West"
         },
         {
-          "code": "DE-LG006",
+          "code": "SERVD-DE-010-LG006",
           "name": "Ethiope East"
         },
         {
-          "code": "DE-LG007",
+          "code": "SERVD-DE-010-LG007",
           "name": "Ika North East"
         },
         {
-          "code": "DE-LG008",
+          "code": "SERVD-DE-010-LG008",
           "name": "Ika South"
         },
         {
-          "code": "DE-LG009",
+          "code": "SERVD-DE-010-LG009",
           "name": "Isoko North"
         },
         {
-          "code": "DE-LG010",
+          "code": "SERVD-DE-010-LG010",
           "name": "Isoko South"
         },
         {
-          "code": "DE-LG011",
+          "code": "SERVD-DE-010-LG011",
           "name": "Ndokwa East"
         },
         {
-          "code": "DE-LG012",
+          "code": "SERVD-DE-010-LG012",
           "name": "Ndokwa West"
         },
         {
-          "code": "DE-LG013",
+          "code": "SERVD-DE-010-LG013",
           "name": "Okpe"
         },
         {
-          "code": "DE-LG014",
+          "code": "SERVD-DE-010-LG014",
           "name": "Oshimili North"
         },
         {
-          "code": "DE-LG015",
+          "code": "SERVD-DE-010-LG015",
           "name": "Oshimili South"
         },
         {
-          "code": "DE-LG016",
+          "code": "SERVD-DE-010-LG016",
           "name": "Patani"
         },
         {
-          "code": "DE-LG017",
+          "code": "SERVD-DE-010-LG017",
           "name": "Sapele"
         },
         {
-          "code": "DE-LG018",
+          "code": "SERVD-DE-010-LG018",
           "name": "Udu"
         },
         {
-          "code": "DE-LG019",
+          "code": "SERVD-DE-010-LG019",
           "name": "Ughelli North"
         },
         {
-          "code": "DE-LG020",
+          "code": "SERVD-DE-010-LG020",
           "name": "Ukwuani"
         },
         {
-          "code": "DE-LG021",
+          "code": "SERVD-DE-010-LG021",
           "name": "Ughelli South"
         },
         {
-          "code": "DE-LG022",
+          "code": "SERVD-DE-010-LG022",
           "name": "Uvwie"
         },
         {
-          "code": "DE-LG023",
+          "code": "SERVD-DE-010-LG023",
           "name": "Warri North"
         },
         {
-          "code": "DE-LG024",
+          "code": "SERVD-DE-010-LG024",
           "name": "Warri South"
         },
         {
-          "code": "DE-LG025",
+          "code": "SERVD-DE-010-LG025",
           "name": "Warri South West"
         }
       ]
     },
     {
-      "code": "EB",
+      "code": "SERVD-EB-011",
       "name": "Ebonyi",
       "lgas": [
         {
-          "code": "EB-LG001",
+          "code": "SERVD-EB-011-LG001",
           "name": "Abakaliki"
         },
         {
-          "code": "EB-LG002",
+          "code": "SERVD-EB-011-LG002",
           "name": "Afikpo North"
         },
         {
-          "code": "EB-LG003",
+          "code": "SERVD-EB-011-LG003",
           "name": "Ebonyi"
         },
         {
-          "code": "EB-LG004",
+          "code": "SERVD-EB-011-LG004",
           "name": "Afikpo South"
         },
         {
-          "code": "EB-LG005",
+          "code": "SERVD-EB-011-LG005",
           "name": "Ezza North"
         },
         {
-          "code": "EB-LG006",
+          "code": "SERVD-EB-011-LG006",
           "name": "Ikwo"
         },
         {
-          "code": "EB-LG007",
+          "code": "SERVD-EB-011-LG007",
           "name": "Ezza South"
         },
         {
-          "code": "EB-LG008",
+          "code": "SERVD-EB-011-LG008",
           "name": "Ivo"
         },
         {
-          "code": "EB-LG009",
+          "code": "SERVD-EB-011-LG009",
           "name": "Ishielu"
         },
         {
-          "code": "EB-LG010",
+          "code": "SERVD-EB-011-LG010",
           "name": "Izzi"
         },
         {
-          "code": "EB-LG011",
+          "code": "SERVD-EB-011-LG011",
           "name": "Ohaozara"
         },
         {
-          "code": "EB-LG012",
+          "code": "SERVD-EB-011-LG012",
           "name": "Ohaukwu"
         },
         {
-          "code": "EB-LG013",
+          "code": "SERVD-EB-011-LG013",
           "name": "Onicha"
         }
       ]
     },
     {
-      "code": "ED",
+      "code": "SERVD-ED-012",
       "name": "Edo",
       "lgas": [
         {
-          "code": "ED-LG001",
+          "code": "SERVD-ED-012-LG001",
           "name": "Akoko-Edo"
         },
         {
-          "code": "ED-LG002",
+          "code": "SERVD-ED-012-LG002",
           "name": "Egor"
         },
         {
-          "code": "ED-LG003",
+          "code": "SERVD-ED-012-LG003",
           "name": "Esan Central"
         },
         {
-          "code": "ED-LG004",
+          "code": "SERVD-ED-012-LG004",
           "name": "Esan North-East"
         },
         {
-          "code": "ED-LG005",
+          "code": "SERVD-ED-012-LG005",
           "name": "Esan South-East"
         },
         {
-          "code": "ED-LG006",
+          "code": "SERVD-ED-012-LG006",
           "name": "Esan West"
         },
         {
-          "code": "ED-LG007",
+          "code": "SERVD-ED-012-LG007",
           "name": "Etsako Central"
         },
         {
-          "code": "ED-LG008",
+          "code": "SERVD-ED-012-LG008",
           "name": "Etsako East"
         },
         {
-          "code": "ED-LG009",
+          "code": "SERVD-ED-012-LG009",
           "name": "Etsako West"
         },
         {
-          "code": "ED-LG010",
+          "code": "SERVD-ED-012-LG010",
           "name": "Igueben"
         },
         {
-          "code": "ED-LG011",
+          "code": "SERVD-ED-012-LG011",
           "name": "Ikpoba Okha"
         },
         {
-          "code": "ED-LG012",
+          "code": "SERVD-ED-012-LG012",
           "name": "Orhionmwon"
         },
         {
-          "code": "ED-LG013",
+          "code": "SERVD-ED-012-LG013",
           "name": "Oredo"
         },
         {
-          "code": "ED-LG014",
+          "code": "SERVD-ED-012-LG014",
           "name": "Ovia North-East"
         },
         {
-          "code": "ED-LG015",
+          "code": "SERVD-ED-012-LG015",
           "name": "Ovia South-West"
         },
         {
-          "code": "ED-LG016",
+          "code": "SERVD-ED-012-LG016",
           "name": "Owan East"
         },
         {
-          "code": "ED-LG017",
+          "code": "SERVD-ED-012-LG017",
           "name": "Owan West"
         },
         {
-          "code": "ED-LG018",
+          "code": "SERVD-ED-012-LG018",
           "name": "Uhunmwonde"
         }
       ]
     },
     {
-      "code": "EK",
+      "code": "SERVD-EK-013",
       "name": "Ekiti",
       "lgas": [
         {
-          "code": "EK-LG001",
+          "code": "SERVD-EK-013-LG001",
           "name": "Ado Ekiti"
         },
         {
-          "code": "EK-LG002",
+          "code": "SERVD-EK-013-LG002",
           "name": "Efon"
         },
         {
-          "code": "EK-LG003",
+          "code": "SERVD-EK-013-LG003",
           "name": "Ekiti East"
         },
         {
-          "code": "EK-LG004",
+          "code": "SERVD-EK-013-LG004",
           "name": "Ekiti South-West"
         },
         {
-          "code": "EK-LG005",
+          "code": "SERVD-EK-013-LG005",
           "name": "Ekiti West"
         },
         {
-          "code": "EK-LG006",
+          "code": "SERVD-EK-013-LG006",
           "name": "Emure"
         },
         {
-          "code": "EK-LG007",
+          "code": "SERVD-EK-013-LG007",
           "name": "Gbonyin"
         },
         {
-          "code": "EK-LG008",
+          "code": "SERVD-EK-013-LG008",
           "name": "Ido Osi"
         },
         {
-          "code": "EK-LG009",
+          "code": "SERVD-EK-013-LG009",
           "name": "Ijero"
         },
         {
-          "code": "EK-LG010",
+          "code": "SERVD-EK-013-LG010",
           "name": "Ikere"
         },
         {
-          "code": "EK-LG011",
+          "code": "SERVD-EK-013-LG011",
           "name": "Ilejemeje"
         },
         {
-          "code": "EK-LG012",
+          "code": "SERVD-EK-013-LG012",
           "name": "Irepodun/Ifelodun"
         },
         {
-          "code": "EK-LG013",
+          "code": "SERVD-EK-013-LG013",
           "name": "Ikole"
         },
         {
-          "code": "EK-LG014",
+          "code": "SERVD-EK-013-LG014",
           "name": "Ise/Orun"
         },
         {
-          "code": "EK-LG015",
+          "code": "SERVD-EK-013-LG015",
           "name": "Moba"
         },
         {
-          "code": "EK-LG016",
+          "code": "SERVD-EK-013-LG016",
           "name": "Oye"
         }
       ]
     },
     {
-      "code": "EN",
+      "code": "SERVD-EN-014",
       "name": "Enugu",
       "lgas": [
         {
-          "code": "EN-LG001",
+          "code": "SERVD-EN-014-LG001",
           "name": "Awgu"
         },
         {
-          "code": "EN-LG002",
+          "code": "SERVD-EN-014-LG002",
           "name": "Aninri"
         },
         {
-          "code": "EN-LG003",
+          "code": "SERVD-EN-014-LG003",
           "name": "Enugu East"
         },
         {
-          "code": "EN-LG004",
+          "code": "SERVD-EN-014-LG004",
           "name": "Enugu North"
         },
         {
-          "code": "EN-LG005",
+          "code": "SERVD-EN-014-LG005",
           "name": "Ezeagu"
         },
         {
-          "code": "EN-LG006",
+          "code": "SERVD-EN-014-LG006",
           "name": "Enugu South"
         },
         {
-          "code": "EN-LG007",
+          "code": "SERVD-EN-014-LG007",
           "name": "Igbo Etiti"
         },
         {
-          "code": "EN-LG008",
+          "code": "SERVD-EN-014-LG008",
           "name": "Igbo Eze North"
         },
         {
-          "code": "EN-LG009",
+          "code": "SERVD-EN-014-LG009",
           "name": "Igbo Eze South"
         },
         {
-          "code": "EN-LG010",
+          "code": "SERVD-EN-014-LG010",
           "name": "Isi Uzo"
         },
         {
-          "code": "EN-LG011",
+          "code": "SERVD-EN-014-LG011",
           "name": "Nkanu East"
         },
         {
-          "code": "EN-LG012",
+          "code": "SERVD-EN-014-LG012",
           "name": "Nkanu West"
         },
         {
-          "code": "EN-LG013",
+          "code": "SERVD-EN-014-LG013",
           "name": "Nsukka"
         },
         {
-          "code": "EN-LG014",
+          "code": "SERVD-EN-014-LG014",
           "name": "Udenu"
         },
         {
-          "code": "EN-LG015",
+          "code": "SERVD-EN-014-LG015",
           "name": "Oji River"
         },
         {
-          "code": "EN-LG016",
+          "code": "SERVD-EN-014-LG016",
           "name": "Uzo Uwani"
         },
         {
-          "code": "EN-LG017",
+          "code": "SERVD-EN-014-LG017",
           "name": "Udi"
         }
       ]
     },
     {
-      "code": "FC",
+      "code": "SERVD-FC-015",
       "name": "FCT - Abuja",
       "lgas": [
         {
-          "code": "FC-LG001",
+          "code": "SERVD-FC-015-LG001",
           "name": "Abaji"
         },
         {
-          "code": "FC-LG002",
+          "code": "SERVD-FC-015-LG002",
           "name": "Bwari"
         },
         {
-          "code": "FC-LG003",
+          "code": "SERVD-FC-015-LG003",
           "name": "Gwagwalada"
         },
         {
-          "code": "FC-LG004",
+          "code": "SERVD-FC-015-LG004",
           "name": "Kuje"
         },
         {
-          "code": "FC-LG005",
+          "code": "SERVD-FC-015-LG005",
           "name": "Kwali"
         },
         {
-          "code": "FC-LG006",
+          "code": "SERVD-FC-015-LG006",
           "name": "Municipal Area Council"
         }
       ]
     },
     {
-      "code": "GO",
+      "code": "SERVD-GO-016",
       "name": "Gombe",
       "lgas": [
         {
-          "code": "GO-LG001",
+          "code": "SERVD-GO-016-LG001",
           "name": "Akko"
         },
         {
-          "code": "GO-LG002",
+          "code": "SERVD-GO-016-LG002",
           "name": "Balanga"
         },
         {
-          "code": "GO-LG003",
+          "code": "SERVD-GO-016-LG003",
           "name": "Billiri"
         },
         {
-          "code": "GO-LG004",
+          "code": "SERVD-GO-016-LG004",
           "name": "Dukku"
         },
         {
-          "code": "GO-LG005",
+          "code": "SERVD-GO-016-LG005",
           "name": "Funakaye"
         },
         {
-          "code": "GO-LG006",
+          "code": "SERVD-GO-016-LG006",
           "name": "Gombe"
         },
         {
-          "code": "GO-LG007",
+          "code": "SERVD-GO-016-LG007",
           "name": "Kaltungo"
         },
         {
-          "code": "GO-LG008",
+          "code": "SERVD-GO-016-LG008",
           "name": "Kwami"
         },
         {
-          "code": "GO-LG009",
+          "code": "SERVD-GO-016-LG009",
           "name": "Nafada"
         },
         {
-          "code": "GO-LG010",
+          "code": "SERVD-GO-016-LG010",
           "name": "Shongom"
         },
         {
-          "code": "GO-LG011",
+          "code": "SERVD-GO-016-LG011",
           "name": "Yamaltu/Deba"
         }
       ]
     },
     {
-      "code": "IM",
+      "code": "SERVD-IM-017",
       "name": "Imo",
       "lgas": [
         {
-          "code": "IM-LG001",
+          "code": "SERVD-IM-017-LG001",
           "name": "Aboh Mbaise"
         },
         {
-          "code": "IM-LG002",
+          "code": "SERVD-IM-017-LG002",
           "name": "Ahiazu Mbaise"
         },
         {
-          "code": "IM-LG003",
+          "code": "SERVD-IM-017-LG003",
           "name": "Ehime Mbano"
         },
         {
-          "code": "IM-LG004",
+          "code": "SERVD-IM-017-LG004",
           "name": "Ezinihitte"
         },
         {
-          "code": "IM-LG005",
+          "code": "SERVD-IM-017-LG005",
           "name": "Ideato North"
         },
         {
-          "code": "IM-LG006",
+          "code": "SERVD-IM-017-LG006",
           "name": "Ideato South"
         },
         {
-          "code": "IM-LG007",
+          "code": "SERVD-IM-017-LG007",
           "name": "Ihitte/Uboma"
         },
         {
-          "code": "IM-LG008",
+          "code": "SERVD-IM-017-LG008",
           "name": "Ikeduru"
         },
         {
-          "code": "IM-LG009",
+          "code": "SERVD-IM-017-LG009",
           "name": "Isiala Mbano"
         },
         {
-          "code": "IM-LG010",
+          "code": "SERVD-IM-017-LG010",
           "name": "Mbaitoli"
         },
         {
-          "code": "IM-LG011",
+          "code": "SERVD-IM-017-LG011",
           "name": "Isu"
         },
         {
-          "code": "IM-LG012",
+          "code": "SERVD-IM-017-LG012",
           "name": "Ngor Okpala"
         },
         {
-          "code": "IM-LG013",
+          "code": "SERVD-IM-017-LG013",
           "name": "Njaba"
         },
         {
-          "code": "IM-LG014",
+          "code": "SERVD-IM-017-LG014",
           "name": "Nkwerre"
         },
         {
-          "code": "IM-LG015",
+          "code": "SERVD-IM-017-LG015",
           "name": "Nwangele"
         },
         {
-          "code": "IM-LG016",
+          "code": "SERVD-IM-017-LG016",
           "name": "Obowo"
         },
         {
-          "code": "IM-LG017",
+          "code": "SERVD-IM-017-LG017",
           "name": "Oguta"
         },
         {
-          "code": "IM-LG018",
+          "code": "SERVD-IM-017-LG018",
           "name": "Ohaji/Egbema"
         },
         {
-          "code": "IM-LG019",
+          "code": "SERVD-IM-017-LG019",
           "name": "Okigwe"
         },
         {
-          "code": "IM-LG020",
+          "code": "SERVD-IM-017-LG020",
           "name": "Orlu"
         },
         {
-          "code": "IM-LG021",
+          "code": "SERVD-IM-017-LG021",
           "name": "Orsu"
         },
         {
-          "code": "IM-LG022",
+          "code": "SERVD-IM-017-LG022",
           "name": "Oru East"
         },
         {
-          "code": "IM-LG023",
+          "code": "SERVD-IM-017-LG023",
           "name": "Oru West"
         },
         {
-          "code": "IM-LG024",
+          "code": "SERVD-IM-017-LG024",
           "name": "Owerri Municipal"
         },
         {
-          "code": "IM-LG025",
+          "code": "SERVD-IM-017-LG025",
           "name": "Owerri North"
         },
         {
-          "code": "IM-LG026",
+          "code": "SERVD-IM-017-LG026",
           "name": "Unuimo"
         },
         {
-          "code": "IM-LG027",
+          "code": "SERVD-IM-017-LG027",
           "name": "Owerri West"
         }
       ]
     },
     {
-      "code": "JI",
+      "code": "SERVD-JI-018",
       "name": "Jigawa",
       "lgas": [
         {
-          "code": "JI-LG001",
+          "code": "SERVD-JI-018-LG001",
           "name": "Auyo"
         },
         {
-          "code": "JI-LG002",
+          "code": "SERVD-JI-018-LG002",
           "name": "Babura"
         },
         {
-          "code": "JI-LG003",
+          "code": "SERVD-JI-018-LG003",
           "name": "Buji"
         },
         {
-          "code": "JI-LG004",
+          "code": "SERVD-JI-018-LG004",
           "name": "Biriniwa"
         },
         {
-          "code": "JI-LG005",
+          "code": "SERVD-JI-018-LG005",
           "name": "Birnin Kudu"
         },
         {
-          "code": "JI-LG006",
+          "code": "SERVD-JI-018-LG006",
           "name": "Dutse"
         },
         {
-          "code": "JI-LG007",
+          "code": "SERVD-JI-018-LG007",
           "name": "Gagarawa"
         },
         {
-          "code": "JI-LG008",
+          "code": "SERVD-JI-018-LG008",
           "name": "Garki"
         },
         {
-          "code": "JI-LG009",
+          "code": "SERVD-JI-018-LG009",
           "name": "Gumel"
         },
         {
-          "code": "JI-LG010",
+          "code": "SERVD-JI-018-LG010",
           "name": "Guri"
         },
         {
-          "code": "JI-LG011",
+          "code": "SERVD-JI-018-LG011",
           "name": "Gwaram"
         },
         {
-          "code": "JI-LG012",
+          "code": "SERVD-JI-018-LG012",
           "name": "Gwiwa"
         },
         {
-          "code": "JI-LG013",
+          "code": "SERVD-JI-018-LG013",
           "name": "Hadejia"
         },
         {
-          "code": "JI-LG014",
+          "code": "SERVD-JI-018-LG014",
           "name": "Jahun"
         },
         {
-          "code": "JI-LG015",
+          "code": "SERVD-JI-018-LG015",
           "name": "Kafin Hausa"
         },
         {
-          "code": "JI-LG016",
+          "code": "SERVD-JI-018-LG016",
           "name": "Kazaure"
         },
         {
-          "code": "JI-LG017",
+          "code": "SERVD-JI-018-LG017",
           "name": "Kiri Kasama"
         },
         {
-          "code": "JI-LG018",
+          "code": "SERVD-JI-018-LG018",
           "name": "Kiyawa"
         },
         {
-          "code": "JI-LG019",
+          "code": "SERVD-JI-018-LG019",
           "name": "Kaugama"
         },
         {
-          "code": "JI-LG020",
+          "code": "SERVD-JI-018-LG020",
           "name": "Maigatari"
         },
         {
-          "code": "JI-LG021",
+          "code": "SERVD-JI-018-LG021",
           "name": "Malam Madori"
         },
         {
-          "code": "JI-LG022",
+          "code": "SERVD-JI-018-LG022",
           "name": "Miga"
         },
         {
-          "code": "JI-LG023",
+          "code": "SERVD-JI-018-LG023",
           "name": "Sule Tankarkar"
         },
         {
-          "code": "JI-LG024",
+          "code": "SERVD-JI-018-LG024",
           "name": "Roni"
         },
         {
-          "code": "JI-LG025",
+          "code": "SERVD-JI-018-LG025",
           "name": "Ringim"
         },
         {
-          "code": "JI-LG026",
+          "code": "SERVD-JI-018-LG026",
           "name": "Yankwashi"
         },
         {
-          "code": "JI-LG027",
+          "code": "SERVD-JI-018-LG027",
           "name": "Taura"
         }
       ]
     },
     {
-      "code": "KD",
+      "code": "SERVD-KD-019",
       "name": "Kaduna",
       "lgas": [
         {
-          "code": "KD-LG001",
+          "code": "SERVD-KD-019-LG001",
           "name": "Birnin Gwari"
         },
         {
-          "code": "KD-LG002",
+          "code": "SERVD-KD-019-LG002",
           "name": "Chikun"
         },
         {
-          "code": "KD-LG003",
+          "code": "SERVD-KD-019-LG003",
           "name": "Giwa"
         },
         {
-          "code": "KD-LG004",
+          "code": "SERVD-KD-019-LG004",
           "name": "Ikara"
         },
         {
-          "code": "KD-LG005",
+          "code": "SERVD-KD-019-LG005",
           "name": "Igabi"
         },
         {
-          "code": "KD-LG006",
+          "code": "SERVD-KD-019-LG006",
           "name": "Jaba"
         },
         {
-          "code": "KD-LG007",
+          "code": "SERVD-KD-019-LG007",
           "name": "Jema'a"
         },
         {
-          "code": "KD-LG008",
+          "code": "SERVD-KD-019-LG008",
           "name": "Kachia"
         },
         {
-          "code": "KD-LG009",
+          "code": "SERVD-KD-019-LG009",
           "name": "Kaduna North"
         },
         {
-          "code": "KD-LG010",
+          "code": "SERVD-KD-019-LG010",
           "name": "Kaduna South"
         },
         {
-          "code": "KD-LG011",
+          "code": "SERVD-KD-019-LG011",
           "name": "Kagarko"
         },
         {
-          "code": "KD-LG012",
+          "code": "SERVD-KD-019-LG012",
           "name": "Kajuru"
         },
         {
-          "code": "KD-LG013",
+          "code": "SERVD-KD-019-LG013",
           "name": "Kaura"
         },
         {
-          "code": "KD-LG014",
+          "code": "SERVD-KD-019-LG014",
           "name": "Kauru"
         },
         {
-          "code": "KD-LG015",
+          "code": "SERVD-KD-019-LG015",
           "name": "Kubau"
         },
         {
-          "code": "KD-LG016",
+          "code": "SERVD-KD-019-LG016",
           "name": "Kudan"
         },
         {
-          "code": "KD-LG017",
+          "code": "SERVD-KD-019-LG017",
           "name": "Lere"
         },
         {
-          "code": "KD-LG018",
+          "code": "SERVD-KD-019-LG018",
           "name": "Makarfi"
         },
         {
-          "code": "KD-LG019",
+          "code": "SERVD-KD-019-LG019",
           "name": "Sabon Gari"
         },
         {
-          "code": "KD-LG020",
+          "code": "SERVD-KD-019-LG020",
           "name": "Sanga"
         },
         {
-          "code": "KD-LG021",
+          "code": "SERVD-KD-019-LG021",
           "name": "Soba"
         },
         {
-          "code": "KD-LG022",
+          "code": "SERVD-KD-019-LG022",
           "name": "Zangon Kataf"
         },
         {
-          "code": "KD-LG023",
+          "code": "SERVD-KD-019-LG023",
           "name": "Zaria"
         }
       ]
     },
     {
-      "code": "KN",
+      "code": "SERVD-KN-021",
       "name": "Kano",
       "lgas": [
         {
-          "code": "KN-LG001",
+          "code": "SERVD-KN-021-LG001",
           "name": "Ajingi"
         },
         {
-          "code": "KN-LG002",
+          "code": "SERVD-KN-021-LG002",
           "name": "Albasu"
         },
         {
-          "code": "KN-LG003",
+          "code": "SERVD-KN-021-LG003",
           "name": "Bagwai"
         },
         {
-          "code": "KN-LG004",
+          "code": "SERVD-KN-021-LG004",
           "name": "Bebeji"
         },
         {
-          "code": "KN-LG005",
+          "code": "SERVD-KN-021-LG005",
           "name": "Bichi"
         },
         {
-          "code": "KN-LG006",
+          "code": "SERVD-KN-021-LG006",
           "name": "Bunkure"
         },
         {
-          "code": "KN-LG007",
+          "code": "SERVD-KN-021-LG007",
           "name": "Dala"
         },
         {
-          "code": "KN-LG008",
+          "code": "SERVD-KN-021-LG008",
           "name": "Dambatta"
         },
         {
-          "code": "KN-LG009",
+          "code": "SERVD-KN-021-LG009",
           "name": "Dawakin Kudu"
         },
         {
-          "code": "KN-LG010",
+          "code": "SERVD-KN-021-LG010",
           "name": "Dawakin Tofa"
         },
         {
-          "code": "KN-LG011",
+          "code": "SERVD-KN-021-LG011",
           "name": "Doguwa"
         },
         {
-          "code": "KN-LG012",
+          "code": "SERVD-KN-021-LG012",
           "name": "Fagge"
         },
         {
-          "code": "KN-LG013",
+          "code": "SERVD-KN-021-LG013",
           "name": "Gabasawa"
         },
         {
-          "code": "KN-LG014",
+          "code": "SERVD-KN-021-LG014",
           "name": "Garko"
         },
         {
-          "code": "KN-LG015",
+          "code": "SERVD-KN-021-LG015",
           "name": "Garun Mallam"
         },
         {
-          "code": "KN-LG016",
+          "code": "SERVD-KN-021-LG016",
           "name": "Gezawa"
         },
         {
-          "code": "KN-LG017",
+          "code": "SERVD-KN-021-LG017",
           "name": "Gaya"
         },
         {
-          "code": "KN-LG018",
+          "code": "SERVD-KN-021-LG018",
           "name": "Gwale"
         },
         {
-          "code": "KN-LG019",
+          "code": "SERVD-KN-021-LG019",
           "name": "Gwarzo"
         },
         {
-          "code": "KN-LG020",
+          "code": "SERVD-KN-021-LG020",
           "name": "Kabo"
         },
         {
-          "code": "KN-LG021",
+          "code": "SERVD-KN-021-LG021",
           "name": "Kano Municipal"
         },
         {
-          "code": "KN-LG022",
+          "code": "SERVD-KN-021-LG022",
           "name": "Karaye"
         },
         {
-          "code": "KN-LG023",
+          "code": "SERVD-KN-021-LG023",
           "name": "Kibiya"
         },
         {
-          "code": "KN-LG024",
+          "code": "SERVD-KN-021-LG024",
           "name": "Kiru"
         },
         {
-          "code": "KN-LG025",
+          "code": "SERVD-KN-021-LG025",
           "name": "Kumbotso"
         },
         {
-          "code": "KN-LG026",
+          "code": "SERVD-KN-021-LG026",
           "name": "Kunchi"
         },
         {
-          "code": "KN-LG027",
+          "code": "SERVD-KN-021-LG027",
           "name": "Kura"
         },
         {
-          "code": "KN-LG028",
+          "code": "SERVD-KN-021-LG028",
           "name": "Madobi"
         },
         {
-          "code": "KN-LG029",
+          "code": "SERVD-KN-021-LG029",
           "name": "Makoda"
         },
         {
-          "code": "KN-LG030",
+          "code": "SERVD-KN-021-LG030",
           "name": "Minjibir"
         },
         {
-          "code": "KN-LG031",
+          "code": "SERVD-KN-021-LG031",
           "name": "Nasarawa"
         },
         {
-          "code": "KN-LG032",
+          "code": "SERVD-KN-021-LG032",
           "name": "Rano"
         },
         {
-          "code": "KN-LG033",
+          "code": "SERVD-KN-021-LG033",
           "name": "Rimin Gado"
         },
         {
-          "code": "KN-LG034",
+          "code": "SERVD-KN-021-LG034",
           "name": "Rogo"
         },
         {
-          "code": "KN-LG035",
+          "code": "SERVD-KN-021-LG035",
           "name": "Shanono"
         },
         {
-          "code": "KN-LG036",
+          "code": "SERVD-KN-021-LG036",
           "name": "Takai"
         },
         {
-          "code": "KN-LG037",
+          "code": "SERVD-KN-021-LG037",
           "name": "Sumaila"
         },
         {
-          "code": "KN-LG038",
+          "code": "SERVD-KN-021-LG038",
           "name": "Tarauni"
         },
         {
-          "code": "KN-LG039",
+          "code": "SERVD-KN-021-LG039",
           "name": "Tofa"
         },
         {
-          "code": "KN-LG040",
+          "code": "SERVD-KN-021-LG040",
           "name": "Tsanyawa"
         },
         {
-          "code": "KN-LG041",
+          "code": "SERVD-KN-021-LG041",
           "name": "Tudun Wada"
         },
         {
-          "code": "KN-LG042",
+          "code": "SERVD-KN-021-LG042",
           "name": "Ungogo"
         },
         {
-          "code": "KN-LG043",
+          "code": "SERVD-KN-021-LG043",
           "name": "Warawa"
         },
         {
-          "code": "KN-LG044",
+          "code": "SERVD-KN-021-LG044",
           "name": "Wudil"
         }
       ]
     },
     {
-      "code": "KT",
+      "code": "SERVD-KT-023",
       "name": "Katsina",
       "lgas": [
         {
-          "code": "KT-LG001",
+          "code": "SERVD-KT-023-LG001",
           "name": "Bakori"
         },
         {
-          "code": "KT-LG002",
+          "code": "SERVD-KT-023-LG002",
           "name": "Batagarawa"
         },
         {
-          "code": "KT-LG003",
+          "code": "SERVD-KT-023-LG003",
           "name": "Batsari"
         },
         {
-          "code": "KT-LG004",
+          "code": "SERVD-KT-023-LG004",
           "name": "Baure"
         },
         {
-          "code": "KT-LG005",
+          "code": "SERVD-KT-023-LG005",
           "name": "Bindawa"
         },
         {
-          "code": "KT-LG006",
+          "code": "SERVD-KT-023-LG006",
           "name": "Charanchi"
         },
         {
-          "code": "KT-LG007",
+          "code": "SERVD-KT-023-LG007",
           "name": "Danja"
         },
         {
-          "code": "KT-LG008",
+          "code": "SERVD-KT-023-LG008",
           "name": "Dandume"
         },
         {
-          "code": "KT-LG009",
+          "code": "SERVD-KT-023-LG009",
           "name": "Dan Musa"
         },
         {
-          "code": "KT-LG010",
+          "code": "SERVD-KT-023-LG010",
           "name": "Daura"
         },
         {
-          "code": "KT-LG011",
+          "code": "SERVD-KT-023-LG011",
           "name": "Dutsi"
         },
         {
-          "code": "KT-LG012",
+          "code": "SERVD-KT-023-LG012",
           "name": "Dutsin Ma"
         },
         {
-          "code": "KT-LG013",
+          "code": "SERVD-KT-023-LG013",
           "name": "Faskari"
         },
         {
-          "code": "KT-LG014",
+          "code": "SERVD-KT-023-LG014",
           "name": "Funtua"
         },
         {
-          "code": "KT-LG015",
+          "code": "SERVD-KT-023-LG015",
           "name": "Ingawa"
         },
         {
-          "code": "KT-LG016",
+          "code": "SERVD-KT-023-LG016",
           "name": "Jibia"
         },
         {
-          "code": "KT-LG017",
+          "code": "SERVD-KT-023-LG017",
           "name": "Kafur"
         },
         {
-          "code": "KT-LG018",
+          "code": "SERVD-KT-023-LG018",
           "name": "Kaita"
         },
         {
-          "code": "KT-LG019",
+          "code": "SERVD-KT-023-LG019",
           "name": "Kankara"
         },
         {
-          "code": "KT-LG020",
+          "code": "SERVD-KT-023-LG020",
           "name": "Kankia"
         },
         {
-          "code": "KT-LG021",
+          "code": "SERVD-KT-023-LG021",
           "name": "Katsina"
         },
         {
-          "code": "KT-LG022",
+          "code": "SERVD-KT-023-LG022",
           "name": "Kurfi"
         },
         {
-          "code": "KT-LG023",
+          "code": "SERVD-KT-023-LG023",
           "name": "Kusada"
         },
         {
-          "code": "KT-LG024",
+          "code": "SERVD-KT-023-LG024",
           "name": "Mai'Adua"
         },
         {
-          "code": "KT-LG025",
+          "code": "SERVD-KT-023-LG025",
           "name": "Malumfashi"
         },
         {
-          "code": "KT-LG026",
+          "code": "SERVD-KT-023-LG026",
           "name": "Mani"
         },
         {
-          "code": "KT-LG027",
+          "code": "SERVD-KT-023-LG027",
           "name": "Mashi"
         },
         {
-          "code": "KT-LG028",
+          "code": "SERVD-KT-023-LG028",
           "name": "Matazu"
         },
         {
-          "code": "KT-LG029",
+          "code": "SERVD-KT-023-LG029",
           "name": "Musawa"
         },
         {
-          "code": "KT-LG030",
+          "code": "SERVD-KT-023-LG030",
           "name": "Rimi"
         },
         {
-          "code": "KT-LG031",
+          "code": "SERVD-KT-023-LG031",
           "name": "Sabuwa"
         },
         {
-          "code": "KT-LG032",
+          "code": "SERVD-KT-023-LG032",
           "name": "Safana"
         },
         {
-          "code": "KT-LG033",
+          "code": "SERVD-KT-023-LG033",
           "name": "Sandamu"
         },
         {
-          "code": "KT-LG034",
+          "code": "SERVD-KT-023-LG034",
           "name": "Zango"
         }
       ]
     },
     {
-      "code": "KE",
+      "code": "SERVD-KE-020",
       "name": "Kebbi",
       "lgas": [
         {
-          "code": "KE-LG001",
+          "code": "SERVD-KE-020-LG001",
           "name": "Aleiro"
         },
         {
-          "code": "KE-LG002",
+          "code": "SERVD-KE-020-LG002",
           "name": "Argungu"
         },
         {
-          "code": "KE-LG003",
+          "code": "SERVD-KE-020-LG003",
           "name": "Arewa Dandi"
         },
         {
-          "code": "KE-LG004",
+          "code": "SERVD-KE-020-LG004",
           "name": "Augie"
         },
         {
-          "code": "KE-LG005",
+          "code": "SERVD-KE-020-LG005",
           "name": "Bagudo"
         },
         {
-          "code": "KE-LG006",
+          "code": "SERVD-KE-020-LG006",
           "name": "Birnin Kebbi"
         },
         {
-          "code": "KE-LG007",
+          "code": "SERVD-KE-020-LG007",
           "name": "Bunza"
         },
         {
-          "code": "KE-LG008",
+          "code": "SERVD-KE-020-LG008",
           "name": "Dandi"
         },
         {
-          "code": "KE-LG009",
+          "code": "SERVD-KE-020-LG009",
           "name": "Fakai"
         },
         {
-          "code": "KE-LG010",
+          "code": "SERVD-KE-020-LG010",
           "name": "Gwandu"
         },
         {
-          "code": "KE-LG011",
+          "code": "SERVD-KE-020-LG011",
           "name": "Jega"
         },
         {
-          "code": "KE-LG012",
+          "code": "SERVD-KE-020-LG012",
           "name": "Kalgo"
         },
         {
-          "code": "KE-LG013",
+          "code": "SERVD-KE-020-LG013",
           "name": "Koko/Besse"
         },
         {
-          "code": "KE-LG014",
+          "code": "SERVD-KE-020-LG014",
           "name": "Maiyama"
         },
         {
-          "code": "KE-LG015",
+          "code": "SERVD-KE-020-LG015",
           "name": "Ngaski"
         },
         {
-          "code": "KE-LG016",
+          "code": "SERVD-KE-020-LG016",
           "name": "Shanga"
         },
         {
-          "code": "KE-LG017",
+          "code": "SERVD-KE-020-LG017",
           "name": "Suru"
         },
         {
-          "code": "KE-LG018",
+          "code": "SERVD-KE-020-LG018",
           "name": "Sakaba"
         },
         {
-          "code": "KE-LG019",
+          "code": "SERVD-KE-020-LG019",
           "name": "Wasagu/Danko"
         },
         {
-          "code": "KE-LG020",
+          "code": "SERVD-KE-020-LG020",
           "name": "Yauri"
         },
         {
-          "code": "KE-LG021",
+          "code": "SERVD-KE-020-LG021",
           "name": "Zuru"
         }
       ]
     },
     {
-      "code": "KO",
+      "code": "SERVD-KO-022",
       "name": "Kogi",
       "lgas": [
         {
-          "code": "KO-LG001",
+          "code": "SERVD-KO-022-LG001",
           "name": "Ajaokuta"
         },
         {
-          "code": "KO-LG002",
+          "code": "SERVD-KO-022-LG002",
           "name": "Adavi"
         },
         {
-          "code": "KO-LG003",
+          "code": "SERVD-KO-022-LG003",
           "name": "Ankpa"
         },
         {
-          "code": "KO-LG004",
+          "code": "SERVD-KO-022-LG004",
           "name": "Bassa"
         },
         {
-          "code": "KO-LG005",
+          "code": "SERVD-KO-022-LG005",
           "name": "Dekina"
         },
         {
-          "code": "KO-LG006",
+          "code": "SERVD-KO-022-LG006",
           "name": "Ibaji"
         },
         {
-          "code": "KO-LG007",
+          "code": "SERVD-KO-022-LG007",
           "name": "Idah"
         },
         {
-          "code": "KO-LG008",
+          "code": "SERVD-KO-022-LG008",
           "name": "Igalamela Odolu"
         },
         {
-          "code": "KO-LG009",
+          "code": "SERVD-KO-022-LG009",
           "name": "Ijumu"
         },
         {
-          "code": "KO-LG010",
+          "code": "SERVD-KO-022-LG010",
           "name": "Kogi"
         },
         {
-          "code": "KO-LG011",
+          "code": "SERVD-KO-022-LG011",
           "name": "Kabba/Bunu"
         },
         {
-          "code": "KO-LG012",
+          "code": "SERVD-KO-022-LG012",
           "name": "Lokoja"
         },
         {
-          "code": "KO-LG013",
+          "code": "SERVD-KO-022-LG013",
           "name": "Ofu"
         },
         {
-          "code": "KO-LG014",
+          "code": "SERVD-KO-022-LG014",
           "name": "Mopa Muro"
         },
         {
-          "code": "KO-LG015",
+          "code": "SERVD-KO-022-LG015",
           "name": "Ogori/Magongo"
         },
         {
-          "code": "KO-LG016",
+          "code": "SERVD-KO-022-LG016",
           "name": "Okehi"
         },
         {
-          "code": "KO-LG017",
+          "code": "SERVD-KO-022-LG017",
           "name": "Okene"
         },
         {
-          "code": "KO-LG018",
+          "code": "SERVD-KO-022-LG018",
           "name": "Olamaboro"
         },
         {
-          "code": "KO-LG019",
+          "code": "SERVD-KO-022-LG019",
           "name": "Omala"
         },
         {
-          "code": "KO-LG020",
+          "code": "SERVD-KO-022-LG020",
           "name": "Yagba East"
         },
         {
-          "code": "KO-LG021",
+          "code": "SERVD-KO-022-LG021",
           "name": "Yagba West"
         }
       ]
     },
     {
-      "code": "KW",
+      "code": "SERVD-KW-024",
       "name": "Kwara",
       "lgas": [
         {
-          "code": "KW-LG001",
+          "code": "SERVD-KW-024-LG001",
           "name": "Asa"
         },
         {
-          "code": "KW-LG002",
+          "code": "SERVD-KW-024-LG002",
           "name": "Baruten"
         },
         {
-          "code": "KW-LG003",
+          "code": "SERVD-KW-024-LG003",
           "name": "Edu"
         },
         {
-          "code": "KW-LG004",
+          "code": "SERVD-KW-024-LG004",
           "name": "Ilorin East"
         },
         {
-          "code": "KW-LG005",
+          "code": "SERVD-KW-024-LG005",
           "name": "Ifelodun"
         },
         {
-          "code": "KW-LG006",
+          "code": "SERVD-KW-024-LG006",
           "name": "Ilorin South"
         },
         {
-          "code": "KW-LG007",
+          "code": "SERVD-KW-024-LG007",
           "name": "Ekiti Kwara State"
         },
         {
-          "code": "KW-LG008",
+          "code": "SERVD-KW-024-LG008",
           "name": "Ilorin West"
         },
         {
-          "code": "KW-LG009",
+          "code": "SERVD-KW-024-LG009",
           "name": "Irepodun"
         },
         {
-          "code": "KW-LG010",
+          "code": "SERVD-KW-024-LG010",
           "name": "Isin"
         },
         {
-          "code": "KW-LG011",
+          "code": "SERVD-KW-024-LG011",
           "name": "Kaiama"
         },
         {
-          "code": "KW-LG012",
+          "code": "SERVD-KW-024-LG012",
           "name": "Moro"
         },
         {
-          "code": "KW-LG013",
+          "code": "SERVD-KW-024-LG013",
           "name": "Offa"
         },
         {
-          "code": "KW-LG014",
+          "code": "SERVD-KW-024-LG014",
           "name": "Oke Ero"
         },
         {
-          "code": "KW-LG015",
+          "code": "SERVD-KW-024-LG015",
           "name": "Oyun"
         },
         {
-          "code": "KW-LG016",
+          "code": "SERVD-KW-024-LG016",
           "name": "Pategi"
         }
       ]
     },
     {
-      "code": "LA",
+      "code": "SERVD-LA-025",
       "name": "Lagos",
       "lgas": [
         {
-          "code": "LA-LG001",
+          "code": "SERVD-LA-025-LG001",
           "name": "Agege"
         },
         {
-          "code": "LA-LG002",
+          "code": "SERVD-LA-025-LG002",
           "name": "Ajeromi-Ifelodun"
         },
         {
-          "code": "LA-LG003",
+          "code": "SERVD-LA-025-LG003",
           "name": "Alimosho"
         },
         {
-          "code": "LA-LG004",
+          "code": "SERVD-LA-025-LG004",
           "name": "Amuwo-Odofin"
         },
         {
-          "code": "LA-LG005",
+          "code": "SERVD-LA-025-LG005",
           "name": "Badagry"
         },
         {
-          "code": "LA-LG006",
+          "code": "SERVD-LA-025-LG006",
           "name": "Apapa"
         },
         {
-          "code": "LA-LG007",
+          "code": "SERVD-LA-025-LG007",
           "name": "Epe"
         },
         {
-          "code": "LA-LG008",
+          "code": "SERVD-LA-025-LG008",
           "name": "Eti Osa"
         },
         {
-          "code": "LA-LG009",
+          "code": "SERVD-LA-025-LG009",
           "name": "Ibeju-Lekki"
         },
         {
-          "code": "LA-LG010",
+          "code": "SERVD-LA-025-LG010",
           "name": "Ifako-Ijaiye"
         },
         {
-          "code": "LA-LG011",
+          "code": "SERVD-LA-025-LG011",
           "name": "Ikeja"
         },
         {
-          "code": "LA-LG012",
+          "code": "SERVD-LA-025-LG012",
           "name": "Ikorodu"
         },
         {
-          "code": "LA-LG013",
+          "code": "SERVD-LA-025-LG013",
           "name": "Kosofe"
         },
         {
-          "code": "LA-LG014",
+          "code": "SERVD-LA-025-LG014",
           "name": "Lagos Island"
         },
         {
-          "code": "LA-LG015",
+          "code": "SERVD-LA-025-LG015",
           "name": "Mushin"
         },
         {
-          "code": "LA-LG016",
+          "code": "SERVD-LA-025-LG016",
           "name": "Lagos Mainland"
         },
         {
-          "code": "LA-LG017",
+          "code": "SERVD-LA-025-LG017",
           "name": "Ojo"
         },
         {
-          "code": "LA-LG018",
+          "code": "SERVD-LA-025-LG018",
           "name": "Oshodi-Isolo"
         },
         {
-          "code": "LA-LG019",
+          "code": "SERVD-LA-025-LG019",
           "name": "Shomolu"
         },
         {
-          "code": "LA-LG020",
+          "code": "SERVD-LA-025-LG020",
           "name": "Surulere Lagos State"
         }
       ]
     },
     {
-      "code": "NA",
+      "code": "SERVD-NA-026",
       "name": "Nasarawa",
       "lgas": [
         {
-          "code": "NA-LG001",
+          "code": "SERVD-NA-026-LG001",
           "name": "Akwanga"
         },
         {
-          "code": "NA-LG002",
+          "code": "SERVD-NA-026-LG002",
           "name": "Awe"
         },
         {
-          "code": "NA-LG003",
+          "code": "SERVD-NA-026-LG003",
           "name": "Doma"
         },
         {
-          "code": "NA-LG004",
+          "code": "SERVD-NA-026-LG004",
           "name": "Karu"
         },
         {
-          "code": "NA-LG005",
+          "code": "SERVD-NA-026-LG005",
           "name": "Keana"
         },
         {
-          "code": "NA-LG006",
+          "code": "SERVD-NA-026-LG006",
           "name": "Keffi"
         },
         {
-          "code": "NA-LG007",
+          "code": "SERVD-NA-026-LG007",
           "name": "Lafia"
         },
         {
-          "code": "NA-LG008",
+          "code": "SERVD-NA-026-LG008",
           "name": "Kokona"
         },
         {
-          "code": "NA-LG009",
+          "code": "SERVD-NA-026-LG009",
           "name": "Nasarawa Egon"
         },
         {
-          "code": "NA-LG010",
+          "code": "SERVD-NA-026-LG010",
           "name": "Nasarawa"
         },
         {
-          "code": "NA-LG011",
+          "code": "SERVD-NA-026-LG011",
           "name": "Obi"
         },
         {
-          "code": "NA-LG012",
+          "code": "SERVD-NA-026-LG012",
           "name": "Toto"
         },
         {
-          "code": "NA-LG013",
+          "code": "SERVD-NA-026-LG013",
           "name": "Wamba"
         }
       ]
     },
     {
-      "code": "NI",
+      "code": "SERVD-NI-027",
       "name": "Niger",
       "lgas": [
         {
-          "code": "NI-LG001",
+          "code": "SERVD-NI-027-LG001",
           "name": "Agaie"
         },
         {
-          "code": "NI-LG002",
+          "code": "SERVD-NI-027-LG002",
           "name": "Agwara"
         },
         {
-          "code": "NI-LG003",
+          "code": "SERVD-NI-027-LG003",
           "name": "Bida"
         },
         {
-          "code": "NI-LG004",
+          "code": "SERVD-NI-027-LG004",
           "name": "Borgu"
         },
         {
-          "code": "NI-LG005",
+          "code": "SERVD-NI-027-LG005",
           "name": "Bosso"
         },
         {
-          "code": "NI-LG006",
+          "code": "SERVD-NI-027-LG006",
           "name": "Chanchaga"
         },
         {
-          "code": "NI-LG007",
+          "code": "SERVD-NI-027-LG007",
           "name": "Edati"
         },
         {
-          "code": "NI-LG008",
+          "code": "SERVD-NI-027-LG008",
           "name": "Gbako"
         },
         {
-          "code": "NI-LG009",
+          "code": "SERVD-NI-027-LG009",
           "name": "Gurara"
         },
         {
-          "code": "NI-LG010",
+          "code": "SERVD-NI-027-LG010",
           "name": "Katcha"
         },
         {
-          "code": "NI-LG011",
+          "code": "SERVD-NI-027-LG011",
           "name": "Kontagora"
         },
         {
-          "code": "NI-LG012",
+          "code": "SERVD-NI-027-LG012",
           "name": "Lapai"
         },
         {
-          "code": "NI-LG013",
+          "code": "SERVD-NI-027-LG013",
           "name": "Lavun"
         },
         {
-          "code": "NI-LG014",
+          "code": "SERVD-NI-027-LG014",
           "name": "Mariga"
         },
         {
-          "code": "NI-LG015",
+          "code": "SERVD-NI-027-LG015",
           "name": "Magama"
         },
         {
-          "code": "NI-LG016",
+          "code": "SERVD-NI-027-LG016",
           "name": "Mokwa"
         },
         {
-          "code": "NI-LG017",
+          "code": "SERVD-NI-027-LG017",
           "name": "Mashegu"
         },
         {
-          "code": "NI-LG018",
+          "code": "SERVD-NI-027-LG018",
           "name": "Moya"
         },
         {
-          "code": "NI-LG019",
+          "code": "SERVD-NI-027-LG019",
           "name": "Paikoro"
         },
         {
-          "code": "NI-LG020",
+          "code": "SERVD-NI-027-LG020",
           "name": "Rafi"
         },
         {
-          "code": "NI-LG021",
+          "code": "SERVD-NI-027-LG021",
           "name": "Rijau"
         },
         {
-          "code": "NI-LG022",
+          "code": "SERVD-NI-027-LG022",
           "name": "Shiroro"
         },
         {
-          "code": "NI-LG023",
+          "code": "SERVD-NI-027-LG023",
           "name": "Suleja"
         },
         {
-          "code": "NI-LG024",
+          "code": "SERVD-NI-027-LG024",
           "name": "Tafa"
         },
         {
-          "code": "NI-LG025",
+          "code": "SERVD-NI-027-LG025",
           "name": "Wushishi"
         }
       ]
     },
     {
-      "code": "OG",
+      "code": "SERVD-OG-028",
       "name": "Ogun",
       "lgas": [
         {
-          "code": "OG-LG001",
+          "code": "SERVD-OG-028-LG001",
           "name": "Abeokuta North"
         },
         {
-          "code": "OG-LG002",
+          "code": "SERVD-OG-028-LG002",
           "name": "Abeokuta South"
         },
         {
-          "code": "OG-LG003",
+          "code": "SERVD-OG-028-LG003",
           "name": "Ado-Odo/Ota"
         },
         {
-          "code": "OG-LG004",
+          "code": "SERVD-OG-028-LG004",
           "name": "Egbado North"
         },
         {
-          "code": "OG-LG005",
+          "code": "SERVD-OG-028-LG005",
           "name": "Ewekoro"
         },
         {
-          "code": "OG-LG006",
+          "code": "SERVD-OG-028-LG006",
           "name": "Egbado South"
         },
         {
-          "code": "OG-LG007",
+          "code": "SERVD-OG-028-LG007",
           "name": "Ijebu North"
         },
         {
-          "code": "OG-LG008",
+          "code": "SERVD-OG-028-LG008",
           "name": "Ijebu East"
         },
         {
-          "code": "OG-LG009",
+          "code": "SERVD-OG-028-LG009",
           "name": "Ifo"
         },
         {
-          "code": "OG-LG010",
+          "code": "SERVD-OG-028-LG010",
           "name": "Ijebu Ode"
         },
         {
-          "code": "OG-LG011",
+          "code": "SERVD-OG-028-LG011",
           "name": "Ijebu North East"
         },
         {
-          "code": "OG-LG012",
+          "code": "SERVD-OG-028-LG012",
           "name": "Imeko Afon"
         },
         {
-          "code": "OG-LG013",
+          "code": "SERVD-OG-028-LG013",
           "name": "Ikenne"
         },
         {
-          "code": "OG-LG014",
+          "code": "SERVD-OG-028-LG014",
           "name": "Ipokia"
         },
         {
-          "code": "OG-LG015",
+          "code": "SERVD-OG-028-LG015",
           "name": "Odeda"
         },
         {
-          "code": "OG-LG016",
+          "code": "SERVD-OG-028-LG016",
           "name": "Obafemi Owode"
         },
         {
-          "code": "OG-LG017",
+          "code": "SERVD-OG-028-LG017",
           "name": "Odogbolu"
         },
         {
-          "code": "OG-LG018",
+          "code": "SERVD-OG-028-LG018",
           "name": "Remo North"
         },
         {
-          "code": "OG-LG019",
+          "code": "SERVD-OG-028-LG019",
           "name": "Ogun Waterside"
         },
         {
-          "code": "OG-LG020",
+          "code": "SERVD-OG-028-LG020",
           "name": "Shagamu"
         }
       ]
     },
     {
-      "code": "ON",
+      "code": "SERVD-ON-029",
       "name": "Ondo",
       "lgas": [
         {
-          "code": "ON-LG001",
+          "code": "SERVD-ON-029-LG001",
           "name": "Akoko North-East"
         },
         {
-          "code": "ON-LG002",
+          "code": "SERVD-ON-029-LG002",
           "name": "Akoko North-West"
         },
         {
-          "code": "ON-LG003",
+          "code": "SERVD-ON-029-LG003",
           "name": "Akoko South-West"
         },
         {
-          "code": "ON-LG004",
+          "code": "SERVD-ON-029-LG004",
           "name": "Akoko South-East"
         },
         {
-          "code": "ON-LG005",
+          "code": "SERVD-ON-029-LG005",
           "name": "Akure North"
         },
         {
-          "code": "ON-LG006",
+          "code": "SERVD-ON-029-LG006",
           "name": "Akure South"
         },
         {
-          "code": "ON-LG007",
+          "code": "SERVD-ON-029-LG007",
           "name": "Ese Odo"
         },
         {
-          "code": "ON-LG008",
+          "code": "SERVD-ON-029-LG008",
           "name": "Idanre"
         },
         {
-          "code": "ON-LG009",
+          "code": "SERVD-ON-029-LG009",
           "name": "Ifedore"
         },
         {
-          "code": "ON-LG010",
+          "code": "SERVD-ON-029-LG010",
           "name": "Ilaje"
         },
         {
-          "code": "ON-LG011",
+          "code": "SERVD-ON-029-LG011",
           "name": "Irele"
         },
         {
-          "code": "ON-LG012",
+          "code": "SERVD-ON-029-LG012",
           "name": "Ile Oluji/Okeigbo"
         },
         {
-          "code": "ON-LG013",
+          "code": "SERVD-ON-029-LG013",
           "name": "Odigbo"
         },
         {
-          "code": "ON-LG014",
+          "code": "SERVD-ON-029-LG014",
           "name": "Okitipupa"
         },
         {
-          "code": "ON-LG015",
+          "code": "SERVD-ON-029-LG015",
           "name": "Ondo West"
         },
         {
-          "code": "ON-LG016",
+          "code": "SERVD-ON-029-LG016",
           "name": "Ose"
         },
         {
-          "code": "ON-LG017",
+          "code": "SERVD-ON-029-LG017",
           "name": "Ondo East"
         },
         {
-          "code": "ON-LG018",
+          "code": "SERVD-ON-029-LG018",
           "name": "Owo"
         }
       ]
     },
     {
-      "code": "OS",
+      "code": "SERVD-OS-030",
       "name": "Osun",
       "lgas": [
         {
-          "code": "OS-LG001",
+          "code": "SERVD-OS-030-LG001",
           "name": "Aiyedire"
         },
         {
-          "code": "OS-LG002",
+          "code": "SERVD-OS-030-LG002",
           "name": "Atakunmosa West"
         },
         {
-          "code": "OS-LG003",
+          "code": "SERVD-OS-030-LG003",
           "name": "Atakunmosa East"
         },
         {
-          "code": "OS-LG004",
+          "code": "SERVD-OS-030-LG004",
           "name": "Aiyedaade"
         },
         {
-          "code": "OS-LG005",
+          "code": "SERVD-OS-030-LG005",
           "name": "Boluwaduro"
         },
         {
-          "code": "OS-LG006",
+          "code": "SERVD-OS-030-LG006",
           "name": "Boripe"
         },
         {
-          "code": "OS-LG007",
+          "code": "SERVD-OS-030-LG007",
           "name": "Ife East"
         },
         {
-          "code": "OS-LG008",
+          "code": "SERVD-OS-030-LG008",
           "name": "Ede South"
         },
         {
-          "code": "OS-LG009",
+          "code": "SERVD-OS-030-LG009",
           "name": "Ife North"
         },
         {
-          "code": "OS-LG010",
+          "code": "SERVD-OS-030-LG010",
           "name": "Ede North"
         },
         {
-          "code": "OS-LG011",
+          "code": "SERVD-OS-030-LG011",
           "name": "Ife South"
         },
         {
-          "code": "OS-LG012",
+          "code": "SERVD-OS-030-LG012",
           "name": "Ejigbo"
         },
         {
-          "code": "OS-LG013",
+          "code": "SERVD-OS-030-LG013",
           "name": "Ife Central"
         },
         {
-          "code": "OS-LG014",
+          "code": "SERVD-OS-030-LG014",
           "name": "Ifedayo"
         },
         {
-          "code": "OS-LG015",
+          "code": "SERVD-OS-030-LG015",
           "name": "Egbedore"
         },
         {
-          "code": "OS-LG016",
+          "code": "SERVD-OS-030-LG016",
           "name": "Ila"
         },
         {
-          "code": "OS-LG017",
+          "code": "SERVD-OS-030-LG017",
           "name": "Ifelodun"
         },
         {
-          "code": "OS-LG018",
+          "code": "SERVD-OS-030-LG018",
           "name": "Ilesa East"
         },
         {
-          "code": "OS-LG019",
+          "code": "SERVD-OS-030-LG019",
           "name": "Ilesa West"
         },
         {
-          "code": "OS-LG020",
+          "code": "SERVD-OS-030-LG020",
           "name": "Irepodun"
         },
         {
-          "code": "OS-LG021",
+          "code": "SERVD-OS-030-LG021",
           "name": "Irewole"
         },
         {
-          "code": "OS-LG022",
+          "code": "SERVD-OS-030-LG022",
           "name": "Isokan"
         },
         {
-          "code": "OS-LG023",
+          "code": "SERVD-OS-030-LG023",
           "name": "Iwo"
         },
         {
-          "code": "OS-LG024",
+          "code": "SERVD-OS-030-LG024",
           "name": "Obokun"
         },
         {
-          "code": "OS-LG025",
+          "code": "SERVD-OS-030-LG025",
           "name": "Odo Otin"
         },
         {
-          "code": "OS-LG026",
+          "code": "SERVD-OS-030-LG026",
           "name": "Ola Oluwa"
         },
         {
-          "code": "OS-LG027",
+          "code": "SERVD-OS-030-LG027",
           "name": "Olorunda"
         },
         {
-          "code": "OS-LG028",
+          "code": "SERVD-OS-030-LG028",
           "name": "Oriade"
         },
         {
-          "code": "OS-LG029",
+          "code": "SERVD-OS-030-LG029",
           "name": "Orolu"
         },
         {
-          "code": "OS-LG030",
+          "code": "SERVD-OS-030-LG030",
           "name": "Osogbo"
         }
       ]
     },
     {
-      "code": "OY",
+      "code": "SERVD-OY-031",
       "name": "Oyo",
       "lgas": [
         {
-          "code": "OY-LG001",
+          "code": "SERVD-OY-031-LG001",
           "name": "Afijio"
         },
         {
-          "code": "OY-LG002",
+          "code": "SERVD-OY-031-LG002",
           "name": "Akinyele"
         },
         {
-          "code": "OY-LG003",
+          "code": "SERVD-OY-031-LG003",
           "name": "Atiba"
         },
         {
-          "code": "OY-LG004",
+          "code": "SERVD-OY-031-LG004",
           "name": "Atisbo"
         },
         {
-          "code": "OY-LG005",
+          "code": "SERVD-OY-031-LG005",
           "name": "Egbeda"
         },
         {
-          "code": "OY-LG006",
+          "code": "SERVD-OY-031-LG006",
           "name": "Ibadan North"
         },
         {
-          "code": "OY-LG007",
+          "code": "SERVD-OY-031-LG007",
           "name": "Ibadan North-East"
         },
         {
-          "code": "OY-LG008",
+          "code": "SERVD-OY-031-LG008",
           "name": "Ibadan North-West"
         },
         {
-          "code": "OY-LG009",
+          "code": "SERVD-OY-031-LG009",
           "name": "Ibadan South-East"
         },
         {
-          "code": "OY-LG010",
+          "code": "SERVD-OY-031-LG010",
           "name": "Ibarapa Central"
         },
         {
-          "code": "OY-LG011",
+          "code": "SERVD-OY-031-LG011",
           "name": "Ibadan South-West"
         },
         {
-          "code": "OY-LG012",
+          "code": "SERVD-OY-031-LG012",
           "name": "Ibarapa East"
         },
         {
-          "code": "OY-LG013",
+          "code": "SERVD-OY-031-LG013",
           "name": "Ido"
         },
         {
-          "code": "OY-LG014",
+          "code": "SERVD-OY-031-LG014",
           "name": "Ibarapa North"
         },
         {
-          "code": "OY-LG015",
+          "code": "SERVD-OY-031-LG015",
           "name": "Irepo"
         },
         {
-          "code": "OY-LG016",
+          "code": "SERVD-OY-031-LG016",
           "name": "Iseyin"
         },
         {
-          "code": "OY-LG017",
+          "code": "SERVD-OY-031-LG017",
           "name": "Itesiwaju"
         },
         {
-          "code": "OY-LG018",
+          "code": "SERVD-OY-031-LG018",
           "name": "Iwajowa"
         },
         {
-          "code": "OY-LG019",
+          "code": "SERVD-OY-031-LG019",
           "name": "Kajola"
         },
         {
-          "code": "OY-LG020",
+          "code": "SERVD-OY-031-LG020",
           "name": "Lagelu"
         },
         {
-          "code": "OY-LG021",
+          "code": "SERVD-OY-031-LG021",
           "name": "Ogbomosho North"
         },
         {
-          "code": "OY-LG022",
+          "code": "SERVD-OY-031-LG022",
           "name": "Ogbomosho South"
         },
         {
-          "code": "OY-LG023",
+          "code": "SERVD-OY-031-LG023",
           "name": "Ogo Oluwa"
         },
         {
-          "code": "OY-LG024",
+          "code": "SERVD-OY-031-LG024",
           "name": "Olorunsogo"
         },
         {
-          "code": "OY-LG025",
+          "code": "SERVD-OY-031-LG025",
           "name": "Oluyole"
         },
         {
-          "code": "OY-LG026",
+          "code": "SERVD-OY-031-LG026",
           "name": "Ona Ara"
         },
         {
-          "code": "OY-LG027",
+          "code": "SERVD-OY-031-LG027",
           "name": "Orelope"
         },
         {
-          "code": "OY-LG028",
+          "code": "SERVD-OY-031-LG028",
           "name": "Ori Ire"
         },
         {
-          "code": "OY-LG029",
+          "code": "SERVD-OY-031-LG029",
           "name": "Oyo"
         },
         {
-          "code": "OY-LG030",
+          "code": "SERVD-OY-031-LG030",
           "name": "Oyo East"
         },
         {
-          "code": "OY-LG031",
+          "code": "SERVD-OY-031-LG031",
           "name": "Saki East"
         },
         {
-          "code": "OY-LG032",
+          "code": "SERVD-OY-031-LG032",
           "name": "Saki West"
         },
         {
-          "code": "OY-LG033",
+          "code": "SERVD-OY-031-LG033",
           "name": "Surulere Oyo State"
         }
       ]
     },
     {
-      "code": "PL",
+      "code": "SERVD-PL-032",
       "name": "Plateau",
       "lgas": [
         {
-          "code": "PL-LG001",
+          "code": "SERVD-PL-032-LG001",
           "name": "Bokkos"
         },
         {
-          "code": "PL-LG002",
+          "code": "SERVD-PL-032-LG002",
           "name": "Barkin Ladi"
         },
         {
-          "code": "PL-LG003",
+          "code": "SERVD-PL-032-LG003",
           "name": "Bassa"
         },
         {
-          "code": "PL-LG004",
+          "code": "SERVD-PL-032-LG004",
           "name": "Jos East"
         },
         {
-          "code": "PL-LG005",
+          "code": "SERVD-PL-032-LG005",
           "name": "Jos North"
         },
         {
-          "code": "PL-LG006",
+          "code": "SERVD-PL-032-LG006",
           "name": "Jos South"
         },
         {
-          "code": "PL-LG007",
+          "code": "SERVD-PL-032-LG007",
           "name": "Kanam"
         },
         {
-          "code": "PL-LG008",
+          "code": "SERVD-PL-032-LG008",
           "name": "Kanke"
         },
         {
-          "code": "PL-LG009",
+          "code": "SERVD-PL-032-LG009",
           "name": "Langtang South"
         },
         {
-          "code": "PL-LG010",
+          "code": "SERVD-PL-032-LG010",
           "name": "Langtang North"
         },
         {
-          "code": "PL-LG011",
+          "code": "SERVD-PL-032-LG011",
           "name": "Mangu"
         },
         {
-          "code": "PL-LG012",
+          "code": "SERVD-PL-032-LG012",
           "name": "Mikang"
         },
         {
-          "code": "PL-LG013",
+          "code": "SERVD-PL-032-LG013",
           "name": "Pankshin"
         },
         {
-          "code": "PL-LG014",
+          "code": "SERVD-PL-032-LG014",
           "name": "Qua'an Pan"
         },
         {
-          "code": "PL-LG015",
+          "code": "SERVD-PL-032-LG015",
           "name": "Riyom"
         },
         {
-          "code": "PL-LG016",
+          "code": "SERVD-PL-032-LG016",
           "name": "Shendam"
         },
         {
-          "code": "PL-LG017",
+          "code": "SERVD-PL-032-LG017",
           "name": "Wase"
         }
       ]
     },
     {
-      "code": "RI",
+      "code": "SERVD-RI-033",
       "name": "Rivers",
       "lgas": [
         {
-          "code": "RI-LG001",
+          "code": "SERVD-RI-033-LG001",
           "name": "Abua/Odual"
         },
         {
-          "code": "RI-LG002",
+          "code": "SERVD-RI-033-LG002",
           "name": "Ahoada East"
         },
         {
-          "code": "RI-LG003",
+          "code": "SERVD-RI-033-LG003",
           "name": "Ahoada West"
         },
         {
-          "code": "RI-LG004",
+          "code": "SERVD-RI-033-LG004",
           "name": "Andoni"
         },
         {
-          "code": "RI-LG005",
+          "code": "SERVD-RI-033-LG005",
           "name": "Akuku-Toru"
         },
         {
-          "code": "RI-LG006",
+          "code": "SERVD-RI-033-LG006",
           "name": "Asari-Toru"
         },
         {
-          "code": "RI-LG007",
+          "code": "SERVD-RI-033-LG007",
           "name": "Bonny"
         },
         {
-          "code": "RI-LG008",
+          "code": "SERVD-RI-033-LG008",
           "name": "Degema"
         },
         {
-          "code": "RI-LG009",
+          "code": "SERVD-RI-033-LG009",
           "name": "Emuoha"
         },
         {
-          "code": "RI-LG010",
+          "code": "SERVD-RI-033-LG010",
           "name": "Eleme"
         },
         {
-          "code": "RI-LG011",
+          "code": "SERVD-RI-033-LG011",
           "name": "Ikwerre"
         },
         {
-          "code": "RI-LG012",
+          "code": "SERVD-RI-033-LG012",
           "name": "Etche"
         },
         {
-          "code": "RI-LG013",
+          "code": "SERVD-RI-033-LG013",
           "name": "Gokana"
         },
         {
-          "code": "RI-LG014",
+          "code": "SERVD-RI-033-LG014",
           "name": "Khana"
         },
         {
-          "code": "RI-LG015",
+          "code": "SERVD-RI-033-LG015",
           "name": "Obio/Akpor"
         },
         {
-          "code": "RI-LG016",
+          "code": "SERVD-RI-033-LG016",
           "name": "Ogba/Egbema/Ndoni"
         },
         {
-          "code": "RI-LG017",
+          "code": "SERVD-RI-033-LG017",
           "name": "Ogu/Bolo"
         },
         {
-          "code": "RI-LG018",
+          "code": "SERVD-RI-033-LG018",
           "name": "Okrika"
         },
         {
-          "code": "RI-LG019",
+          "code": "SERVD-RI-033-LG019",
           "name": "Omuma"
         },
         {
-          "code": "RI-LG020",
+          "code": "SERVD-RI-033-LG020",
           "name": "Opobo/Nkoro"
         },
         {
-          "code": "RI-LG021",
+          "code": "SERVD-RI-033-LG021",
           "name": "Oyigbo"
         },
         {
-          "code": "RI-LG022",
+          "code": "SERVD-RI-033-LG022",
           "name": "Port Harcourt"
         },
         {
-          "code": "RI-LG023",
+          "code": "SERVD-RI-033-LG023",
           "name": "Tai"
         }
       ]
     },
     {
-      "code": "SO",
+      "code": "SERVD-SO-034",
       "name": "Sokoto",
       "lgas": [
         {
-          "code": "SO-LG001",
+          "code": "SERVD-SO-034-LG001",
           "name": "Gudu"
         },
         {
-          "code": "SO-LG002",
+          "code": "SERVD-SO-034-LG002",
           "name": "Gwadabawa"
         },
         {
-          "code": "SO-LG003",
+          "code": "SERVD-SO-034-LG003",
           "name": "Illela"
         },
         {
-          "code": "SO-LG004",
+          "code": "SERVD-SO-034-LG004",
           "name": "Isa"
         },
         {
-          "code": "SO-LG005",
+          "code": "SERVD-SO-034-LG005",
           "name": "Kebbe"
         },
         {
-          "code": "SO-LG006",
+          "code": "SERVD-SO-034-LG006",
           "name": "Kware"
         },
         {
-          "code": "SO-LG007",
+          "code": "SERVD-SO-034-LG007",
           "name": "Rabah"
         },
         {
-          "code": "SO-LG008",
+          "code": "SERVD-SO-034-LG008",
           "name": "Sabon Birni"
         },
         {
-          "code": "SO-LG009",
+          "code": "SERVD-SO-034-LG009",
           "name": "Shagari"
         },
         {
-          "code": "SO-LG010",
+          "code": "SERVD-SO-034-LG010",
           "name": "Silame"
         },
         {
-          "code": "SO-LG011",
+          "code": "SERVD-SO-034-LG011",
           "name": "Sokoto North"
         },
         {
-          "code": "SO-LG012",
+          "code": "SERVD-SO-034-LG012",
           "name": "Sokoto South"
         },
         {
-          "code": "SO-LG013",
+          "code": "SERVD-SO-034-LG013",
           "name": "Tambuwal"
         },
         {
-          "code": "SO-LG014",
+          "code": "SERVD-SO-034-LG014",
           "name": "Tangaza"
         },
         {
-          "code": "SO-LG015",
+          "code": "SERVD-SO-034-LG015",
           "name": "Tureta"
         },
         {
-          "code": "SO-LG016",
+          "code": "SERVD-SO-034-LG016",
           "name": "Wamako"
         },
         {
-          "code": "SO-LG017",
+          "code": "SERVD-SO-034-LG017",
           "name": "Wurno"
         },
         {
-          "code": "SO-LG018",
+          "code": "SERVD-SO-034-LG018",
           "name": "Yabo"
         },
         {
-          "code": "SO-LG019",
+          "code": "SERVD-SO-034-LG019",
           "name": "Binji"
         },
         {
-          "code": "SO-LG020",
+          "code": "SERVD-SO-034-LG020",
           "name": "Bodinga"
         },
         {
-          "code": "SO-LG021",
+          "code": "SERVD-SO-034-LG021",
           "name": "Dange Shuni"
         },
         {
-          "code": "SO-LG022",
+          "code": "SERVD-SO-034-LG022",
           "name": "Goronyo"
         },
         {
-          "code": "SO-LG023",
+          "code": "SERVD-SO-034-LG023",
           "name": "Gada"
         }
       ]
     },
     {
-      "code": "TA",
+      "code": "SERVD-TA-035",
       "name": "Taraba",
       "lgas": [
         {
-          "code": "TA-LG001",
+          "code": "SERVD-TA-035-LG001",
           "name": "Ardo Kola"
         },
         {
-          "code": "TA-LG002",
+          "code": "SERVD-TA-035-LG002",
           "name": "Bali"
         },
         {
-          "code": "TA-LG003",
+          "code": "SERVD-TA-035-LG003",
           "name": "Donga"
         },
         {
-          "code": "TA-LG004",
+          "code": "SERVD-TA-035-LG004",
           "name": "Gashaka"
         },
         {
-          "code": "TA-LG005",
+          "code": "SERVD-TA-035-LG005",
           "name": "Gassol"
         },
         {
-          "code": "TA-LG006",
+          "code": "SERVD-TA-035-LG006",
           "name": "Ibi"
         },
         {
-          "code": "TA-LG007",
+          "code": "SERVD-TA-035-LG007",
           "name": "Jalingo"
         },
         {
-          "code": "TA-LG008",
+          "code": "SERVD-TA-035-LG008",
           "name": "Karim Lamido"
         },
         {
-          "code": "TA-LG009",
+          "code": "SERVD-TA-035-LG009",
           "name": "Kumi"
         },
         {
-          "code": "TA-LG010",
+          "code": "SERVD-TA-035-LG010",
           "name": "Lau"
         },
         {
-          "code": "TA-LG011",
+          "code": "SERVD-TA-035-LG011",
           "name": "Sardauna"
         },
         {
-          "code": "TA-LG012",
+          "code": "SERVD-TA-035-LG012",
           "name": "Takum"
         },
         {
-          "code": "TA-LG013",
+          "code": "SERVD-TA-035-LG013",
           "name": "Ussa"
         },
         {
-          "code": "TA-LG014",
+          "code": "SERVD-TA-035-LG014",
           "name": "Wukari"
         },
         {
-          "code": "TA-LG015",
+          "code": "SERVD-TA-035-LG015",
           "name": "Yorro"
         },
         {
-          "code": "TA-LG016",
+          "code": "SERVD-TA-035-LG016",
           "name": "Zing"
         }
       ]
     },
     {
-      "code": "YO",
+      "code": "SERVD-YO-036",
       "name": "Yobe",
       "lgas": [
         {
-          "code": "YO-LG001",
+          "code": "SERVD-YO-036-LG001",
           "name": "Bade"
         },
         {
-          "code": "YO-LG002",
+          "code": "SERVD-YO-036-LG002",
           "name": "Bursari"
         },
         {
-          "code": "YO-LG003",
+          "code": "SERVD-YO-036-LG003",
           "name": "Damaturu"
         },
         {
-          "code": "YO-LG004",
+          "code": "SERVD-YO-036-LG004",
           "name": "Fika"
         },
         {
-          "code": "YO-LG005",
+          "code": "SERVD-YO-036-LG005",
           "name": "Fune"
         },
         {
-          "code": "YO-LG006",
+          "code": "SERVD-YO-036-LG006",
           "name": "Geidam"
         },
         {
-          "code": "YO-LG007",
+          "code": "SERVD-YO-036-LG007",
           "name": "Gujba"
         },
         {
-          "code": "YO-LG008",
+          "code": "SERVD-YO-036-LG008",
           "name": "Gulani"
         },
         {
-          "code": "YO-LG009",
+          "code": "SERVD-YO-036-LG009",
           "name": "Jakusko"
         },
         {
-          "code": "YO-LG010",
+          "code": "SERVD-YO-036-LG010",
           "name": "Karasuwa"
         },
         {
-          "code": "YO-LG011",
+          "code": "SERVD-YO-036-LG011",
           "name": "Machina"
         },
         {
-          "code": "YO-LG012",
+          "code": "SERVD-YO-036-LG012",
           "name": "Nangere"
         },
         {
-          "code": "YO-LG013",
+          "code": "SERVD-YO-036-LG013",
           "name": "Nguru"
         },
         {
-          "code": "YO-LG014",
+          "code": "SERVD-YO-036-LG014",
           "name": "Potiskum"
         },
         {
-          "code": "YO-LG015",
+          "code": "SERVD-YO-036-LG015",
           "name": "Tarmuwa"
         },
         {
-          "code": "YO-LG016",
+          "code": "SERVD-YO-036-LG016",
           "name": "Yunusari"
         },
         {
-          "code": "YO-LG017",
+          "code": "SERVD-YO-036-LG017",
           "name": "Yusufari"
         }
       ]
     },
     {
-      "code": "ZA",
+      "code": "SERVD-ZA-037",
       "name": "Zamfara",
       "lgas": [
         {
-          "code": "ZA-LG001",
+          "code": "SERVD-ZA-037-LG001",
           "name": "Anka"
         },
         {
-          "code": "ZA-LG002",
+          "code": "SERVD-ZA-037-LG002",
           "name": "Birnin Magaji/Kiyaw"
         },
         {
-          "code": "ZA-LG003",
+          "code": "SERVD-ZA-037-LG003",
           "name": "Bakura"
         },
         {
-          "code": "ZA-LG004",
+          "code": "SERVD-ZA-037-LG004",
           "name": "Bukkuyum"
         },
         {
-          "code": "ZA-LG005",
+          "code": "SERVD-ZA-037-LG005",
           "name": "Bungudu"
         },
         {
-          "code": "ZA-LG006",
+          "code": "SERVD-ZA-037-LG006",
           "name": "Gummi"
         },
         {
-          "code": "ZA-LG007",
+          "code": "SERVD-ZA-037-LG007",
           "name": "Gusau"
         },
         {
-          "code": "ZA-LG008",
+          "code": "SERVD-ZA-037-LG008",
           "name": "Kaura Namoda"
         },
         {
-          "code": "ZA-LG009",
+          "code": "SERVD-ZA-037-LG009",
           "name": "Maradun"
         },
         {
-          "code": "ZA-LG010",
+          "code": "SERVD-ZA-037-LG010",
           "name": "Shinkafi"
         },
         {
-          "code": "ZA-LG011",
+          "code": "SERVD-ZA-037-LG011",
           "name": "Maru"
         },
         {
-          "code": "ZA-LG012",
+          "code": "SERVD-ZA-037-LG012",
           "name": "Talata Mafara"
         },
         {
-          "code": "ZA-LG013",
+          "code": "SERVD-ZA-037-LG013",
           "name": "Tsafe"
         },
         {
-          "code": "ZA-LG014",
+          "code": "SERVD-ZA-037-LG014",
           "name": "Zurmi"
         }
       ]
