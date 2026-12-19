@@ -14,6 +14,17 @@ import { formatMoney } from "@shared/utils/money";
  * the real app surface (order tracking) picks up the result from the order/payment state once the
  * webhook has actually been processed, by polling, same as it would for a real provider.
  */
+/**
+ * @figma-screen Guest · Mock checkout (dev payment harness)
+ * @figma-node   —
+ * @figma-url    —
+ * @figma-status no-design
+ * @figma-verified 2026-12-18
+ * @route /mock-checkout
+ * @figma-note Dev-only stand-in for a real provider's hosted checkout (backend-integration.md §6.2);
+ *   reached only when a payment's hostedUrl is the mock placeholder. Not a product screen — no Figma
+ *   node exists. Gap: code-without-design (test harness).
+ */
 export function MockCheckoutScreen() {
   const navigate = useNavigate();
   const [params] = useSearchParams();

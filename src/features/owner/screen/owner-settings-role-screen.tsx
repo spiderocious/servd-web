@@ -24,6 +24,16 @@ const card =
  * Shows who has the role and what it allows at a glance, with the two
  * follow-up actions (Update staff, Edit role) up top.
  */
+/**
+ * @figma-screen Owner · Settings · Role detail
+ * @figma-node   2220:17031
+ * @figma-url    https://www.figma.com/design/dsroCp3uKgv0ksHAbiB2en/Servd?node-id=2220-17031
+ * @figma-verified 2026-12-18
+ * @route /owner/settings/roles/:roleId
+ * @figma-note A single role's detail/permission view. Figma example is "Roles · Waiter" (2220:17031);
+ *   related states in section "Servd · Role creation" (2222:17163) e.g. view-only 2224:18965, owner
+ *   locked 2224:19253, delete-with-people 2223:18346. Wired to real /owner/roles (NOTE-42).
+ */
 export function OwnerSettingsRoleScreen() {
   const { roleId } = useParams();
   const navigate = useNavigate();

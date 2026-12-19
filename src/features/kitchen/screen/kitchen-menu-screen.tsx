@@ -142,6 +142,18 @@ function DishRow({
   )
 }
 
+/**
+ * @figma-screen Kitchen · Menu
+ * @figma-node   2231:1043
+ * @figma-url    https://www.figma.com/design/dsroCp3uKgv0ksHAbiB2en/Servd?node-id=2231-1043
+ * @figma-mobile 2233:1726
+ * @figma-verified 2026-12-18
+ * @route /kitchen/menu
+ * @figma-note Dish availability list with category rail + Sizes & options + sold-out/off-menu
+ *   filters. Sub-states (each its own frame): take-off-menu sheet 2233:1047 / mobile 2233:1898;
+ *   sizes & options 2233:1273 / mobile 2254:1931; marked sold out 2233:1516 / mobile 2254:2175.
+ *   Kitchen app still on mock (NOTE-25).
+ */
 export function KitchenMenuScreen() {
   const { user } = useAuth()
   const { toast } = useToast()

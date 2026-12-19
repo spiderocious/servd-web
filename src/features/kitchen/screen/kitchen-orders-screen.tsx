@@ -13,6 +13,18 @@ const TABS: TabDef[] = [
   { id: 'ready', label: 'Ready' },
 ]
 
+/**
+ * @figma-screen Kitchen · Orders (tabbed ticket list)
+ * @figma-node   2115:683
+ * @figma-url    https://www.figma.com/design/dsroCp3uKgv0ksHAbiB2en/Servd?node-id=2115-683
+ * @figma-mobile 2115:683
+ * @figma-verified 2026-12-18
+ * @route /kitchen/orders
+ * @figma-note Figma's kitchen "Orders" is the Kanban board (2107:394 tablet / 2115:683 mobile). This
+ *   code screen is a mobile-style Incoming/Preparing/Ready TABBED ticket list rather than the
+ *   side-by-side board — mapped to the mobile orders frame (2115:683) as its nearest design origin.
+ *   The tabbed layout is a code variant; no separate tabbed-list Figma frame exists. Kitchen on mock (NOTE-25).
+ */
 export function KitchenOrdersScreen() {
   const [activeTab, setActiveTab] = useState<KitchenStatus>('new')
   const [orders, setOrders] = useState(ordersMock.orders)

@@ -183,6 +183,17 @@ function StartFromSelect({
 
 /* ── Screen ──────────────────────────────────────────────── */
 
+/**
+ * @figma-screen Owner · Settings · Role editor (new / edit role)
+ * @figma-node   2222:17164
+ * @figma-url    https://www.figma.com/design/dsroCp3uKgv0ksHAbiB2en/Servd?node-id=2222-17164
+ * @figma-verified 2026-12-18
+ * @route /owner/settings/roles/new  and  /owner/settings/roles/:roleId/edit
+ * @figma-note The create/edit-role flow. Figma section "Servd · Role creation" (2222:17163): blank
+ *   2222:17164, start-from-open 2222:17471, errors 2222:17814, dependencies 2222:18130,
+ *   full-access-confirm 2223:17762, discard-changes 2223:17967, custom-role-limit 2224:18732. Wired
+ *   to real /owner/roles (NOTE-42; stale-useState + canManage bugs fixed there).
+ */
 export function OwnerSettingsRoleEditorScreen() {
   const { roleId } = useParams();
   const [params] = useSearchParams();

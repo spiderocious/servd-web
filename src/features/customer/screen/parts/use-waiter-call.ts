@@ -28,6 +28,7 @@ export type WaiterCall = {
   sentAt: Date | null
   estimateSeconds: number
   elapsedSeconds: number
+  error: string | null
 }
 
 const IDLE: WaiterCall = {
@@ -38,6 +39,7 @@ const IDLE: WaiterCall = {
   sentAt: null,
   estimateSeconds: 0,
   elapsedSeconds: 0,
+  error: null,
 }
 
 function phaseFor(view: CallGuestView): WaiterPhase {
@@ -95,7 +97,9 @@ export function useWaiterCall(tableToken: string | undefined) {
           }, 1000)
         })
         .catch(() => {
-          setCall(IDLE)
+          // Keep the call form open with a visible error instead of silently reverting to idle —
+          // see product-gap.md #12. The guest knows the request didn't go through and can retry.
+          setCall({ ...IDLE, error: "Couldn't send your request. Please try again." })
         })
     },
     [tableToken, stop, poll],

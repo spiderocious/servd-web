@@ -74,6 +74,8 @@ const EMAILS: {
   { key: "news", title: "Product news from Servd" },
 ];
 
+// @figma-node 208:57348 — Owner · Settings · Preferences (tab on /owner/settings/preferences). Email-
+//   notification toggles save but drive no real emails yet (NOTE-21).
 export function PreferencesTab() {
   const { toast } = useToast();
   const { theme, toggleTheme } = useTheme();

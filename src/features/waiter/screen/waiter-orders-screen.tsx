@@ -138,6 +138,17 @@ function OrderList({
   );
 }
 
+/**
+ * @figma-screen Waiter · Orders
+ * @figma-node   2106:257
+ * @figma-url    https://www.figma.com/design/dsroCp3uKgv0ksHAbiB2en/Servd?node-id=2106-257
+ * @figma-mobile 2106:257
+ * @figma-tablet 2116:1097
+ * @figma-verified 2026-12-18
+ * @route /waiter/orders
+ * @figma-note Waiter orders list. Figma page "Waiter & Kitchen" → "Waiter app · All flows"
+ *   (2245:1553). Waiter app still on mock (NOTE-25).
+ */
 export function WaiterOrdersScreen() {
   const { user } = useAuth();
   const { toast } = useToast();

@@ -59,6 +59,15 @@ const HINTS: Record<string, string> = {
 const newPasscode = () => String(Math.floor(1000 + Math.random() * 9000));
 
 /** Staff · Invite (Figma 208:61276). Full-screen, outside the dashboard shell. */
+/**
+ * @figma-screen Owner · Settings · Invite staff
+ * @figma-node   208:61276
+ * @figma-url    https://www.figma.com/design/dsroCp3uKgv0ksHAbiB2en/Servd?node-id=208-61276
+ * @figma-verified 2026-12-18
+ * @route /owner/settings/staff/invite
+ * @figma-note Invite-staff form. Role-dropdown-open sub-frame 2214:18716. Wired to real /owner/staff
+ *   (NOTE-42); duplicate-email rejected server-side.
+ */
 export function OwnerSettingsInviteScreen() {
   const navigate = useNavigate();
   const { toast } = useToast();

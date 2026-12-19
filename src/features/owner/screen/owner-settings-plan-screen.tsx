@@ -39,6 +39,15 @@ function limitLabel(n: number | undefined, unit: string) {
 }
 
 /** Billing · Change plan (Figma 208:59918). Full-screen, outside the dashboard shell. */
+/**
+ * @figma-screen Owner · Settings · Billing · Change plan
+ * @figma-node   208:59918
+ * @figma-url    https://www.figma.com/design/dsroCp3uKgv0ksHAbiB2en/Servd?node-id=208-59918
+ * @figma-verified 2026-12-18
+ * @route /owner/settings/billing/plan
+ * @figma-note Change-subscription-plan screen (the Billing tab's "Change plan" action). Cancel-plan
+ *   sibling frame is 208:60184. Plan prices now Money objects (NOTE-41 / FLAG-08).
+ */
 export function OwnerSettingsPlanScreen() {
   const navigate = useNavigate();
   const { toast } = useToast();

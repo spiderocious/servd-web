@@ -437,6 +437,19 @@ function ShiftEnded({ at, onLogout, onStay, stats }: Readonly<{ at: number; onLo
   );
 }
 
+/**
+ * @figma-screen Waiter · Me · Profile & shift
+ * @figma-node   2239:1324
+ * @figma-url    https://www.figma.com/design/dsroCp3uKgv0ksHAbiB2en/Servd?node-id=2239-1324
+ * @figma-mobile 2239:1324
+ * @figma-web    2248:1673
+ * @figma-verified 2026-12-18
+ * @route /waiter/me
+ * @figma-note Profile, taking-calls/on-break toggle, shift stats, areas, end-shift. State frames
+ *   (mobile / web): start a break 2239:1582 / 2248:1855; break blocked (active call) 2239:1827 /
+ *   2248:2065; on break 2239:2074 / 2248:2247; end-shift blocked 2239:2289 / 2248:2421; shift ended
+ *   2239:2540 / 2248:2637. (Session-expired PIN 2239:2754 belongs to waiter-login-screen.) On mock (NOTE-25).
+ */
 export function WaiterMeScreen() {
   const { user } = useAuth();
   const { toast } = useToast();

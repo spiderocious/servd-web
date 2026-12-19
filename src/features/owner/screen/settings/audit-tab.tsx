@@ -185,6 +185,8 @@ const COLS =
 const PEOPLE = [...new Set(EVENTS.map((e) => e.person))];
 const ACTIONS = [...new Set(EVENTS.map((e) => e.action))].sort();
 
+// @figma-node 208:62141 — Owner · Settings · Audit log (tab on /owner/settings/audit-log). Blocked: the
+//   only /admin/audit route is the internal Servd-admin tool's, not the owner app's (NOTE-22) — on mock.
 export function AuditLogTab() {
   const { toast } = useToast();
   const [query, setQuery] = useState("");

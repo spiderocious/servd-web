@@ -172,6 +172,16 @@ function AddAccountModal({
   );
 }
 
+/**
+ * @figma-screen Owner · Finance · Payout accounts
+ * @figma-node   —
+ * @figma-url    —
+ * @figma-status no-design
+ * @figma-verified 2026-12-18
+ * @route /owner/payouts/accounts
+ * @figma-note NET-NEW screen with no Figma node — built beyond the design in sprint 004 Stage D
+ *   (NOTE-16). Add/verify/default bank accounts for payouts. Gap: code-without-design.
+ */
 export function OwnerPayoutAccountsScreen() {
   const { toast } = useToast();
   const [accounts, setAccounts] = useState<PayoutAccount[]>([]);

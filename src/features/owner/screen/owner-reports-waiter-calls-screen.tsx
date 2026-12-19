@@ -343,6 +343,17 @@ function RequestDrawer({ request, onClose }: Readonly<{ request: Request | null;
   );
 }
 
+/**
+ * @figma-screen Owner · Reports · Waiter calls
+ * @figma-node   2110:489
+ * @figma-url    https://www.figma.com/design/dsroCp3uKgv0ksHAbiB2en/Servd?node-id=2110-489
+ * @figma-verified 2026-12-18
+ * @route /owner/reports/waiter-calls
+ * @figma-note Lives on Figma page "Waiter & Kitchen" → section "Owner · Waiter calls (Desktop)"
+ *   (2110:488), NOT the Business-owner page. Request-detail sub-frame 2111:588. Real stat tiles +
+ *   by-waiter/by-reason breakdown wired (NOTE-36); the individual request list has no endpoint and
+ *   stays mock with a disclosure (FLAG-21).
+ */
 export function OwnerReportsWaiterCallsScreen() {
   const { toast } = useToast();
   const [selectedId, setSelectedId] = useState<string | null>(null);

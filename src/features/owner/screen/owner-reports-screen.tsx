@@ -47,6 +47,18 @@ const ITEM_COLUMNS: Column<ItemSales>[] = [
   { key: "gross", header: "Gross sales", width: "w-[140px]", align: "right", render: (r) => formatMoney(r.gross) },
 ];
 
+/**
+ * @figma-screen Owner · Reports · Summary
+ * @figma-node   206:52279
+ * @figma-url    https://www.figma.com/design/dsroCp3uKgv0ksHAbiB2en/Servd?node-id=206-52279
+ * @figma-mobile 2082:10447
+ * @figma-tablet 2082:10798
+ * @figma-verified 2026-12-18
+ * @route /owner/reports
+ * @figma-note Reports summary with range picker. Wired to real /owner/reports/summary (+/compare,
+ *   /sales/items) (NOTE-23/36). The bespoke 12-month GrossSalesChart was dropped for an honest
+ *   sales-by-day table (NOTE-23). Figma section "Reports" (206:52278).
+ */
 export function OwnerReportsScreen() {
   const { toast } = useToast();
   const [range, setRange] = useState<ReportRange>("7d");

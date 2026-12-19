@@ -62,6 +62,17 @@ function Section({ title, children }: Readonly<{ title: string; children: ReactN
   )
 }
 
+/**
+ * @figma-screen Design system preview (component + token showcase)
+ * @figma-node   2144:601
+ * @figma-url    https://www.figma.com/design/dsroCp3uKgv0ksHAbiB2en/Servd?node-id=2144-601
+ * @figma-status showcase
+ * @figma-verified 2026-12-18
+ * @route /design-system
+ * @figma-note Not a product screen — an internal showcase of every primitive/component. Its design
+ *   origin is the Figma "Handoff" page: "03 · Components" (2144:601) and "02 · Tokens" (2144:2), not a
+ *   single product frame. Listed as a showcase (not a gap) in screen-map.md.
+ */
 export function DesignSystemScreen() {
   const [otpValue, setOtpValue] = useState('')
   const [checked, setChecked] = useState(false)

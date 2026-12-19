@@ -25,7 +25,6 @@ export const ROUTES = {
     CHECKOUT: route("checkout", ONBOARDING_BASE),
     LOGIN: route("login", ONBOARDING_BASE),
     ENTER_CODE: route("enter-code", ONBOARDING_BASE),
-    ROLE_SELECTION: route("role", ONBOARDING_BASE),
   },
 
   OWNER: {
@@ -33,9 +32,6 @@ export const ROUTES = {
     DASHBOARD: route("dashboard", OWNER_BASE),
     ORDERS: route("orders", OWNER_BASE),
     MENU: route("menu", OWNER_BASE),
-    MENU_CATEGORIES: route("menu/categories", OWNER_BASE),
-    MENU_ADDONS: route("menu/add-ons", OWNER_BASE),
-    MENU_ITEM: route("menu/:itemId", OWNER_BASE),
     MENU_ADD: route("menu/add", OWNER_BASE),
     MENU_ADD_MANUAL: route("menu/add/manual", OWNER_BASE),
     MENU_AI_SNAP: route("menu/ai-snap", OWNER_BASE),
@@ -46,7 +42,6 @@ export const ROUTES = {
     MENU_GROUP_CATEGORIES: route("menu/:groupId/categories", OWNER_BASE),
     MENU_GROUP_ADDONS: route("menu/:groupId/add-ons", OWNER_BASE),
     TABLES: route("tables", OWNER_BASE),
-    WAITER_CALLS: route("waiter-calls", OWNER_BASE),
     REPORTS: route("reports", OWNER_BASE),
     REPORTS_SALES: route("reports/sales", OWNER_BASE),
     REPORTS_ORDERS: route("reports/orders", OWNER_BASE),
@@ -65,9 +60,6 @@ export const ROUTES = {
     SETTINGS_ROLE_EDIT: route("settings/roles/:roleId/edit", OWNER_BASE),
     SETTINGS_STAFF_INVITE: route("settings/staff/invite", OWNER_BASE),
     SETTINGS_BILLING_PLAN: route("settings/billing/plan", OWNER_BASE),
-    BILLING: route("billing", OWNER_BASE),
-    STAFF: route("staff", OWNER_BASE),
-    BRANCHES: route("branches", OWNER_BASE),
     PAYOUTS: route("payouts", OWNER_BASE),
     PAYOUT_REQUESTS: route("payouts/requests", OWNER_BASE),
     PAYOUT_ACCOUNTS: route("payouts/accounts", OWNER_BASE),
@@ -80,7 +72,6 @@ export const ROUTES = {
     MENU: route("menu", KITCHEN_BASE),
     DASHBOARD: route("dashboard", KITCHEN_BASE),
     ORDERS: route("orders", KITCHEN_BASE),
-    CALLS: route("calls", KITCHEN_BASE),
   },
 
   WAITER: {

@@ -64,6 +64,17 @@ function MethodCard({ slice, totalMinor }: Readonly<{ slice: PaymentSlice; total
   );
 }
 
+/**
+ * @figma-screen Owner · Reports · Sales by payment method
+ * @figma-node   206:55178
+ * @figma-url    https://www.figma.com/design/dsroCp3uKgv0ksHAbiB2en/Servd?node-id=206-55178
+ * @figma-mobile 2082:12783
+ * @figma-tablet 2082:13373
+ * @figma-verified 2026-12-18
+ * @route /owner/reports/payments
+ * @figma-note Payments report. Real stat tiles via /owner/reports/payments; the itemized per-txn list
+ *   has no backend and is honestly disclosed (NOTE-23 / FLAG-21).
+ */
 export function OwnerReportsPaymentsScreen() {
   const { toast } = useToast();
   const [range, setRange] = useState<ReportRange>("7d");

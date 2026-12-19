@@ -21,6 +21,7 @@ import { EP } from "@shared/constants/endpoints";
 import { sseClient } from "@shared/services/sse-client";
 import { cn } from "@shared/utils/cn";
 import type { ReactNode } from "react";
+import type { BusinessView, BranchView } from "../types/settings";
 import sidebarToggleIcon from "@ui/assets/top-bar/sidebar-toggle.svg";
 import searchIcon from "@ui/assets/top-bar/search.svg";
 import soundIcon from "@ui/assets/top-bar/sound.svg";
@@ -366,6 +367,22 @@ function RestaurantSwitcher() {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
+  const { user } = useAuth();
+  const [businessName, setBusinessName] = useState<string | null>(null);
+  const [branchLine, setBranchLine] = useState<string | null>(null);
+
+  useEffect(() => {
+    apiClient
+      .get<BusinessView>(EP.OWNER_BUSINESS_PROFILE)
+      .then((b) => setBusinessName(b.name))
+      .catch(() => {});
+    const branchId = user?.homeBranchId;
+    if (!branchId) return;
+    apiClient
+      .get<BranchView>(EP.OWNER_BUSINESS_BRANCH(branchId))
+      .then((b) => setBranchLine([b.name, b.state].filter(Boolean).join(" · ")))
+      .catch(() => {});
+  }, [user?.homeBranchId]);
 
   useEffect(() => {
     function onClick(e: MouseEvent) {
@@ -383,6 +400,8 @@ function RestaurantSwitcher() {
     };
   }, []);
 
+  const displayName = businessName ?? "Your restaurant";
+
   return (
     <div ref={ref} className="relative">
       <button
@@ -394,11 +413,11 @@ function RestaurantSwitcher() {
       >
         <div className="w-[28px] h-[28px] rounded-[8px] bg-[var(--color-brand-primary)] flex items-center justify-center shrink-0">
           <span className="text-[14px] font-semibold text-white leading-none">
-            P
+            {displayName.charAt(0).toUpperCase()}
           </span>
         </div>
         <span className="flex-1 text-[14px] font-semibold text-[var(--color-text-primary)] leading-5 tracking-tight truncate text-left">
-          The Peppersoup Villa
+          {displayName}
         </span>
         <ChevronDown
           size={18}
@@ -424,10 +443,10 @@ function RestaurantSwitcher() {
           >
             <span className="flex min-w-0 flex-1 flex-col items-start gap-px overflow-clip">
               <span className="w-full text-[14px] font-semibold leading-[20px] text-[var(--color-text-primary)]">
-                The Peppersoup Villa
+                {displayName}
               </span>
               <span className="w-full text-[12px] leading-[16px] text-[var(--color-text-muted)]">
-                Bodija · Oyo state
+                {branchLine ?? "Main branch"}
               </span>
             </span>
             <img

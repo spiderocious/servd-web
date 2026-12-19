@@ -62,6 +62,9 @@ export function Person({
   );
 }
 
+// @figma-node 208:60437 — Owner · Settings · Staff & permissions (tab on /owner/settings/staff). Row
+//   actions sub-frame 2163:15115. Wired to real /owner/staff + /owner/roles (NOTE-42); some ops disclosed
+//   as unavailable (no staff disable/delete — FLAG-27).
 export function StaffTab() {
   const navigate = useNavigate();
   const { staff, roles, loading, error } = useTeam();

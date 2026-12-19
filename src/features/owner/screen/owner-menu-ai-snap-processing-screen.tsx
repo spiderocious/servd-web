@@ -62,6 +62,15 @@ const STEP_MS = 1100;
 const TIP_MS = 4000;
 const POLL_MS = 1500;
 
+/**
+ * @figma-screen Owner · Menu · AI Snap · Processing (extracting)
+ * @figma-node   2216:17922
+ * @figma-url    https://www.figma.com/design/dsroCp3uKgv0ksHAbiB2en/Servd?node-id=2216-17922
+ * @figma-verified 2026-12-18
+ * @route /owner/menu/ai-snap/processing
+ * @figma-note "AI Snap · Extracting" (2216:17922); error/stopped states: couldn't-read 2301:18910,
+ *   reading-stopped 2301:18954. Polls the real job (NOTE-38); mock provider resolves synchronously.
+ */
 export function OwnerMenuAiSnapProcessingScreen() {
   const navigate = useNavigate();
   const location = useLocation();

@@ -453,6 +453,19 @@ function RangePicker({
 
 const POLL_MS = 10_000;
 
+/**
+ * @figma-screen Owner · Orders (board)
+ * @figma-node   181:7381
+ * @figma-url    https://www.figma.com/design/dsroCp3uKgv0ksHAbiB2en/Servd?node-id=181-7381
+ * @figma-mobile 2048:7450
+ * @figma-tablet 2048:7524
+ * @figma-verified 2026-12-18
+ * @route /owner/orders
+ * @figma-note Kanban order board. State frames: Incoming 181:7381, Preparing 181:7686, Ready
+ *   181:7956, Served 181:8165. Figma page "Business owner" → "Servd · Orders" (179:7275). Wired real
+ *   via /staff/branches/:id/orders + tickets + SSE (NOTE-26/29); "Collect cash" + Void added beyond
+ *   design (NOTE-30/27).
+ */
 export function OwnerOrdersScreen() {
   const { toast } = useToast();
   const { user } = useAuth();

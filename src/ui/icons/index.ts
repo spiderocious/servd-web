@@ -46,6 +46,7 @@ export {
   RiQrCodeLine as QrCode,
   RiReceiptLine as Receipt,
   RiTeamLine as Users,
+  RiUserAddLine as UserAdd,
   RiUser3Line as User,
   RiStore2Line as Store,
   RiTimeLine as Clock,

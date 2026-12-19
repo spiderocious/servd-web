@@ -9,6 +9,9 @@ import { CustomBadge, RoleButton, peopleLabel } from "./roles-shared";
 export const rolePath = (id: string) =>
   ROUTES.OWNER.SETTINGS_ROLE.absPath.replace(":roleId", id);
 
+// @figma-node 208:63484 — Owner · Settings · Roles (tab on /owner/settings/roles). Rich role-creation
+//   flow designed in section "Servd · Role creation" (2222:17163) + per-role detail e.g. Waiter 2220:17031.
+//   Wired to real /owner/roles (NOTE-42).
 export function RolesTab() {
   const navigate = useNavigate();
   const { roles, staff, loading } = useTeam();

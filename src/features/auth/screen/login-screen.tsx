@@ -20,6 +20,18 @@ import type { ChallengeView } from '@shared/types/auth'
 // decides whether to actually send an email (a login for an unknown address gets the identical
 // response but no email), so this UI never learns whether the account exists — see
 // flagged-resolved.md "AUTH FLOW CHANGE".
+/**
+ * @figma-screen Onboarding · Log in
+ * @figma-node   2135:271
+ * @figma-url    https://www.figma.com/design/dsroCp3uKgv0ksHAbiB2en/Servd?node-id=2135-271
+ * @figma-mobile 2137:346
+ * @figma-verified 2026-12-18
+ * @route /onboarding/login
+ * @figma-note Code matches the ORIGINAL login (2135:271, "Welcome back" + Email/Phone toggle).
+ *   Diverges: the phone toggle is dropped — email-only OTP, no SMS/WhatsApp backend (NOTE-04;
+ *   phone variant 2135:352 / mobile 2137:374). A newer sign-in REDESIGN (2347:692 "What's your
+ *   email?") exists in Figma but is NOT yet implemented here — design drift.
+ */
 export function LoginScreen() {
   const navigate = useNavigate()
   const [value, setValue] = useState('')

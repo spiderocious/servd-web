@@ -10,6 +10,16 @@ import { ROUTES } from "@shared/constants/routes";
  * at this path (POST /t/:token/scan) so the owner's "scans today" count is accurate. The scan POST
  * is best-effort: a guest should never be blocked from ordering by a beacon failing.
  */
+/**
+ * @figma-screen Guest · QR landing (token resolver)
+ * @figma-node   —
+ * @figma-url    —
+ * @figma-status no-design
+ * @figma-verified 2026-12-18
+ * @route /t/:token
+ * @figma-note Infrastructure redirect: resolves the owner's table QR link into the real customer
+ *   menu route and fires the scan beacon. Renders no UI, so no Figma node exists. Gap: code-without-design.
+ */
 export function QrLandingScreen() {
   const { token } = useParams<{ token: string }>();
 

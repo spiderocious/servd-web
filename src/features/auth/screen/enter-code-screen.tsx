@@ -31,6 +31,17 @@ type NavState = {
   branchLga?: string
 }
 
+/**
+ * @figma-screen Onboarding · Log in · Enter code (OTP)
+ * @figma-node   2135:437
+ * @figma-url    https://www.figma.com/design/dsroCp3uKgv0ksHAbiB2en/Servd?node-id=2135-437
+ * @figma-mobile 2137:408
+ * @figma-verified 2026-12-18
+ * @route /onboarding/enter-code
+ * @figma-note Code matches the original OTP screen (2135:437). A newer redesign (2347:919 "Sign in
+ *   · Check your email") exists in Figma, not yet implemented. Serves both signup and login OTP
+ *   entry — posts /auth/signup vs /auth/login based on the `from` nav state (NOTE-19).
+ */
 export function EnterCodeScreen() {
   const navigate = useNavigate()
   const location = useLocation()
@@ -38,6 +49,15 @@ export function EnterCodeScreen() {
   const navState = location.state as NavState | null
   const email: string = navState?.email ?? 'your email'
   const from = navState?.from ?? 'login'
+  // sign-up-screen.tsx's fields are keyed differently (fullName, not ownerName) — map back on the
+  // way out so "Wrong email?" / the resend-timeout escape restore what the owner already typed.
+  const signUpRestoreState = {
+    fullName: navState?.ownerName,
+    businessName: navState?.businessName,
+    email: navState?.email,
+    restaurantType: navState?.restaurantType,
+    cuisineType: navState?.cuisineType,
+  }
 
   const [otp, setOtp] = useState('')
   const [error, setError] = useState('')
@@ -213,7 +233,12 @@ export function EnterCodeScreen() {
             />
           )}
           {secondsLeft <= 0 && from === 'signup' && (
-            <Banner type="info" message="Didn't get a code? Check your spam folder." />
+            <Banner
+              type="info"
+              message="Didn't get a code? Check your spam folder, or go back and resend it."
+              linkLabel="Back to sign up"
+              onLinkClick={() => navigate(ROUTES.ONBOARDING.SIGN_UP.absPath, { state: signUpRestoreState })}
+            />
           )}
 
           {/* Change email */}
@@ -221,7 +246,11 @@ export function EnterCodeScreen() {
             Wrong email?{' '}
             <button
               type="button"
-              onClick={() => navigate(ROUTES.ONBOARDING.LOGIN.absPath)}
+              onClick={() =>
+                from === 'signup'
+                  ? navigate(ROUTES.ONBOARDING.SIGN_UP.absPath, { state: signUpRestoreState })
+                  : navigate(ROUTES.ONBOARDING.LOGIN.absPath)
+              }
               className="text-[var(--color-brand-primary)] font-semibold hover:underline"
             >
               Change it

@@ -581,6 +581,16 @@ function CollapsedItem({
 
 /* ── Screen ───────────────────────────────────────────────────────── */
 
+/**
+ * @figma-screen Owner · Menu · Add menu · Enter manually
+ * @figma-node   2216:18628
+ * @figma-url    https://www.figma.com/design/dsroCp3uKgv0ksHAbiB2en/Servd?node-id=2216-18628
+ * @figma-verified 2026-12-18
+ * @route /owner/menu/add/manual
+ * @figma-note Add dishes by hand. Newer frame 2216:18628 (older 190:8167); pick-category variant
+ *   196:48408. This is the real, live manual-add screen (NOTE-13 disambiguated it from the deleted
+ *   owner-menu-manual-add-screen.tsx).
+ */
 export function OwnerMenuAddManualScreen() {
   const navigate = useNavigate();
   const location = useLocation();

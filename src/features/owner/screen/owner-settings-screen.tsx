@@ -55,6 +55,17 @@ const TABS = [
   },
 ];
 
+/**
+ * @figma-screen Owner · Settings (shell / tab host)
+ * @figma-node   208:56622
+ * @figma-url    https://www.figma.com/design/dsroCp3uKgv0ksHAbiB2en/Servd?node-id=208-56622
+ * @figma-verified 2026-12-18
+ * @route /owner/settings (+ /preferences /taxes /billing /staff /roles /security /audit-log)
+ * @figma-note Shell that hosts 8 settings tabs. Each tab has its own one-line @figma-node marker in
+ *   screen/settings/*-tab.tsx: Profile 208:56622, Preferences 208:57348, Taxes 208:58142, Billing
+ *   208:59098, Staff 208:60437, Roles 208:63484, Security 208:61409, Audit log 208:62141. Primary node
+ *   here is the default (Profile) tab. Figma page "Business owner" → section "Servd · Settings" (208:56621).
+ */
 export function OwnerSettingsScreen() {
   const { pathname } = useLocation();
   const path = pathname.replace(/\/$/, "");

@@ -92,6 +92,15 @@ function MethodOption({
   );
 }
 
+/**
+ * @figma-screen Owner · Menu · Add menu (choose method)
+ * @figma-node   2187:14623
+ * @figma-url    https://www.figma.com/design/dsroCp3uKgv0ksHAbiB2en/Servd?node-id=2187-14623
+ * @figma-verified 2026-12-18
+ * @route /owner/menu/add
+ * @figma-note "Add menu · Name and method" (2187:14623) — pick how to add dishes (manual / AI Snap).
+ *   Older "Add menu · Choose method" frame 187:8163 is superseded. Also serves /owner/menu/ai-snap.
+ */
 export function OwnerMenuAddScreen() {
   const navigate = useNavigate();
   const [menuName, setMenuName] = useState("Lunch menu");

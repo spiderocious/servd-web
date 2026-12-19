@@ -30,6 +30,17 @@ const COLUMNS: Column<SalesPoint>[] = [
   { key: "gross", header: "Gross sales", width: "flex-1", align: "right", render: (r) => formatMoney(r.gross) },
 ];
 
+/**
+ * @figma-screen Owner · Reports · Sales report
+ * @figma-node   206:53228
+ * @figma-url    https://www.figma.com/design/dsroCp3uKgv0ksHAbiB2en/Servd?node-id=206-53228
+ * @figma-mobile 2082:11964
+ * @figma-tablet 2082:12385
+ * @figma-verified 2026-12-18
+ * @route /owner/reports/sales
+ * @figma-note Sales report. Real stat tiles + sales-by-day table; by-item/by-category breakdown has
+ *   no backend yet and is honestly disclosed (NOTE-23 / FLAG-21).
+ */
 export function OwnerReportsSalesScreen() {
   const { toast } = useToast();
   const [range, setRange] = useState<ReportRange>("7d");

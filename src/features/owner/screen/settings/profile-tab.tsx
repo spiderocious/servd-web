@@ -17,6 +17,8 @@ import {
   TextInput,
 } from "./shared";
 
+// @figma-node 208:56622 — Owner · Settings · Profile (tab on /owner/settings). Diverges: narrower than
+//   Figma (name/type/timezone only; legalName/email/phone/cac/tin/logo have no backend field — NOTE-21).
 export function ProfileTab() {
   const { toast } = useToast();
   const { user } = useAuth();

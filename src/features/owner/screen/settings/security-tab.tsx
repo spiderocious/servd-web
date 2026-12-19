@@ -46,6 +46,7 @@ const BACKUP_CODES = [
   "9046-1753",
 ];
 
+// @figma-node 208:61409 — Owner · Settings · Security (tab on /owner/settings/security).
 export function SecurityTab() {
   const { toast } = useToast();
   const [pw, setPw] = useState({

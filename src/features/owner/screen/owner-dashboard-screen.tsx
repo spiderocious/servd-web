@@ -16,6 +16,7 @@ import type { SalesPoint, SummaryView } from '../types/reports'
 import type { BusinessView } from '../types/settings'
 import type { MenuGroup } from '../types/menu'
 import type { OwnerTable } from '../types/tables'
+import type { StaffView } from '../types/team'
 
 type ReportRange = 'today' | '7d' | '30d' | '90d' | 'mtd'
 
@@ -202,6 +203,19 @@ type SetupStep = {
   route: string
 }
 
+/**
+ * @figma-screen Owner · Dashboard (home)
+ * @figma-node   173:6867
+ * @figma-url    https://www.figma.com/design/dsroCp3uKgv0ksHAbiB2en/Servd?node-id=173-6867
+ * @figma-mobile 2045:6961
+ * @figma-tablet 2045:7080
+ * @figma-verified 2026-12-18
+ * @route /owner/dashboard
+ * @figma-note "Home · Light · With action items" (173:6867); variants: plain 173:7136, promo banner
+ *   176:7148, branch-switcher-open 2212:14791, date-range-open 2212:15025. NOTE: sprint-001's seed
+ *   mislabeled this node as the plan-select screen — it is the dashboard. Wired real (NOTE-26);
+ *   fabricated setup steps / best-seller tiles dropped. Figma section "Servd · Home" (172:6875).
+ */
 export function OwnerDashboardScreen() {
   const { toast } = useToast()
   const { user } = useAuth()
@@ -214,24 +228,27 @@ export function OwnerDashboardScreen() {
   const [sales, setSales] = useState<SalesPoint[]>([])
   const [hasMenu, setHasMenu] = useState(false)
   const [hasTables, setHasTables] = useState(false)
+  const [hasStaff, setHasStaff] = useState(false)
   const [showBanner, setShowBanner] = useState(true)
 
   useEffect(() => {
     (async () => {
       setLoading(true)
       try {
-        const [biz, s, d, groups, tables] = await Promise.all([
+        const [biz, s, d, groups, tables, staff] = await Promise.all([
           apiClient.get<BusinessView>(EP.OWNER_BUSINESS_PROFILE),
           apiClient.get<SummaryView>(`${EP.OWNER_REPORTS_SUMMARY}?range=${range}`),
           apiClient.get<SalesPoint[]>(`${EP.OWNER_REPORTS_SALES}?range=${range}`),
           apiClient.get<MenuGroup[]>(EP.OWNER_MENU_GROUPS),
           apiClient.get<OwnerTable[]>(EP.OWNER_TABLES),
+          apiClient.get<StaffView[]>(EP.OWNER_STAFF),
         ])
         setBusiness(biz)
         setSummary(s)
         setSales(d ?? [])
         setHasMenu((groups ?? []).length > 0)
         setHasTables((tables ?? []).length > 0)
+        setHasStaff((staff ?? []).length > 0)
       } catch (err) {
         toast(err instanceof ApiError ? resolveError(err).message : 'Could not load your dashboard.', 'error')
       } finally {
@@ -245,8 +262,9 @@ export function OwnerDashboardScreen() {
   }
 
   // Real, derivable setup steps only. The old mock's "Add your logo" step has no backend
-  // equivalent (BusinessView has no logo field — see notice.md) and "Invite your kitchen team" is
-  // blocked on GAP-ID-01 (flagged.md FLAG-01), so both are dropped rather than faked.
+  // equivalent (BusinessView has no logo field — see notice.md). "Invite your team" used to be
+  // dropped here as blocked on GAP-ID-01 (flagged.md FLAG-01) — that gap is resolved (staff invite
+  // is live, see servd-backend-auth-token-model), so it's back as a real derivable step.
   const setupSteps: SetupStep[] = [
     {
       id: 'menu',
@@ -263,6 +281,14 @@ export function OwnerDashboardScreen() {
       done: hasTables,
       ctaLabel: 'Add tables',
       route: ROUTES.OWNER.TABLES.absPath,
+    },
+    {
+      id: 'staff',
+      label: 'Invite your team',
+      description: 'Add Kitchen and Waiter staff so they can log in on their own devices.',
+      done: hasStaff,
+      ctaLabel: 'Invite',
+      route: ROUTES.OWNER.SETTINGS_STAFF_INVITE.absPath,
     },
   ]
   const doneCount = setupSteps.filter((s) => s.done).length

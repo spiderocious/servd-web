@@ -265,6 +265,16 @@ const COLUMNS: Column<Payout>[] = [
   },
 ];
 
+/**
+ * @figma-screen Owner · Finance · Payout requests
+ * @figma-node   —
+ * @figma-url    —
+ * @figma-status no-design
+ * @figma-verified 2026-12-18
+ * @route /owner/payouts/requests  (+ /owner/payouts/requests/:payoutId deep-links the drawer)
+ * @figma-note NET-NEW screen with no Figma node — built beyond the design in sprint 004 Stage D
+ *   (NOTE-16). Lists/approves/rejects payout requests. Gap: code-without-design.
+ */
 export function OwnerPayoutRequestsScreen() {
   const { toast } = useToast();
   const navigate = useNavigate();

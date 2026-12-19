@@ -79,6 +79,21 @@ const MENU_VARS: Record<'light' | 'dark', CSSProperties> = {
 
 type Overlay = 'none' | 'appearance' | 'callForm' | 'status' | 'cart' | 'meal'
 
+/**
+ * @figma-screen Guest · Menu / Browse (storefront)
+ * @figma-node   2036:722
+ * @figma-url    https://www.figma.com/design/dsroCp3uKgv0ksHAbiB2en/Servd?node-id=2036-722
+ * @figma-mobile 2036:722
+ * @figma-web    2036:3458
+ * @figma-verified 2026-12-18
+ * @route /customer/menu/:tableToken
+ * @figma-note Guest app is mobile-first — primary node is the mobile storefront (2036:722); the
+ *   web/desktop layout is 2036:3458. Both in Figma page "Customers" → section "Customer · New
+ *   features" (2036:654). This file hosts several overlay states whose own markers live in
+ *   parts/menu-overlays.tsx and parts/menu-cart.tsx (item detail, cart, call-waiter, waiter status,
+ *   appearance). A whole hotel "Room service" variant (2320:674 / web 2330:740) is designed but not
+ *   built in this screen. Item-detail and cart are overlay/sheet states within Browse, not standalone frames.
+ */
 export function MenuScreen() {
   const { tableToken } = useParams<{ tableToken: string }>()
   const isDesktop = useMediaQuery(DESKTOP_QUERY)
@@ -121,6 +136,13 @@ export function MenuScreen() {
 
   // While a call is in progress the "Call waiter" entry points reopen its status instead of a new form.
   const openCallWaiter = useCallback(() => setOverlay(callActive ? 'status' : 'callForm'), [callActive])
+
+  // A failed call request reverts `call` to idle with `error` set — keep the form open (instead of
+  // the status overlay, which only renders for an active call) so the guest sees why nothing
+  // happened and can retry. See product-gap.md #12.
+  useEffect(() => {
+    if (call.error) setOverlay('callForm')
+  }, [call.error])
 
   const selectCategory = useCallback((id: string) => {
     setActiveCategory(id)
@@ -282,6 +304,7 @@ export function MenuScreen() {
           <CallWaiterModal
             table={restaurant.table}
             reasons={callReasons}
+            error={call.error}
             onClose={close}
             onSubmit={(reasonId, note) => {
               request(reasonId, note)
@@ -292,6 +315,7 @@ export function MenuScreen() {
           <CallWaiterSheet
             table={restaurant.table}
             reasons={callReasons}
+            error={call.error}
             onClose={close}
             onSubmit={(reasonId, note) => {
               request(reasonId, note)

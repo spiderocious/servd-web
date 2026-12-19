@@ -64,6 +64,18 @@ function doneAgoLabel(doneAt: string | null, now: number): string | null {
   return mins < 1 ? 'just now' : `${mins}m ago`
 }
 
+/**
+ * @figma-screen Kitchen · Orders board
+ * @figma-node   2107:394
+ * @figma-url    https://www.figma.com/design/dsroCp3uKgv0ksHAbiB2en/Servd?node-id=2107-394
+ * @figma-mobile 2115:683
+ * @figma-verified 2026-12-18
+ * @route rendered at /kitchen/display (via KitchenDisplayScreen); not directly routed itself
+ * @figma-note Kanban New/Preparing/Ready board with kitchen-ticket cards. 2107:394 is the
+ *   desktop/tablet frame (1194x834); 2115:683 the mobile frame. Figma page "Waiter & Kitchen" →
+ *   "Kitchen app · All flows" (2256:1942). Kitchen app is still fully on mock (NOTE-25 / blocked on
+ *   staff-login GAP) — diverges from any real-data design intent.
+ */
 export function KitchenOrdersBoardScreen() {
   const { user } = useAuth()
   const { toast } = useToast()

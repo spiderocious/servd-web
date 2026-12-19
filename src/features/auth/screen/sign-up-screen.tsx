@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { Show } from 'meemaw'
 import { AuthTopBar } from '@ui/components/auth-top-bar'
 import { FormField } from '@ui/components/form-field'
@@ -41,6 +41,17 @@ type SignUpFields = {
 
 type FieldErrors = Partial<Record<keyof SignUpFields, string>>
 
+// Carried back from enter-code-screen.tsx's "Wrong email? Change it" / resend-timeout escape —
+// state/lga there are resolved to plain names (the branch PATCH's wire shape), not the
+// SERVD-xx-xxx codes this form's selects key on, so only the directly-reusable fields round-trip.
+type RestoredFields = {
+  fullName?: string
+  businessName?: string
+  email?: string
+  restaurantType?: string
+  cuisineType?: string
+}
+
 function validate(fields: SignUpFields): FieldErrors {
   const errors: FieldErrors = {}
   if (!fields.fullName.trim()) errors.fullName = 'Full name is required'
@@ -54,16 +65,29 @@ function validate(fields: SignUpFields): FieldErrors {
   return errors
 }
 
+/**
+ * @figma-screen Onboarding · Sign up
+ * @figma-node   2132:29923
+ * @figma-url    https://www.figma.com/design/dsroCp3uKgv0ksHAbiB2en/Servd?node-id=2132-29923
+ * @figma-mobile 2137:277
+ * @figma-verified 2026-12-18
+ * @route /onboarding/sign-up
+ * @figma-note Figma frame mislabeled "Onboarding: Self Serve - Sign in". A newer "Hotels and
+ *   resorts" sign-up variant (2327:363) exists in Figma, not implemented. The "What do you mostly
+ *   serve" (cuisine) field has a backend home via PATCH /owner/business/profile { cuisine } (FLAG-09).
+ */
 export function SignUpScreen() {
   const navigate = useNavigate()
+  const location = useLocation()
   const { toast } = useToast()
+  const restored = location.state as RestoredFields | null
   const [fields, setFields] = useState<SignUpFields>({
-    fullName: '',
-    businessName: '',
-    email: '',
+    fullName: restored?.fullName ?? '',
+    businessName: restored?.businessName ?? '',
+    email: restored?.email ?? '',
     phone: '',
-    restaurantType: '',
-    cuisineType: '',
+    restaurantType: restored?.restaurantType ?? '',
+    cuisineType: restored?.cuisineType ?? '',
     state: '',
     lga: '',
   })

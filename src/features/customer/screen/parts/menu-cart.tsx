@@ -168,20 +168,23 @@ function OptionItem({
   selected,
   onSelect,
   role,
-}: Readonly<{ label: string; price: string; selected: boolean; onSelect: () => void; role: 'radio' | 'checkbox' }>) {
+  soldOut,
+}: Readonly<{ label: string; price: string; selected: boolean; onSelect: () => void; role: 'radio' | 'checkbox'; soldOut?: boolean }>) {
   return (
     <button
       type="button"
       role={role}
       aria-checked={selected}
+      aria-disabled={soldOut}
+      disabled={soldOut}
       onClick={onSelect}
       className={cn(
         'flex w-full items-center gap-2.5 rounded-[6px] py-4 pl-3 pr-2 text-left text-[14px] leading-[21.6px] tracking-[-0.09px] transition-colors',
-        selected ? 'bg-[#e9f2fe]' : 'hover:bg-[#f7f8f9]',
+        soldOut ? 'cursor-not-allowed opacity-50' : selected ? 'bg-[#e9f2fe]' : 'hover:bg-[#f7f8f9]',
       )}
     >
-      <span className={cn('flex-1', selected ? 'text-[#1868db]' : 'text-[#292a2e]')}>{label}</span>
-      <span className="whitespace-nowrap text-[#5b687b]">{price}</span>
+      <span className={cn('flex-1', selected && !soldOut ? 'text-[#1868db]' : 'text-[#292a2e]')}>{label}</span>
+      <span className="whitespace-nowrap text-[#5b687b]">{soldOut ? 'Out of stock' : price}</span>
     </button>
   )
 }
@@ -193,6 +196,7 @@ type MealViewProps = {
   onAdd: (variationId: string, sideIds: string[], qty: number) => void
 }
 
+// @figma-node — Guest · Item detail (overlay/sheet state within Menu/Browse 2036:722 — no standalone Figma frame)
 export function MealView({ item, isDesktop, onClose, onAdd }: Readonly<MealViewProps>) {
   const variations = variationsFor(item)
   const sides = sidesFor(item)
@@ -202,14 +206,19 @@ export function MealView({ item, isDesktop, onClose, onAdd }: Readonly<MealViewP
   const [picker, setPicker] = useState<Picker>(null)
 
   const price = unitPrice(item, variationId, sideIds)
+  const selectedVariation = variations.find((v) => v.id === variationId)
   // A variation is required only when the item actually has any — most items price straight off
-  // basePrice and have none (GuestItem.variations is empty, never null — FLAG-22).
-  const canAdd = variations.length === 0 || variationId !== null
+  // basePrice and have none (GuestItem.variations is empty, never null — FLAG-22). Blocked
+  // entirely once soldOut (base item, or every variation, is out) — see product-gap.md #7.
+  const anyVariationAvailable = variations.length === 0 || variations.some((v) => !v.soldOut)
+  const canAdd = !item.soldOut && anyVariationAvailable && (variations.length === 0 || (variationId !== null && !selectedVariation?.soldOut))
   const variationLabel = variations.find((v) => v.id === variationId)?.label
   const sideLabels = sides.filter((s) => sideIds.includes(s.id)).map((s) => s.label)
 
-  const toggleSide = (id: string) =>
+  const toggleSide = (id: string) => {
+    if (sides.find((s) => s.id === id)?.soldOut) return
     setSideIds((ids) => (ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id]))
+  }
 
   return (
     <Overlay label={item.name} onClose={onClose} isDesktop={isDesktop} floatingClose desktopWidth="w-[450px]">
@@ -267,7 +276,9 @@ export function MealView({ item, isDesktop, onClose, onAdd }: Readonly<MealViewP
                           label={v.label}
                           price={formatNaira(variationPrice(v) ?? 0).replace('.00', '')}
                           selected={v.id === variationId}
+                          soldOut={v.soldOut}
                           onSelect={() => {
+                            if (v.soldOut) return
                             setVariationId(v.id)
                             setPicker(null)
                           }}
@@ -294,6 +305,7 @@ export function MealView({ item, isDesktop, onClose, onAdd }: Readonly<MealViewP
                           label={s.label}
                           price={`+${formatNaira(sidePrice(s)).replace('.00', '')}`}
                           selected={sideIds.includes(s.id)}
+                          soldOut={s.soldOut}
                           onSelect={() => toggleSide(s.id)}
                         />
                       )}
@@ -336,7 +348,7 @@ export function MealView({ item, isDesktop, onClose, onAdd }: Readonly<MealViewP
           type="button"
           disabled={!canAdd}
           onClick={() => canAdd && onAdd(variationId ?? '', sideIds, qty)}
-          title={canAdd ? undefined : 'Pick a variation first'}
+          title={canAdd ? undefined : item.soldOut || !anyVariationAvailable ? 'This item is out of stock' : 'Pick a variation first'}
           className={cn(
             'flex h-10 min-w-0 flex-1 items-center justify-center rounded-[32px] px-4 text-[14px] font-medium leading-5 tracking-[-0.09px] transition-colors',
             canAdd
@@ -344,7 +356,7 @@ export function MealView({ item, isDesktop, onClose, onAdd }: Readonly<MealViewP
               : 'cursor-not-allowed bg-[#f2f2f2] text-[#acacac]',
           )}
         >
-          <span className="truncate">Add to cart</span>
+          <span className="truncate">{item.soldOut || !anyVariationAvailable ? 'Out of stock' : 'Add to cart'}</span>
         </button>
       </div>
     </Overlay>
@@ -534,6 +546,7 @@ type CheckoutStatus =
   | { kind: 'error'; message: string }
   | { kind: 'placed'; order: OrderView }
 
+// @figma-node — Guest · Cart / basket (overlay/sheet state within Menu/Browse 2036:722 — no standalone Figma frame; web checkout-drawer design exists only in the hotel room-service variant 2330:2905)
 export function CartPanel({ tableToken, cart, getItem, isDesktop, onClose }: Readonly<CartPanelProps>) {
   const [status, setStatus] = useState<CheckoutStatus>({ kind: 'idle' })
   const [payBusy, setPayBusy] = useState(false)

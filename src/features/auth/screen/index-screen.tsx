@@ -7,8 +7,18 @@ import { servdIconUrl, servdWordmarkUrl } from '@ui/assets/logos'
  * The app's "/" — not a page anyone lands on and stays. AuthProvider already makes the real
  * GET /auth/me call on mount to restore a session (which fails closed if the refresh token is
  * expired/invalid, same as any other 401), so this screen only has to wait on `loading` and then
- * route off whatever that resolved to. No audience here yet has a real dashboard beyond owner's,
- * so staff/admin land on login same as signed-out, until their own areas exist.
+ * route off whatever that resolved to. Staff (Kitchen/Waiter) now have real dashboards too — see
+ * product-gap.md #13 — routed the same way as enter-code-screen.tsx's post-login redirect.
+ */
+/**
+ * @figma-screen Onboarding · App splash / session router
+ * @figma-node   —
+ * @figma-url    —
+ * @figma-status no-design
+ * @figma-verified 2026-12-18
+ * @route /
+ * @figma-note Infrastructure splash + redirect, not a designed screen. No Figma node exists for it
+ *   anywhere in dsroCp3uKgv0ksHAbiB2en. Listed as a code-without-design gap in screen-map.md.
  */
 export function IndexScreen() {
   const { user, audience, loading } = useAuth()
@@ -17,6 +27,14 @@ export function IndexScreen() {
 
   if (user && audience === 'owner') {
     return <Navigate to={ROUTES.OWNER.DASHBOARD.absPath} replace />
+  }
+  if (user && audience === 'staff') {
+    return (
+      <Navigate
+        to={user.roleName === 'Kitchen' ? ROUTES.KITCHEN.DISPLAY.absPath : ROUTES.WAITER.ORDERS.absPath}
+        replace
+      />
+    )
   }
 
   return <Navigate to={ROUTES.ONBOARDING.LOGIN.absPath} replace />

@@ -23,6 +23,17 @@ interface Photo {
  * resulting refs. The mock vision provider extracts synchronously, so the job already comes back
  * in `review` status; the processing screen still polls (a real vision provider may be async).
  */
+/**
+ * @figma-screen Owner · Menu · AI Snap · Add photos
+ * @figma-node   2300:18865
+ * @figma-url    https://www.figma.com/design/dsroCp3uKgv0ksHAbiB2en/Servd?node-id=2300-18865
+ * @figma-mobile 2304:19049
+ * @figma-verified 2026-12-18
+ * @route /owner/menu/ai-snap  (and /owner/menu/ai-snap/photos)
+ * @figma-note Take/upload photos step. Frames in section "Menus · AI Snap flow" (2300:18864):
+ *   empty 2300:18865, 3-added 2300:18950, upload-errors 2300:19061, snap-with-phone 2300:19172,
+ *   camera (mobile) 2304:19083. Fully wired incl. uploads (NOTE-38); ai_snap is Pro-plan gated.
+ */
 export function OwnerMenuAiSnapScreen() {
   const navigate = useNavigate()
   const location = useLocation()

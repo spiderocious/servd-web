@@ -295,6 +295,16 @@ function CategoryHeader({
 
 /* ── Screen ───────────────────────────────────────────────────────── */
 
+/**
+ * @figma-screen Owner · Menu · AI Snap · Review
+ * @figma-node   2216:16951
+ * @figma-url    https://www.figma.com/design/dsroCp3uKgv0ksHAbiB2en/Servd?node-id=2216-16951
+ * @figma-verified 2026-12-18
+ * @route /owner/menu/ai-snap/review
+ * @figma-note Review/edit extracted dishes before publishing. Frames: review 2216:16951 (older
+ *   193:30494), publish-with-checks-left 2301:18979, published 2301:19258. Rebuilt off real
+ *   JobView.extracted (NOTE-38) — no fake photo upload, only real low_confidence/no_price flags.
+ */
 export function OwnerMenuAiSnapReviewScreen() {
   const navigate = useNavigate();
   const location = useLocation();

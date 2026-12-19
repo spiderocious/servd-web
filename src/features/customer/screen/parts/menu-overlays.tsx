@@ -179,6 +179,7 @@ function AppearanceOptions({
   )
 }
 
+// @figma-node 2036:1048 — Guest · Appearance sheet (mobile overlay on Menu/Browse)
 export function AppearanceSheet({
   value,
   onChange,
@@ -200,6 +201,7 @@ export function AppearanceSheet({
   )
 }
 
+// @figma-node 2036:4496 — Guest · Appearance popover (web overlay on Menu/Browse)
 export function AppearancePopover({
   value,
   onChange,
@@ -244,11 +246,12 @@ export type CallReason = { id: string; label: string }
 type CallFormProps = {
   table: string
   reasons: CallReason[]
+  error?: string | null
   onSubmit: (reasonId: string | null, note: string) => void
   onClose: () => void
 }
 
-function CallWaiterForm({ table, reasons, onSubmit, onClose }: Readonly<CallFormProps>) {
+function CallWaiterForm({ table, reasons, error, onSubmit, onClose }: Readonly<CallFormProps>) {
   const [reasonId, setReasonId] = useState<string | null>(null)
   const [note, setNote] = useState('')
 
@@ -304,6 +307,12 @@ function CallWaiterForm({ table, reasons, onSubmit, onClose }: Readonly<CallForm
         />
       </label>
 
+      <Show when={!!error}>
+        <p role="alert" className="w-full text-[13px] leading-[18px] text-[var(--color-text-danger)]">
+          {error}
+        </p>
+      </Show>
+
       <PrimaryButton onClick={() => onSubmit(reasonId, note.trim())} icon>
         Call waiter
       </PrimaryButton>
@@ -311,6 +320,7 @@ function CallWaiterForm({ table, reasons, onSubmit, onClose }: Readonly<CallForm
   )
 }
 
+// @figma-node 2036:1386 — Guest · Call waiter · reason sheet (mobile overlay on Menu/Browse)
 export function CallWaiterSheet(props: Readonly<CallFormProps>) {
   return (
     <BottomSheet label="Call a waiter" onClose={props.onClose}>
@@ -319,6 +329,7 @@ export function CallWaiterSheet(props: Readonly<CallFormProps>) {
   )
 }
 
+// @figma-node 2036:1386 — Guest · Call waiter · reason (web modal; design origin is the mobile reason sheet, no distinct web frame)
 export function CallWaiterModal(props: Readonly<CallFormProps>) {
   return (
     <CenteredModal label="Call a waiter" onClose={props.onClose} className="max-w-[420px]">
@@ -457,6 +468,8 @@ type StatusProps = {
   onDone: () => void
 }
 
+// @figma-node 2036:1737 — Guest · Waiter status (overlay on Menu/Browse). States: finding 2036:1737,
+//   on-the-way mobile 2036:2087 / web 2036:5542, arrived 2036:2437, taking-longer 2036:2782.
 export function WaiterStatusModal({
   call,
   table,

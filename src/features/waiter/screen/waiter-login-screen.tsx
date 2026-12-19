@@ -15,6 +15,19 @@ import { WaiterAvatar, initialsOf } from "../layout/waiter-shell";
 
 const KEYS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "", "0", "del"];
 
+/**
+ * @figma-screen Waiter · PIN lock / login
+ * @figma-node   2239:2754
+ * @figma-url    https://www.figma.com/design/dsroCp3uKgv0ksHAbiB2en/Servd?node-id=2239-2754
+ * @figma-mobile 2239:2754
+ * @figma-web    2248:2772
+ * @figma-verified 2026-12-18
+ * @route /waiter/login
+ * @figma-note Maps to "Waiter · Me · Session expired (PIN)" (2239:2754 mobile / 2248:2772 web) —
+ *   the 4-digit PIN lock, reached from "Log out" or a timed-out session. CORRECTION: the inline
+ *   comment above cites 6006:3642/6006:5123, which are stale ids from the OLD Figma file
+ *   (t5MZFVZAArNfdpuB8L1WZd) and do NOT exist in the current file. On mock (NOTE-25).
+ */
 export function WaiterLoginScreen() {
   const navigate = useNavigate();
   const { toast } = useToast();

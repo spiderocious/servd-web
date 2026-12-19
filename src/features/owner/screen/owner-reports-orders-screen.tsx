@@ -34,6 +34,16 @@ const COLUMNS: Column<Row>[] = [
   { key: "payment", header: "Payment", width: "flex-1 pl-[28px] max-lg:w-[140px] max-lg:flex-none", render: (r) => r.payment },
 ];
 
+/**
+ * @figma-screen Owner · Reports · Sales by order
+ * @figma-node   206:54198
+ * @figma-url    https://www.figma.com/design/dsroCp3uKgv0ksHAbiB2en/Servd?node-id=206-54198
+ * @figma-mobile 2082:11964
+ * @figma-verified 2026-12-18
+ * @route /owner/reports/orders
+ * @figma-note Per-order itemized report. Missed in sprint-004's original Reports scoping (NOTE-23
+ *   addendum); no real per-order breakdown endpoint, so left on mock with an honest disclosure (FLAG-21).
+ */
 export function OwnerReportsOrdersScreen() {
   const { toast } = useToast();
   const [channel, setChannel] = useState<Channel>("all");

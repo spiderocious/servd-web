@@ -50,6 +50,9 @@ const rateLabel = (t: TaxRuleView) =>
 const COLS =
   "grid grid-cols-[230px_100px_160px_150px_170px_120px_minmax(66px,1fr)] items-center";
 
+// @figma-node 208:58142 — Owner · Settings · Taxes (tab on /owner/settings/taxes). New-tax sub-frame
+//   208:58884. Diverges: "prices-incl-tax / round / print on receipt" toggles dropped (no backend — NOTE-21);
+//   Delete is a soft-delete→Paused.
 export function TaxesTab() {
   const { toast } = useToast();
   const [loading, setLoading] = useState(true);

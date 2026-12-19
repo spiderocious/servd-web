@@ -205,6 +205,17 @@ function EmptyState({ onAdd }: { onAdd: () => void }) {
   )
 }
 
+/**
+ * @figma-screen Owner · Menus (all menu groups)
+ * @figma-node   2171:13940
+ * @figma-url    https://www.figma.com/design/dsroCp3uKgv0ksHAbiB2en/Servd?node-id=2171-13940
+ * @figma-verified 2026-12-18
+ * @route /owner/menu
+ * @figma-note List of menu groups (categories/dishes counts, when-shown, Live toggle, Add menu).
+ *   Empty state 2187:14378. The OLD global Items view (186:8157) + global Categories/Add-ons
+ *   (193:46316/193:46934) are superseded by per-group tabs (NOTE-13) and those code screens are being
+ *   removed. Figma page "Business owner" → section "Menu groups" (2197:14588).
+ */
 export function OwnerMenuScreen() {
   const navigate = useNavigate()
   const { toast } = useToast()

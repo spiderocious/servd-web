@@ -417,6 +417,19 @@ function SaleDrawer({
   );
 }
 
+/**
+ * @figma-screen Owner · Finance · Sales (overview)
+ * @figma-node   205:50734
+ * @figma-url    https://www.figma.com/design/dsroCp3uKgv0ksHAbiB2en/Servd?node-id=205-50734
+ * @figma-mobile 2061:8514
+ * @figma-tablet 2061:8831
+ * @figma-verified 2026-12-18
+ * @route /owner/payouts  (the Sales tab of the Finance area)
+ * @figma-note Finance · Overview (205:50734); sale-details drawer 205:51580. This file also exports
+ *   the shared FinanceTabBar (Sales / Payout requests / Payout accounts) — the two Payout tabs are
+ *   NET-NEW screens with no Figma node (NOTE-16), see owner-payout-*-screen.tsx. Wired real incl.
+ *   /owner/orders archive + cash/refund (NOTE-16/36).
+ */
 export function OwnerFinanceScreen() {
   const { toast } = useToast();
   const [tab, setTab] = useState<SalesTab>("all");

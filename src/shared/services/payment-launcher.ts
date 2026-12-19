@@ -7,11 +7,9 @@ import { ROUTES } from "@shared/constants/routes";
  * in-app /mock-checkout page instead; a real provider's hostedUrl is launched as a normal
  * navigation. Swapping in a real provider's inline JS later is a one-file change here.
  *
- * NOTE (flagged.md): in production this flow is staff-only (POST /staff/payments/charge requires
- * the collect-payments permission) — there is no guest-facing payment endpoint. This launcher is
- * still reachable from the guest app per product direction this stage, as a demo-only path that
- * cannot be authorized against the real backend outside local/dev seeding. See flagged.md for the
- * full writeup.
+ * Used from both the staff side (POST /staff/payments/charge, collect-payments permission) and the
+ * guest side (POST /orders/:tableToken/pay, FLAG-23) — both return the same pending PaymentView
+ * shape, so this one launcher covers either caller.
  */
 
 export function isMockUrl(url: string | null | undefined): boolean {
@@ -23,8 +21,8 @@ export function mockCheckoutUrl(ref: string, amountMinor: number | string, curre
   return `${ROUTES.MOCK_CHECKOUT.absPath}?${params.toString()}`;
 }
 
-/** Launches a payment's hosted surface. Call this right after POST /staff/payments/charge (or,
- * for this stage's demo path, from the guest app) returns a pending PaymentView. */
+/** Launches a payment's hosted surface. Call this right after POST /staff/payments/charge, or
+ * POST /orders/:tableToken/pay from the guest app, returns a pending PaymentView. */
 export function launchPayment(opts: { ref: string; hostedUrl: string | null; amountMinor: number | string; currencyCode: string }) {
   if (isMockUrl(opts.hostedUrl)) {
     window.location.assign(mockCheckoutUrl(opts.ref, opts.amountMinor, opts.currencyCode));

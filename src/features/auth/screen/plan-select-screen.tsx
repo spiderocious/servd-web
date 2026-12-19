@@ -18,18 +18,33 @@ import {
   type BillingCycle,
 } from '../api/plans'
 
+/**
+ * @figma-screen Onboarding · Choose a plan
+ * @figma-node   2132:30311
+ * @figma-url    https://www.figma.com/design/dsroCp3uKgv0ksHAbiB2en/Servd?node-id=2132-30311
+ * @figma-mobile 2137:442
+ * @figma-verified 2026-12-18
+ * @route /onboarding/plan
+ * @figma-note Node CORRECTED vs sprint-001 seed, which pointed at 2132:30786 — that node is
+ *   actually the Owner Dashboard. Verified: 2132:30311 is the Monthly/Quarterly/Annually plan
+ *   picker + compare-plans table. Figma frame mislabeled "Onboarding: Self Serve - Sign in".
+ */
 export function PlanSelectScreen() {
   const navigate = useNavigate()
   const [cycle, setCycle] = useState<BillingCycle>('annually')
   const [selected, setSelected] = useState<string | null>(null)
   const [plans, setPlans] = useState<ApiPlan[]>([])
   const [loading, setLoading] = useState(true)
+  const [error, setError] = useState(false)
 
   useEffect(() => {
     apiClient
       .get<ApiPlan[]>(EP.PLANS, { skipAuth: true })
       .then(setPlans)
-      .catch(() => setPlans([]))
+      .catch(() => {
+        setPlans([])
+        setError(true)
+      })
       .finally(() => setLoading(false))
   }, [])
 
@@ -94,6 +109,16 @@ export function PlanSelectScreen() {
           </div>
 
           {/* Plan cards */}
+          {error && (
+            <p className="text-[13px] leading-[18px] text-[var(--color-negative-fg)]">
+              Couldn&apos;t load plans right now. You can still use Servd — your 14-day trial is
+              already active — or{' '}
+              <button type="button" onClick={() => window.location.reload()} className="font-semibold underline">
+                try again
+              </button>
+              .
+            </p>
+          )}
           <div className="flex flex-col md:flex-row gap-[16px] w-full items-stretch">
             {loading && (
               <p className="text-[14px] leading-5 text-[var(--color-text-muted)]">Loading plans…</p>
@@ -109,7 +134,6 @@ export function PlanSelectScreen() {
                     price={price}
                     period={period}
                     tagline={copy?.tagline ?? ''}
-                    tag={copy?.tag}
                     features={copy?.features ?? []}
                     highlighted={copy?.highlighted === true}
                     selected={selected === plan.id}
@@ -119,6 +143,14 @@ export function PlanSelectScreen() {
               }}
             </Repeat>
           </div>
+
+          <button
+            type="button"
+            onClick={() => navigate(ROUTES.OWNER.DASHBOARD.absPath)}
+            className="text-[13px] leading-[18px] font-medium text-[var(--color-brand-primary)] hover:underline"
+          >
+            Skip for now — continue to dashboard with my 14-day trial
+          </button>
 
           {/* Compare plans */}
           <h2 className="text-[26px] md:text-[34px] leading-[32px] md:leading-[42px] font-medium text-[var(--color-text-primary)] tracking-[-0.6px] md:tracking-[-0.85px] mt-[4px]">

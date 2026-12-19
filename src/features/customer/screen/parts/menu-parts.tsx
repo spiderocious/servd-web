@@ -354,11 +354,28 @@ function ItemPhoto({ item, className }: Readonly<{ item: MenuItem; className?: s
   return <img alt={item.name} src={item.photoUrl} className={cn('absolute inset-0 size-full object-cover', className)} />
 }
 
+function SoldOutBadge() {
+  return (
+    <span className="absolute left-[6px] top-[6.69px] rounded-[32px] bg-[var(--color-page-bg)]/90 px-2 py-1 text-[10px] font-medium leading-[normal] text-[var(--color-text-muted)]">
+      Out of stock
+    </span>
+  )
+}
+
 export function DesktopPopularCard({ item, onOpen }: Readonly<{ item: MenuItem; onOpen: () => void }>) {
   return (
-    <button type="button" onClick={onOpen} aria-label={`View ${item.name}`} className="group flex min-w-0 cursor-pointer flex-col gap-[7.991px] text-left">
+    <button
+      type="button"
+      onClick={onOpen}
+      aria-label={item.soldOut ? `${item.name} — out of stock` : `View ${item.name}`}
+      className={cn(
+        'group flex min-w-0 flex-col gap-[7.991px] text-left',
+        item.soldOut ? 'cursor-default opacity-60' : 'cursor-pointer',
+      )}
+    >
       <div className="relative h-[234px] overflow-clip rounded-[15.982px] bg-[var(--color-panel-bg)]">
-        <ItemPhoto item={item} className="transition-transform duration-300 group-hover:scale-[1.03]" />
+        <ItemPhoto item={item} className={cn('transition-transform duration-300', !item.soldOut && 'group-hover:scale-[1.03]')} />
+        <Show when={item.soldOut}><SoldOutBadge /></Show>
       </div>
       <div className="flex flex-col gap-[3.996px] text-[var(--color-text-primary)]">
         <span className={cn(DISPLAY, 'block truncate text-[19.978px] leading-[25px] tracking-[-0.4076px]')} style={CASE}>
@@ -385,9 +402,18 @@ export function DesktopPopularCard({ item, onOpen }: Readonly<{ item: MenuItem; 
 
 export function MobilePopularCard({ item, onOpen }: Readonly<{ item: MenuItem; onOpen: () => void }>) {
   return (
-    <button type="button" onClick={onOpen} aria-label={`View ${item.name}`} className="flex w-[211.766px] shrink-0 snap-start flex-col gap-[7.991px] text-left active:scale-[0.98] transition-transform">
+    <button
+      type="button"
+      onClick={onOpen}
+      aria-label={item.soldOut ? `${item.name} — out of stock` : `View ${item.name}`}
+      className={cn(
+        'flex w-[211.766px] shrink-0 snap-start flex-col gap-[7.991px] text-left transition-transform',
+        item.soldOut ? 'opacity-60' : 'active:scale-[0.98]',
+      )}
+    >
       <div className="relative h-[233.742px] overflow-clip rounded-[15.982px] bg-[var(--color-panel-bg)]">
         <ItemPhoto item={item} />
+        <Show when={item.soldOut}><SoldOutBadge /></Show>
       </div>
       <div className="flex flex-col gap-[3.996px] text-[var(--color-text-primary)]">
         <span className={cn(DISPLAY, 'block truncate text-[19.978px] leading-[25px] tracking-[-0.4076px]')} style={CASE}>
@@ -417,10 +443,19 @@ export function MobilePopularCard({ item, onOpen }: Readonly<{ item: MenuItem; o
 export function DesktopGridCard({ item, onOpen }: Readonly<{ item: MenuItem; onOpen: () => void }>) {
   const variationCount = variationsFor(item).length
   return (
-    <button type="button" onClick={onOpen} aria-label={`View ${item.name}`} className="group flex min-w-0 cursor-pointer flex-col gap-4 rounded-[6px] bg-[var(--color-panel-bg)] text-left">
+    <button
+      type="button"
+      onClick={onOpen}
+      aria-label={item.soldOut ? `${item.name} — out of stock` : `View ${item.name}`}
+      className={cn(
+        'group flex min-w-0 flex-col gap-4 rounded-[6px] bg-[var(--color-panel-bg)] text-left',
+        item.soldOut ? 'cursor-default opacity-60' : 'cursor-pointer',
+      )}
+    >
       <div className="relative h-[180px] w-full overflow-clip rounded-[6px] border border-[var(--color-border-subtle)] transition-colors group-hover:border-[var(--color-border-strong)]">
         <ItemPhoto item={item} />
-        <Show when={variationCount > 0}>
+        <Show when={item.soldOut}><SoldOutBadge /></Show>
+        <Show when={!item.soldOut && variationCount > 0}>
           <span
             className="absolute right-[6px] top-[6.69px] rounded-[32px] border border-[var(--color-border-subtle)] bg-[var(--color-page-bg)] px-2 py-1 text-[10px] font-medium leading-[normal] text-[var(--color-text-primary)]"
             style={{ fontFeatureSettings: '"lnum" 1, "tnum" 1' }}
@@ -453,10 +488,19 @@ export function DesktopGridCard({ item, onOpen }: Readonly<{ item: MenuItem; onO
 export function MobileGridCard({ item, onOpen }: Readonly<{ item: MenuItem; onOpen: () => void }>) {
   const variationCount = variationsFor(item).length
   return (
-    <button type="button" onClick={onOpen} aria-label={`View ${item.name}`} className="flex min-w-0 flex-col gap-[12.205px] text-left active:scale-[0.98] transition-transform">
+    <button
+      type="button"
+      onClick={onOpen}
+      aria-label={item.soldOut ? `${item.name} — out of stock` : `View ${item.name}`}
+      className={cn(
+        'flex min-w-0 flex-col gap-[12.205px] text-left transition-transform',
+        item.soldOut ? 'opacity-60' : 'active:scale-[0.98]',
+      )}
+    >
       <div className="relative h-[180px] w-full overflow-clip rounded-[6px] border border-[var(--color-border-subtle)] bg-[var(--color-page-bg)]">
         <ItemPhoto item={item} />
-        <Show when={variationCount > 0}>
+        <Show when={item.soldOut}><SoldOutBadge /></Show>
+        <Show when={!item.soldOut && variationCount > 0}>
           <span
             className="absolute right-[6px] top-[6.69px] rounded-[32px] border border-[var(--color-border-subtle)] bg-[var(--color-page-bg)] px-2 py-1 text-[10px] font-medium leading-[normal] text-[var(--color-text-primary)]"
             style={{ fontFeatureSettings: '"lnum" 1, "tnum" 1' }}

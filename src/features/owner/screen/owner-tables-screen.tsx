@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Repeat, Show } from 'meemaw'
-import { Plus, Search, SlidersHorizontal, Download, QrCode, MoreVertical, Copy, ExternalLink, PenLine, Users, VolumeX, Trash2, FileText } from '@icons'
+import { Plus, Search, SlidersHorizontal, Download, QrCode, MoreVertical, Copy, ExternalLink, PenLine, Users, VolumeX, Trash2, FileText, UserAdd } from '@icons'
 import { OwnerShell } from '../layout/owner-shell'
 import { cn } from '@shared/utils/cn'
 import { apiClient } from '@shared/services/api-client'
@@ -150,6 +150,7 @@ function useRowActions(
   onTogglePause: () => void,
   onDelete: () => void,
   onChangeMenuGroups: () => void,
+  onOpenTable: () => void,
 ) {
   const [copied, setCopied] = useState(false)
 
@@ -160,6 +161,7 @@ function useRowActions(
   }
 
   const groupA: RowMenuAction[] = [
+    { icon: <UserAdd size={16} />, label: 'Open for walk-in guests', onSelect: onOpenTable },
     { icon: <QrCode size={16} />, label: 'View QR code', onSelect: onOpenQr },
     { icon: <Copy size={16} />, label: copied ? 'Link copied!' : 'Copy table link', onSelect: copyLink },
     { icon: <Download size={16} />, label: 'Download QR code', onSelect: onOpenQr },
@@ -184,6 +186,7 @@ function TableRow({
   onTogglePause,
   onDelete,
   onChangeMenuGroups,
+  onOpenTable,
 }: {
   table: OwnerTable
   areaName: string
@@ -191,10 +194,11 @@ function TableRow({
   onTogglePause: () => void
   onDelete: () => void
   onChangeMenuGroups: () => void
+  onOpenTable: () => void
 }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const triggerRef = useRef<HTMLButtonElement>(null)
-  const { groupA, groupB, danger } = useRowActions(table, areaName, onOpenQr, onTogglePause, onDelete, onChangeMenuGroups)
+  const { groupA, groupB, danger } = useRowActions(table, areaName, onOpenQr, onTogglePause, onDelete, onChangeMenuGroups, onOpenTable)
 
   return (
     <div className="grid grid-cols-[250px_140px_80px_130px_86px] items-center gap-0 border-b border-[var(--color-border-subtle)] px-6 py-3 last:border-b-0 xl:grid-cols-[210px_140px_80px_260px_130px_90px_86px]">
@@ -244,6 +248,7 @@ function MobileTableCard({
   onTogglePause,
   onDelete,
   onChangeMenuGroups,
+  onOpenTable,
 }: {
   table: OwnerTable
   areaName: string
@@ -251,10 +256,11 @@ function MobileTableCard({
   onTogglePause: () => void
   onDelete: () => void
   onChangeMenuGroups: () => void
+  onOpenTable: () => void
 }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const triggerRef = useRef<HTMLButtonElement>(null)
-  const { groupA, groupB, danger } = useRowActions(table, areaName, onOpenQr, onTogglePause, onDelete, onChangeMenuGroups)
+  const { groupA, groupB, danger } = useRowActions(table, areaName, onOpenQr, onTogglePause, onDelete, onChangeMenuGroups, onOpenTable)
 
   return (
     <div className="flex flex-col gap-3 border-b border-[var(--color-border-subtle)] px-4 py-4 last:border-b-0">
@@ -295,6 +301,20 @@ function MobileTableCard({
   )
 }
 
+/**
+ * @figma-screen Owner · Tables & QR (all)
+ * @figma-node   198:48838
+ * @figma-url    https://www.figma.com/design/dsroCp3uKgv0ksHAbiB2en/Servd?node-id=198-48838
+ * @figma-mobile 2056:8044
+ * @figma-tablet 2056:8197
+ * @figma-verified 2026-12-18
+ * @route /owner/tables
+ * @figma-note Tables list + QR. New-table is a 3-step drawer: details 2164:13556, ordering 2164:14005,
+ *   QR 2164:14483, created 2164:14984; QR-code view 198:49816. Diverges: thinner real API shape
+ *   (NOTE-09); row-action labels Edit/Change-menu-groups/Move all currently open the QR drawer — a
+ *   pre-existing UI gap flagged, not fixed (NOTE-31). Figma section "Tables & QR" (198:48837). A hotel
+ *   "Rooms & QR" variant (2316:19836) is designed, not built.
+ */
 export function OwnerTablesScreen() {
   const { user } = useAuth()
   const { toast } = useToast()
@@ -355,6 +375,19 @@ export function OwnerTablesScreen() {
       setTables((prev) => prev.filter((t) => t.id !== id))
     } catch (err) {
       toast(err instanceof ApiError ? resolveError(err).message : 'Could not delete the table.', 'error')
+    }
+  }
+
+  // Opens a table session for a walk-in who was seated without scanning the QR — the only way
+  // anyone (owner included) can start one today; see product-gap.md Blocker 6. Idempotent on the
+  // backend (reuses an already-open session for the table), so it's always safe to offer.
+  async function openTable(id: string) {
+    if (!branchId) return
+    try {
+      await apiClient.post(EP.STAFF_BRANCH_SESSIONS(branchId), { tableId: id })
+      toast('Table opened — it will show up on the waiter floor.', 'success')
+    } catch (err) {
+      toast(err instanceof ApiError ? resolveError(err).message : 'Could not open the table.', 'error')
     }
   }
 
@@ -457,6 +490,7 @@ export function OwnerTablesScreen() {
                     onTogglePause={() => togglePause(table.id)}
                     onDelete={() => deleteTable(table.id)}
                     onChangeMenuGroups={() => setMenuGroupsTableId(table.id)}
+                    onOpenTable={() => openTable(table.id)}
                   />
                 )}
               </Repeat>
@@ -479,6 +513,7 @@ export function OwnerTablesScreen() {
                     onTogglePause={() => togglePause(table.id)}
                     onDelete={() => deleteTable(table.id)}
                     onChangeMenuGroups={() => setMenuGroupsTableId(table.id)}
+                    onOpenTable={() => openTable(table.id)}
                   />
                 )}
               </Repeat>

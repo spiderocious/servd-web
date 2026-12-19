@@ -1104,6 +1104,17 @@ function downloadCsv(filename: string, rows: string[][]) {
   URL.revokeObjectURL(url);
 }
 
+/**
+ * @figma-screen Owner · Menu group (detail: items / categories / add-ons)
+ * @figma-node   2197:14589
+ * @figma-url    https://www.figma.com/design/dsroCp3uKgv0ksHAbiB2en/Servd?node-id=2197-14589
+ * @figma-verified 2026-12-18
+ * @route /owner/menu/:groupId  (+ /categories, /add-ons — internal tabs, same component)
+ * @figma-note The consolidated group screen (NOTE-13): All items 2197:14589, Categories tab
+ *   2197:14992, Add-ons tab 2197:15293, Add-dishes-open 2197:15642. Menu settings drawer designed in
+ *   section "Menus · Menu settings" (2310:19060). Replaced the old global categories/add-ons/item
+ *   screens (now being deleted).
+ */
 export function OwnerMenuGroupScreen() {
   const { groupId = "" } = useParams();
   const navigate = useNavigate();

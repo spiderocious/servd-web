@@ -47,12 +47,6 @@ const CheckoutScreen = lazy(() =>
   })),
 );
 
-const RoleSelectScreen = lazy(() =>
-  import("./features/auth/screen/role-select-screen").then((m) => ({
-    default: m.RoleSelectScreen,
-  })),
-);
-
 const MenuScreen = lazy(() =>
   import("./features/customer/screen/menu-screen").then((m) => ({
     default: m.MenuScreen,
@@ -306,10 +300,6 @@ export const routes: RouteObject[] = [
             path: ROUTES.ONBOARDING.CHECKOUT.relativePath,
             Component: CheckoutScreen,
           },
-          {
-            path: ROUTES.ONBOARDING.ROLE_SELECTION.relativePath,
-            Component: RoleSelectScreen,
-          },
         ],
       },
       {
@@ -348,6 +338,7 @@ export const routes: RouteObject[] = [
       },
       {
         path: ROUTES.WAITER.ROOT.relativePath,
+        Component: () => <RequireAuth audience="staff" />,
         children: [
           {
             index: true,

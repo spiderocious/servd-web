@@ -362,6 +362,20 @@ interface FloorTableRow {
   openOrders: number;
 }
 
+/**
+ * @figma-screen Waiter · Tables · Floor
+ * @figma-node   2237:1076
+ * @figma-url    https://www.figma.com/design/dsroCp3uKgv0ksHAbiB2en/Servd?node-id=2237-1076
+ * @figma-mobile 2237:1076
+ * @figma-web    2247:1557
+ * @figma-verified 2026-12-18
+ * @route /waiter/tables  (and /waiter/tables/:tableId — same component)
+ * @figma-note Floor grid of tables by status + area filter + seat-walk-in. State frames (each its
+ *   own node, mobile / web): table detail 2237:1354 / 2247:1783; seat walk-in 2237:1592 / 2247:2036;
+ *   not your table 2237:1855 / 2247:2275; clear-table blocked 2237:2057 / 2247:2502; no tables
+ *   assigned 2237:2258 / 2247:2739; offline 2237:2457 / 2247:2855. Figma page "Waiter & Kitchen" →
+ *   "Waiter app · All flows" (2245:1553). Waiter app still on mock (NOTE-25).
+ */
 export function WaiterTablesScreen() {
   const { user } = useAuth();
   const { toast } = useToast();

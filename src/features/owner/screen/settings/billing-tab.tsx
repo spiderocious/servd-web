@@ -28,6 +28,9 @@ const INVOICE_STATUS: Record<string, { tone: "green" | "amber" | "pink" | "muted
 
 const HISTORY_COLS = "grid grid-cols-[160px_300px_140px_136px_minmax(90px,1fr)] items-center";
 
+// @figma-node 208:59098 — Owner · Settings · Billing (tab on /owner/settings/billing). Sub-frames:
+//   change plan 208:59918, cancel plan 208:60184. Pause/Resume narrower than mock (NOTE-20); card update
+//   wired via /owner/billing/card/initiate (NOTE-37).
 export function BillingTab() {
   const { toast } = useToast();
   const { user } = useAuth();

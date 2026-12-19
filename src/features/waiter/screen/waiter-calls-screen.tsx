@@ -304,6 +304,17 @@ function useIsLg() {
   return lg;
 }
 
+/**
+ * @figma-screen Waiter · Calls
+ * @figma-node   2106:41
+ * @figma-url    https://www.figma.com/design/dsroCp3uKgv0ksHAbiB2en/Servd?node-id=2106-41
+ * @figma-mobile 2106:41
+ * @figma-tablet 2116:920
+ * @figma-verified 2026-12-18
+ * @route /waiter/calls
+ * @figma-note Waiter calls list. Active-call overlay is 2106:205. Figma page "Waiter & Kitchen" →
+ *   "Waiter app · All flows" (2245:1553). Waiter app still on mock (NOTE-25).
+ */
 export function WaiterCallsScreen() {
   const { user } = useAuth();
   const { toast } = useToast();
@@ -413,9 +424,9 @@ export function WaiterCallsScreen() {
   }
   // "Call for help" and "Add to order" have no dedicated backend action on a call — the mock's
   // local toasts are kept as a visible affordance (per the never-drop rule) with an honest note
-  // instead of a fabricated server call.
-  const help = () => toast("Help requests aren't wired to a backend action yet — flagged in flagged-kitchen.md.", "info");
-  const addToOrder = () => toast("Adding items from here isn't wired yet — flagged in flagged-kitchen.md.", "info");
+  // instead of a fabricated server call. See product-gap.md #9 for the tracking issue.
+  const help = () => toast("This isn't available yet — ask a manager for now.", "info");
+  const addToOrder = () => toast("Adding items from here isn't available yet.", "info");
   const openOrder = (o: OrderView) => toast(`Order ${o.ref} · ${formatMoney(o.total)}`, "info");
   function open(c: CallView) {
     setSelectedId(c.id);

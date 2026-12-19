@@ -20,6 +20,18 @@ function formatNaira(amount: number): string {
   return `₦${Math.round(amount).toLocaleString('en-NG')}`
 }
 
+/**
+ * @figma-screen Onboarding · Checkout (subscription card)
+ * @figma-node   2291:297
+ * @figma-url    https://www.figma.com/design/dsroCp3uKgv0ksHAbiB2en/Servd?node-id=2291-297
+ * @figma-mobile 2291:863
+ * @figma-verified 2026-12-18
+ * @route /onboarding/checkout
+ * @figma-note Maps to the "Start your free month" Card checkout (2291:297). Figma also has
+ *   direct-debit (2291:429), bank-transfer (2291:562), card-declined (2291:690) and
+ *   free-month-started (2291:829) variants — only the Card layout is built. Diverges: the form is
+ *   visibly INERT (fields + pay button disabled) pending backend card tokenization (NOTE-06 / FLAG-02).
+ */
 export function CheckoutScreen() {
   const navigate = useNavigate()
   const location = useLocation()
@@ -150,7 +162,8 @@ export function CheckoutScreen() {
               </div>
 
               <div className="rounded-[10px] bg-[var(--color-warning-bg)] text-[var(--color-warning-fg)] text-[13px] leading-[18px] px-[12px] py-[10px]">
-                Card payments aren&apos;t live yet.{' '}
+                Card payments aren&apos;t live yet — but your 14-day free trial already started, so
+                there&apos;s nothing to pay right now.{' '}
                 <button
                   type="button"
                   onClick={() => navigate(ROUTES.ONBOARDING.PLAN_SELECTION.absPath)}
@@ -158,7 +171,7 @@ export function CheckoutScreen() {
                 >
                   Go back to plans
                 </button>{' '}
-                — we&apos;ll email you when checkout is ready.
+                — we&apos;ll email you when card checkout is ready.
               </div>
 
               <FormField label="Card number" htmlFor="card-number">
@@ -207,6 +220,15 @@ export function CheckoutScreen() {
                 Payments are encrypted and securely processed
               </div>
             </div>
+
+            <Button
+              type="button"
+              variant="secondary"
+              fullWidth
+              onClick={() => navigate(ROUTES.OWNER.DASHBOARD.absPath)}
+            >
+              Continue to dashboard — your trial is already active
+            </Button>
           </form>
           </div>
         </div>

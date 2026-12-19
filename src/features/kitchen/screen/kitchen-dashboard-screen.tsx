@@ -64,9 +64,9 @@ function formatHour(h: number) {
 }
 
 /** Per-dish order count today, real (from `OrderLineView.itemName`). Average prep time per dish is
- * NOT included — the backend has no per-line timing on the wire (`TicketLineView.done` has no
- * `doneAt`, even though the DB row does — see flagged-kitchen.md). Shown as count-only rather than
- * inventing a time. */
+ * NOT included — `OrderLineView` itself carries no timing field (ticket-level lines do, via
+ * `TicketLineView.doneAt`, but that's a different view this screen doesn't fetch). Shown as
+ * count-only rather than inventing a time. */
 function dishCountsToday(orders: OrderView[], now: Date) {
   const counts = new Map<string, number>()
   for (const o of orders) {
@@ -140,6 +140,17 @@ function OrdersByHourChart({ chart }: { chart: ReturnType<typeof ordersByHour> }
   )
 }
 
+/**
+ * @figma-screen Kitchen · Dashboard
+ * @figma-node   2108:428
+ * @figma-url    https://www.figma.com/design/dsroCp3uKgv0ksHAbiB2en/Servd?node-id=2108-428
+ * @figma-mobile 2115:911
+ * @figma-verified 2026-12-18
+ * @route /kitchen/dashboard
+ * @figma-note "Today in the kitchen" — prep/served/queue/on-time tiles, orders-by-hour chart,
+ *   slowest dishes, stations. Figma page "Waiter & Kitchen" → "Kitchen app · All flows" (2256:1942).
+ *   Kitchen app still on mock (NOTE-25).
+ */
 export function KitchenDashboardScreen() {
   const { user } = useAuth()
   const { toast } = useToast()
